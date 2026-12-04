@@ -18,13 +18,14 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Accessibility Focus for WAI-ARIA compliance
 - TypeScript sourced code base
 - Framework agnostic and flexible design
-- Supporting HEX(a), RGB(a), HSL(a) and HWB, the last three also in CSS4 Color Module flavours
+- Supporting HEX(a), RGB(a), HSL(a), HWB(a), HSV, LAB, LCH, OKLab and OKLCH color formats
+- Color values are serialized with the CSS Color 4 Module syntax
 - Supports keyboard and touch events
 - Automatic repositioning of the popup dropdown on show / window scroll
 - SCSS sources with minimal style required
 - Vitest tested
 - Right To Left Languages Supported
-- light footprint, `10kb` in size when minified and gZipped
+- light footprint, `16kb` in size when minified and gZipped
 
 ## Install
 
@@ -96,6 +97,34 @@ To use the DATA-API, you can provide for instance the `data-format="hex"`, and o
 ```
 
 The `data-function="color-picker"` attribute is useful for mass initialization, [check this usage section of the wiki](https://github.com/thednp/color-picker/wiki/Usage#initialize-multiple-targets).
+
+## Color Formats
+
+The `format` option and the `data-format` attribute accept the following color formats:
+
+| Format  | Color value example                   | Color form components              |
+| ------- | ------------------------------------- | ---------------------------------- |
+| `hex`   | `#f00`                                | a single hexadecimal value         |
+| `rgb`   | `rgb(255 0 0)`                        | red, green, blue, alpha            |
+| `hsl`   | `hsl(0deg 100% 50%)`                  | hue, saturation, lightness, alpha  |
+| `hwb`   | `hwb(0deg 0% 0%)`                     | hue, whiteness, blackness, alpha   |
+| `hsv`   | `hsv(0 100% 100%)`                    | hue, saturation, brightness, alpha |
+| `lab`   | `lab(54.29054 80.80493 69.89096)`     | lightness, a axis, b axis, alpha   |
+| `lch`   | `lch(54.29054 106.83718 40.85766deg)` | lightness, chroma, hue, alpha      |
+| `oklab` | `oklab(0.62796 0.22486 0.12585)`      | lightness, a axis, b axis, alpha   |
+| `oklch` | `oklch(0.62796 0.25768 29.23391deg)`  | lightness, chroma, hue, alpha      |
+
+All the color values are serialized with the CSS Color 4 Module syntax, the `hsv` format being the only exception, as it is not a CSS color function.
+
+Every color space is also available as a getter on the `ColorPicker` instance, `rgb`, `hsl`, `hwb`, `hsv`, `lab`, `lch`, `oklab` and `oklch`, all of them returning the color components as an object.
+
+```javascript
+const myPicker = new ColorPicker("#myPicker");
+
+myPicker.rgb; // { r: 255, g: 0, b: 0, a: 1 }
+myPicker.hsl; // { h: 0, s: 1, l: 0.5, a: 1 }
+myPicker.oklch; // { l: 0.62796, c: 0.25768, h: 0.08065, alpha: 1 }
+```
 
 ## Initialize INPUT
 

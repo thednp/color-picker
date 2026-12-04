@@ -19,6 +19,10 @@ const colorPickerLabels: ColorPickerLabels = {
   redLabel: "Red",
   greenLabel: "Green",
   blueLabel: "Blue",
+  chromaLabel: "Chroma",
+  aLabel: "Green-Red Axis",
+  bLabel: "Blue-Yellow Axis",
+  brightnessLabel: "Brightness",
 };
 
 export default colorPickerLabels;

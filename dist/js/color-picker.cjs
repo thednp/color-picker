@@ -1,5 +1,5 @@
 /*!
-* ColorPicker v2.0.4 (https://thednp.github.io/color-picker)
+* ColorPicker v3.0.0 (https://thednp.github.io/color-picker)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
 */
@@ -627,19 +627,37 @@ const querySelector = (selector, parent) => {
 const getElementsByClassName = (selector, parent) => {
 	return (parent && isNode(parent) ? parent : getDocument()).getElementsByClassName(selector);
 };
-// node_modules/.pnpm/@thednp+color@1.0.14/node_modules/@thednp/color/dist/index.mjs
-const I = [
+// node_modules/.pnpm/@thednp+color@2.0.0/node_modules/@thednp/color/dist/index.mjs
+/*!
+* Color ESM v2.0.0 (http://github.com/thednp/color)
+* Copyright 2022-2026 © thednp
+* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
+*/
+/**
+* A list of explicit default non-color values.
+*/
+const nonColors$1 = [
 	"transparent",
 	"currentColor",
 	"inherit",
 	"revert",
 	"initial"
 ];
-const i = (o) => {
-	const t = Math.floor(o);
-	return o - t < .5 ? t : Math.round(o);
+/**
+* Rounds a color component to an integer.
+*
+* @param v - Numeric value.
+* @returns Nearest integer, with `.5` rounded up.
+*/
+const roundPart$1 = (v) => {
+	const floor = Math.floor(v);
+	return v - floor < .5 ? floor : Math.round(v);
 };
-const T = [
+/**
+* 148 Web Colors
+* <https://en.wikipedia.org/wiki/Web_colors>
+*/
+const webColors = [
 	["aliceblue", {
 		r: 240,
 		g: 248,
@@ -1381,359 +1399,1287 @@ const T = [
 		b: 50
 	}]
 ];
-const U = "deg|rad|grad|turn";
-const D = "[-\\+]?\\d+%?";
-const L = "[-\\+]?\\d*\\.\\d+%?";
-const V = `[-\\+]?\\d*\\.?\\d+(?:${U})?`;
-const x = `(?:${L})|(?:${D})`;
-const F = `(?:${x})|(?:${V}?)`;
-const tr = "(?:[\\s|\\(\\s|\\s\\(\\s]+)?";
-const er = "(?:[\\s|\\)\\s]+)?";
-const P = "(?:[,|\\s]+)";
-const w = `${tr}(${F})${P}(${x})${P}(${x})(?:[,|\\/\\s]*)?(${x})?${er}`;
-const f = {
-	CSS_UNIT: new RegExp(F),
-	ANGLES: U,
-	CSS_ANGLE: V,
-	CSS_INTEGER: D,
-	CSS_NUMBER: L,
-	CSS_UNIT2: F,
-	PERMISSIVE_MATCH: w,
-	hwb: new RegExp(`hwb${w}`),
-	rgb: new RegExp(`rgb(?:a)?${w}`),
-	hsl: new RegExp(`hsl(?:a)?${w}`),
-	hsv: new RegExp(`hsv(?:a)?${w}`),
+/** Supported CSS hue-angle unit names. */
+const ANGLES = "deg|rad|grad|turn";
+/** CSS integer pattern, including an optional percentage. */
+const CSS_INTEGER = "[-\\+]?\\d+%?";
+/** CSS decimal-number pattern, including an optional percentage. */
+const CSS_NUMBER = "[-\\+]?\\d*\\.\\d+%?";
+/** CSS angle pattern used by CSS4 hue values. */
+const CSS_ANGLE = `[-\\+]?\\d*\\.?\\d+(?:${ANGLES})?`;
+/** Either a CSS integer or decimal number. */
+const CSS_UNIT = `(?:${CSS_NUMBER})|(?:${CSS_INTEGER})`;
+/** A CSS unit that may also omit a value, for permissive legacy parsing. */
+const CSS_UNIT2 = `(?:${CSS_UNIT})|(?:${CSS_ANGLE}?)`;
+/** Optional whitespace, an opening parenthesis, and whitespace. */
+const START_MATCH = "(?:[\\s|\\(\\s|\\s\\(\\s]+)?";
+/** Optional whitespace and a closing parenthesis. */
+const END_MATCH = "(?:[\\s|\\)\\s]+)?";
+/** Legacy comma, pipe, or whitespace separator. */
+const SEP = "(?:[,|\\s]+)";
+/** Parentheses and commas are optional; whitespace may replace separators. */
+const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})(?:[,|\\/\\s]*)?(${CSS_UNIT})?${END_MATCH}`;
+/** CSS Color 4 number-or-percentage pattern. */
+const CSS_COLOR_NUMBER = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)%?`;
+/** CSS Color 4 number-or-angle pattern. */
+const CSS_COLOR_ANGLE = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:${ANGLES})?`;
+/** Three whitespace-separated components with optional CSS Color 4 alpha. */
+const OKLAB_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
+/** OKLCH arguments; the hue accepts an angle unit. */
+const OKLCH_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_ANGLE})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
+/** Three whitespace-separated CIE Lab components with optional alpha. */
+const LAB_ARGUMENTS = OKLAB_ARGUMENTS;
+/** CIE LCH arguments; the hue accepts an angle unit. */
+const LCH_ARGUMENTS = OKLCH_ARGUMENTS;
+/** Named regular expressions used by the public parser and color utilities. */
+const matchers = {
+	/** Generic CSS unit matcher. */
+	CSS_UNIT: new RegExp(CSS_UNIT2),
+	/** Hue-angle unit alternation. */
+	ANGLES,
+	/** CSS angle pattern. */
+	CSS_ANGLE,
+	/** CSS integer pattern. */
+	CSS_INTEGER,
+	/** CSS decimal-number pattern. */
+	CSS_NUMBER,
+	/** Permissive CSS unit pattern. */
+	CSS_UNIT2,
+	/** Reusable permissive three-component pattern. */
+	PERMISSIVE_MATCH,
+	/** Legacy and modern HWB matcher. */
+	hwb: new RegExp(`hwb${PERMISSIVE_MATCH}`),
+	/** Legacy and modern RGB matcher. */
+	rgb: new RegExp(`rgb(?:a)?${PERMISSIVE_MATCH}`),
+	/** Legacy and modern HSL matcher. */
+	hsl: new RegExp(`hsl(?:a)?${PERMISSIVE_MATCH}`),
+	/** Legacy and modern HSV matcher. */
+	hsv: new RegExp(`hsv(?:a)?${PERMISSIVE_MATCH}`),
+	/** Three-digit hexadecimal matcher. */
 	hex3: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
+	/** Six-digit hexadecimal matcher. */
 	hex6: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
+	/** Four-digit hexadecimal matcher. */
 	hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
-	hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/
+	/** Eight-digit hexadecimal matcher. */
+	hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
+	/** CSS Color 4 CIE Lab matcher. */
+	lab: new RegExp(`^lab\\(${LAB_ARGUMENTS}\\)`),
+	/** CSS Color 4 CIE LCH matcher. */
+	lch: new RegExp(`^lch\\(${LCH_ARGUMENTS}\\)`),
+	/** CSS Color 4 OKLab matcher. */
+	oklab: new RegExp(`oklab\\(${OKLAB_ARGUMENTS}\\)`),
+	/** CSS Color 4 OKLCH matcher. */
+	oklch: new RegExp(`oklch\\(${OKLCH_ARGUMENTS}\\)`)
 };
-const Z = (o) => I.includes(o);
-const y = (o, t) => o !== null && typeof o == "object" && Object.keys(t).every((r) => r in o);
-const z = (o) => `${o}`.includes(".") && parseFloat(o) === 1;
-const O = (o) => typeof o == "string" && o.includes("%");
-const c = (o) => !!f.CSS_UNIT.exec(`${o}`);
-const J = [
+/**
+* Checks whether text is a supported CSS non-color keyword.
+*
+* @param str - Input string.
+* @returns Whether the string is a supported non-color keyword.
+*/
+const isNonColor = (str) => {
+	return nonColors$1.includes(str);
+};
+/**
+* Checks whether an object contains every key in a reference color shape.
+*
+* @param obj - Candidate input value.
+* @param inst - Reference object whose keys define a color family.
+* @returns Whether `obj` contains all reference keys.
+*/
+const isColorType = (obj, inst) => {
+	return obj !== null && typeof obj === "object" && Object.keys(inst).every((c) => c in obj);
+};
+/**
+* Detects decimal `1` so it can be treated as `100%`.
+*
+* @param n - Numeric or string input.
+* @returns Whether the value is decimal one.
+*
+* @see http://stackoverflow.com/questions/7422072/javascript-how-to-detect-number-as-a-decimal-including-1-0
+*/
+const isOnePointZero = (n) => {
+	return `${n}`.includes(".") && parseFloat(n) === 1;
+};
+/**
+* Checks whether an input is a CSS percentage string.
+*
+* @param n - Numeric or string input.
+* @returns Whether the input is a percentage string.
+*/
+const isPercentage = (n) => {
+	return typeof n === "string" && n.includes("%");
+};
+/**
+* Checks whether a value looks like a supported CSS unit.
+*
+* @param comp - Numeric or string value.
+* @returns Whether the value matches a CSS unit pattern.
+*/
+const isValidCSSUnit = (comp) => {
+	return Boolean(matchers.CSS_UNIT.exec(`${comp}`));
+};
+/** Format identifiers that `toString()` can serialize directly. */
+const COLOR_FORMAT = [
 	"rgb",
 	"hex",
 	"hsl",
 	"hsv",
-	"hwb"
+	"hwb",
+	"lab",
+	"lch",
+	"oklab",
+	"oklch"
 ];
-const K = (o) => I.includes(o) || ["#", ...J].some((t) => o.includes(t)) ? !1 : T.some(([t]) => o === t);
-const _ = 1e-6;
-const nr = (o, t) => Math.abs(o * t - t) < _ ? 1 : o < _ ? 0 : o;
-const u = (o, t) => {
-	let r = o;
-	return z(o) && (r = "100%"), O(r) ? Number.parseFloat(r) / 100 : (r = typeof r != "number" ? Number.parseFloat(r) : r, t === 360 ? r = (r < 0 ? r % t + t : r > 360 ? r % t : r) / t : (r = Math.min(t, Math.max(0, r)), r = r / t), nr(r, t));
+/**
+* Checks whether a string is a named web colour.
+*
+* @param color - Lowercase input string.
+* @returns Whether the string is a known web colour.
+*
+* @see https://stackoverflow.com/a/16994164
+*/
+const isColorName = (color) => {
+	if (nonColors$1.includes(color) || ["#", ...COLOR_FORMAT].some((f) => color.includes(f))) return false;
+	return webColors.some(([c]) => color === c);
 };
-const N = (o) => {
-	let t = parseFloat(o);
-	return (Number.isNaN(t) || t < 0 || t > 1) && (t = 1), t;
-};
-const A = (o) => Math.min(1, Math.max(0, o));
-const d = (o) => o.length === 1 ? `0${o}` : String(o);
-const Q = (o) => {
-	const [[, t]] = T.filter(([r]) => r === o.toLowerCase());
-	return t;
-};
-const h = (o) => parseInt(o, 16);
-const M = (o) => h(o) / 255;
-const X = (o) => i(o * 255).toString(16);
-const G = (o, t, r) => {
-	const e = Math.max(o, t, r), s = Math.min(o, t, r);
-	let n = 0, g = 0;
-	const a = (e + s) / 2;
-	if (e === s) g = 0, n = 0;
+/** Tolerance used to snap floating-point values to normalized bounds. */
+const EPSILON$2 = 1e-6;
+/**
+* Snaps values within epsilon of `0` or `1` to those bounds.
+*
+* @param n - Normalized value.
+* @param max - Reference maximum used by the original unit.
+* @returns Normalized value with boundary noise removed.
+*/
+const roundAroundEpsilon = (n, max) => Math.abs(n * max - max) < EPSILON$2 ? 1 : n < EPSILON$2 ? 0 : n;
+/**
+* Takes input from `[0, 100|255|360]` and returns it as `[0, 1]`.
+*
+* @param input - Numeric or CSS unit value.
+* @param max - Reference maximum, usually `100`, `255`, or `360`.
+* @returns Normalized value in `[0, 1]`.
+*
+* @see https://github.com/thednp/solid-color-picker/issues/2
+*/
+const bound01 = (input, max) => {
+	let n = input;
+	if (isOnePointZero(input)) n = "100%";
+	if (isPercentage(n)) return Number.parseFloat(n) / 100;
+	n = typeof n !== "number" ? Number.parseFloat(n) : n;
+	if (max === 360) n = (n < 0 ? n % max + max : n > 360 ? n % max : n) / max;
 	else {
-		const b = e - s;
-		g = a > .5 ? b / (2 - e - s) : b / (e + s), e === o && (n = (t - r) / b + (t < r ? 6 : 0)), e === t && (n = (r - o) / b + 2), e === r && (n = (o - t) / b + 4), n /= 6;
+		n = Math.min(max, Math.max(0, n));
+		n = n / max;
 	}
+	return roundAroundEpsilon(n, max);
+};
+/**
+* Returns a valid alpha value in `[0, 1]`; invalid values become `1`.
+*
+* @param a - Numeric or CSS alpha value.
+* @returns Alpha in `[0, 1]`.
+*/
+const boundAlpha = (a) => {
+	let na = parseFloat(a);
+	if (Number.isNaN(na) || na < 0 || na > 1) na = 1;
+	return na;
+};
+/**
+* Forces a number into `[0, 1]`.
+*
+* @param v - Numeric value.
+* @returns Value clamped to `[0, 1]`.
+*/
+const clamp01 = (v) => {
+	return Math.min(1, Math.max(0, v));
+};
+/**
+* Forces a hexadecimal value to contain two characters.
+*
+* @param c - String representation of a hexadecimal value.
+* @returns Padded hexadecimal string.
+*/
+const pad2 = (c) => {
+	return c.length === 1 ? `0${c}` : String(c);
+};
+/** Case-sensitive name lookup for the bundled web-color table. */
+const webColorsByName = new Map(webColors.map(([name, rgb]) => [name, rgb]));
+/**
+* Returns the RGB value of a named web colour.
+*
+* @param name - Case-insensitive web-color name.
+* @returns A new normalized RGB object in `[0, 1]`.
+* @throws When `name` is not a known web colour.
+*/
+const getRGBFromName = (name) => {
+	const rgbValue = webColorsByName.get(name.toLowerCase());
+	if (!rgbValue) throw new Error(`Unknown web colour: ${name}`);
 	return {
-		h: n,
-		s: g,
-		l: a
+		r: rgbValue.r,
+		g: rgbValue.g,
+		b: rgbValue.b
 	};
 };
-const v = (o, t, r) => {
-	let e = r;
-	return e < 0 && (e += 1), e > 1 && (e -= 1), e < 1 / 6 ? o + (t - o) * (6 * e) : e < .5 ? t : e < 2 / 3 ? o + (t - o) * (2 / 3 - e) * 6 : o;
+/**
+* Converts a base-16 hexadecimal value into a base-10 integer.
+*
+* @param val - One or more hexadecimal digits.
+* @returns Base-10 integer value.
+*/
+const parseIntFromHex = (val) => {
+	return parseInt(val, 16);
 };
-const S = (o, t, r) => {
-	let e = 0, s = 0, n = 0;
-	if (t === 0) s = r, n = r, e = r;
-	else {
-		const g = r < .5 ? r * (1 + t) : r + t - r * t, a = 2 * r - g;
-		e = v(a, g, o + 1 / 3), s = v(a, g, o), n = v(a, g, o - 1 / 3);
+/**
+* Converts a hexadecimal channel value to a normalized decimal value.
+*
+* @param h - Two hexadecimal digits.
+* @returns Normalized channel value in `[0, 1]`.
+*/
+const convertHexToDecimal = (h) => {
+	return parseIntFromHex(h) / 255;
+};
+/**
+* Converts a normalized decimal channel value to hexadecimal.
+*
+* @param d - Normalized channel value in `[0, 1]`.
+* @returns Two-digit hexadecimal channel value.
+*/
+const convertDecimalToHex = (d) => {
+	return roundPart$1(d * 255).toString(16);
+};
+/**
+* Converts an RGB colour value to HSL.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @returns HSL values in `[0, 1]`.
+*/
+const rgbToHsl = (r, g, b) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	let s = 0;
+	const l = (max + min) / 2;
+	if (max === min) {
+		s = 0;
+		h = 0;
+	} else {
+		const d = max - min;
+		s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+		if (max === g) h = (b - r) / d + 2;
+		if (max === b) h = (r - g) / d + 4;
+		h /= 6;
 	}
 	return {
-		r: e,
-		g: s,
-		b: n
+		h,
+		s,
+		l
 	};
 };
-const j = (o, t, r) => {
-	let e = 0, s = 0;
-	const n = Math.min(o, t, r), g = Math.max(o, t, r), a = 1 - g;
-	if (g === n) return {
+/**
+* Returns a normalized RGB component value for an HSL hue segment.
+*
+* @param p - First intermediate HSL value.
+* @param q - Second intermediate HSL value.
+* @param t - Hue offset in `[0, 1]`.
+* @returns Normalized RGB channel value in `[0, 1]`.
+*/
+const hueToRgb = (p, q, t) => {
+	let T = t;
+	if (T < 0) T += 1;
+	if (T > 1) T -= 1;
+	if (T < 1 / 6) return p + (q - p) * (6 * T);
+	if (T < .5) return q;
+	if (T < 2 / 3) return p + (q - p) * (2 / 3 - T) * 6;
+	return p;
+};
+/**
+* Converts an HSL colour value to RGB.
+*
+* @param h - Hue in `[0, 1]`.
+* @param s - Saturation in `[0, 1]`.
+* @param l - Lightness in `[0, 1]`.
+* @returns Normalized RGB channels.
+*/
+const hslToRgb = (h, s, l) => {
+	let r = 0;
+	let g = 0;
+	let b = 0;
+	if (s === 0) {
+		g = l;
+		b = l;
+		r = l;
+	} else {
+		const q = l < .5 ? l * (1 + s) : l + s - l * s;
+		const p = 2 * l - q;
+		r = hueToRgb(p, q, h + 1 / 3);
+		g = hueToRgb(p, q, h);
+		b = hueToRgb(p, q, h - 1 / 3);
+	}
+	return {
+		r,
+		g,
+		b
+	};
+};
+/**
+* Returns an HWB colour object from an RGB colour object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @returns HWB values in `[0, 1]`.
+*
+* @link https://www.w3.org/TR/css-color-4/#hwb-to-rgb
+* @link http://alvyray.com/Papers/CG/hwb2rgb.htm
+*/
+const rgbToHwb = (r, g, b) => {
+	let f = 0;
+	let i = 0;
+	const whiteness = Math.min(r, g, b);
+	const max = Math.max(r, g, b);
+	const black = 1 - max;
+	if (max === whiteness) return {
 		h: 0,
-		w: n,
-		b: a
+		w: whiteness,
+		b: black
 	};
-	o === n ? (e = t - r, s = 3) : (e = t === n ? r - o : o - t, s = t === n ? 5 : 1);
-	const b = (s - e / (g - n)) / 6;
+	if (r === whiteness) {
+		f = g - b;
+		i = 3;
+	} else {
+		f = g === whiteness ? b - r : r - g;
+		i = g === whiteness ? 5 : 1;
+	}
+	const h = (i - f / (max - whiteness)) / 6;
 	return {
-		h: b === 1 ? 0 : b,
-		w: n,
-		b: a
+		h: h === 1 ? 0 : h,
+		w: whiteness,
+		b: black
 	};
 };
-const Y = (o, t, r) => {
-	if (t + r >= 1) {
-		const g = t / (t + r);
+/**
+* Returns an RGB colour object from an HWB colour.
+*
+* @param H - Hue in `[0, 1]`.
+* @param W - Whiteness in `[0, 1]`.
+* @param B - Blackness in `[0, 1]`.
+* @returns Normalized RGB channels.
+*
+* @link https://www.w3.org/TR/css-color-4/#hwb-to-rgb
+* @link http://alvyray.com/Papers/CG/hwb2rgb.htm
+*/
+const hwbToRgb = (H, W, B) => {
+	if (W + B >= 1) {
+		const gray = W / (W + B);
 		return {
-			r: g,
-			g,
-			b: g
+			r: gray,
+			g: gray,
+			b: gray
 		};
 	}
-	let { r: e, g: s, b: n } = S(o, 1, .5);
-	return [e, s, n] = [
-		e,
-		s,
-		n
-	].map((g) => g * (1 - t - r) + t), {
-		r: e,
-		g: s,
-		b: n
-	};
-};
-const q = (o, t, r) => {
-	const e = Math.max(o, t, r), s = Math.min(o, t, r);
-	let n = 0;
-	const g = e, a = e - s, b = e === 0 ? 0 : a / e;
-	return e === s ? n = 0 : (o === e && (n = (t - r) / a + (t < r ? 6 : 0)), t === e && (n = (r - o) / a + 2), r === e && (n = (o - t) / a + 4), n /= 6), {
-		h: n,
-		s: b,
-		v: g
-	};
-};
-const E = (o, t, r) => {
-	const e = o * 6, s = t, n = r, g = Math.floor(e), a = e - g, b = n * (1 - s), l = n * (1 - a * s), p = n * (1 - (1 - a) * s), $ = g % 6;
+	const { r: sourceR, g: sourceG, b: sourceB } = hslToRgb(H, 1, .5);
+	const range = 1 - W - B;
 	return {
-		r: [
-			n,
-			l,
-			b,
-			b,
-			p,
-			n
-		][$],
-		g: [
-			p,
-			n,
-			n,
-			l,
-			b,
-			b
-		][$],
-		b: [
-			b,
-			b,
-			p,
-			n,
-			n,
-			l
-		][$]
+		r: sourceR * range + W,
+		g: sourceG * range + W,
+		b: sourceB * range + W
 	};
 };
-const R = (o, t, r, e) => {
-	const s = [
-		d(i(o).toString(16)),
-		d(i(t).toString(16)),
-		d(i(r).toString(16))
-	];
-	return e && s[0].charAt(0) === s[0].charAt(1) && s[1].charAt(0) === s[1].charAt(1) && s[2].charAt(0) === s[2].charAt(1) ? s[0].charAt(0) + s[1].charAt(0) + s[2].charAt(0) : s.join("");
-};
-const C = (o, t, r, e, s) => {
-	const n = [
-		d(i(o).toString(16)),
-		d(i(t).toString(16)),
-		d(i(r).toString(16)),
-		d(X(e))
-	];
-	return s && n[0].charAt(0) === n[0].charAt(1) && n[1].charAt(0) === n[1].charAt(1) && n[2].charAt(0) === n[2].charAt(1) && n[3].charAt(0) === n[3].charAt(1) ? n[0].charAt(0) + n[1].charAt(0) + n[2].charAt(0) + n[3].charAt(0) : n.join("");
-};
-const W = (o) => {
-	const t = String(o).trim().toLowerCase();
-	if (K(t)) return Object.assign(Q(t), {
-		a: 1,
-		format: "rgb",
-		ok: !0
-	});
-	if (Z(t)) return {
-		r: 0,
-		g: 0,
-		b: 0,
-		a: t === "transparent" ? 0 : 1,
-		format: "rgb",
-		ok: !0
+/**
+* Converts an RGB colour value to HSV.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @returns HSV values in `[0, 1]`.
+*/
+const rgbToHsv = (r, g, b) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	const v = max;
+	const d = max - min;
+	const s = max === 0 ? 0 : d / max;
+	if (max === min) h = 0;
+	else {
+		if (r === max) h = (g - b) / d + (g < b ? 6 : 0);
+		if (g === max) h = (b - r) / d + 2;
+		if (b === max) h = (r - g) / d + 4;
+		h /= 6;
+	}
+	return {
+		h,
+		s,
+		v
 	};
-	let [, r, e, s, n] = f.rgb.exec(t) || [];
-	return r && e && s ? {
+};
+/**
+* Converts an HSV colour value to RGB.
+*
+* @param H - Hue in `[0, 1]`.
+* @param S - Saturation in `[0, 1]`.
+* @param V - Value, or brightness, in `[0, 1]`.
+* @returns Normalized RGB channels.
+*/
+const hsvToRgb = (H, S, V) => {
+	const h = H * 6;
+	const s = S;
+	const v = V;
+	const i = Math.floor(h);
+	const f = h - i;
+	const p = v * (1 - s);
+	const q = v * (1 - f * s);
+	const t = v * (1 - (1 - f) * s);
+	const mod = i % 6;
+	let r;
+	let g;
+	let b;
+	switch (mod) {
+		case 0:
+			r = v;
+			g = t;
+			b = p;
+			break;
+		case 1:
+			r = q;
+			g = v;
+			b = p;
+			break;
+		case 2:
+			r = p;
+			g = v;
+			b = t;
+			break;
+		case 3:
+			r = p;
+			g = q;
+			b = v;
+			break;
+		case 4:
+			r = t;
+			g = p;
+			b = v;
+			break;
+		default:
+			r = v;
+			g = p;
+			b = q;
+	}
+	return {
 		r,
-		g: e,
-		b: s,
-		a: n !== void 0 ? n : 1,
+		g,
+		b
+	};
+};
+/**
+* Converts an RGB colour to hexadecimal.
+*
+* @param r - Red channel in `[0, 255]`.
+* @param g - Green channel in `[0, 255]`.
+* @param b - Blue channel in `[0, 255]`.
+* @param allow3Char - Allow 3-digit shorthand when digit pairs repeat.
+* @returns 3 or 6 hexadecimal digits without a leading `#`.
+*/
+const rgbToHex = (r, g, b, allow3Char) => {
+	const hex = [
+		pad2(roundPart$1(r).toString(16)),
+		pad2(roundPart$1(g).toString(16)),
+		pad2(roundPart$1(b).toString(16))
+	];
+	if (allow3Char && hex[0].charAt(0) === hex[0].charAt(1) && hex[1].charAt(0) === hex[1].charAt(1) && hex[2].charAt(0) === hex[2].charAt(1)) return hex[0].charAt(0) + hex[1].charAt(0) + hex[2].charAt(0);
+	return hex.join("");
+};
+/**
+* Converts an RGBA color plus alpha transparency to hexadecimal.
+*
+* @param r - Red channel in `[0, 255]`.
+* @param g - Green channel in `[0, 255]`.
+* @param b - Blue channel in `[0, 255]`.
+* @param a - Alpha in `[0, 1]`.
+* @param allow4Char - Allow 4-digit shorthand when all digit pairs repeat.
+* @returns 4, 6, or 8 hexadecimal digits without a leading `#`.
+*/
+const rgbaToHex = (r, g, b, a, allow4Char) => {
+	const hex = [
+		pad2(roundPart$1(r).toString(16)),
+		pad2(roundPart$1(g).toString(16)),
+		pad2(roundPart$1(b).toString(16)),
+		pad2(convertDecimalToHex(a))
+	];
+	if (allow4Char && hex[0].charAt(0) === hex[0].charAt(1) && hex[1].charAt(0) === hex[1].charAt(1) && hex[2].charAt(0) === hex[2].charAt(1) && hex[3].charAt(0) === hex[3].charAt(1)) return hex[0].charAt(0) + hex[1].charAt(0) + hex[2].charAt(0) + hex[3].charAt(0);
+	return hex.join("");
+};
+/**
+* Converts a gamma-encoded sRGB channel in `[0, 1]` to linear light.
+*
+* @param channel - Gamma-encoded sRGB channel value.
+* @returns Linear-light channel value.
+*
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const srgbToLinear = (channel) => {
+	return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+};
+/**
+* Converts gamma-encoded normalized sRGB to OKLab.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @returns OKLab values, with `l` in `[0, 1]`.
+*
+* @see https://bottosson.github.io/posts/oklab/
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const rgbToOklab = (r, g, b) => {
+	const linearR = srgbToLinear(r);
+	const linearG = srgbToLinear(g);
+	const linearB = srgbToLinear(b);
+	const l = .4122214708 * linearR + .5363325363 * linearG + .0514459929 * linearB;
+	const m = .2119034982 * linearR + .6806995451 * linearG + .1073969566 * linearB;
+	const s = .0883024619 * linearR + .2817188376 * linearG + .6299787005 * linearB;
+	const lRoot = Math.cbrt(l);
+	const mRoot = Math.cbrt(m);
+	const sRoot = Math.cbrt(s);
+	return {
+		l: .2104542553 * lRoot + .793617785 * mRoot - .0040720468 * sRoot,
+		a: 1.9779984951 * lRoot - 2.428592205 * mRoot + .4505937099 * sRoot,
+		b: .0259040371 * lRoot + .7827717662 * mRoot - .808675766 * sRoot
+	};
+};
+/** OKLCH epsilon below which hue is powerless. */
+const HUE_EPSILON$1 = 4e-6;
+/**
+* Converts OKLab to OKLCH. A powerless hue is normalized to `0`.
+*
+* @param color - OKLab values, with `l` in `[0, 1]`.
+* @returns OKLCH values, with hue in degrees.
+*
+* @see https://www.w3.org/TR/css-color-4/#lab-to-lch
+*/
+const oklabToOklch = ({ l, a, b }) => {
+	const c = Math.sqrt(a * a + b * b);
+	let h = Math.atan2(b, a) * 180 / Math.PI;
+	if (h < 0) h += 360;
+	if (c <= HUE_EPSILON$1) h = 0;
+	return {
+		l,
+		c,
+		h
+	};
+};
+/** D50 reference white used by CIE Lab. */
+const D50$1 = [
+	.3457 / .3585,
+	1,
+	.2958 / .3585
+];
+/** Bradford chromatic adaptation from D65 to D50. */
+const D65_TO_D50 = [
+	[
+		1.0479297925449969,
+		.022946870601609652,
+		-.05019226628920524
+	],
+	[
+		.02962780877005599,
+		.9904344267538799,
+		-.017073799063418826
+	],
+	[
+		-.009243040646204504,
+		.015055191490298152,
+		.7518742814281371
+	]
+];
+/** Linear-light sRGB (D65) to XYZ (D65). */
+const SRGB_TO_XYZ = [
+	[
+		.41239079926595934,
+		.357584339383878,
+		.1804807884018343
+	],
+	[
+		.21263900587151027,
+		.715168678767756,
+		.07219231536073371
+	],
+	[
+		.01933081871559182,
+		.11919477979462598,
+		.9505321522496607
+	]
+];
+/** CIE Lab linear-light threshold. */
+const EPSILON$1 = 216 / 24389;
+/** CIE Lab linear-light slope constant. */
+const KAPPA$1 = 24389 / 27;
+/**
+* Multiplies a three-component column vector by a 3x3 matrix.
+*
+* @param matrix - Row-major 3x3 matrix.
+* @param vector - Three-component vector.
+* @returns Transformed three-component vector.
+*/
+const multiply$1 = (matrix, vector) => matrix.map((row) => row.reduce((sum, coefficient, index) => sum + coefficient * vector[index], 0));
+/**
+* Converts gamma-encoded normalized sRGB to CIE Lab (D50).
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @returns CIE Lab values, with `l` in `[0, 100]`.
+*
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const rgbToLab = (r, g, b) => {
+	const xyzD65 = multiply$1(SRGB_TO_XYZ, [
+		srgbToLinear(r),
+		srgbToLinear(g),
+		srgbToLinear(b)
+	]);
+	const f = multiply$1(D65_TO_D50, xyzD65).map((value, index) => value / D50$1[index]).map((value) => value > EPSILON$1 ? Math.cbrt(value) : (KAPPA$1 * value + 16) / 116);
+	return {
+		l: 116 * f[1] - 16,
+		a: 500 * (f[0] - f[1]),
+		b: 200 * (f[1] - f[2])
+	};
+};
+/** CIE LCH epsilon below which hue is powerless. */
+const HUE_EPSILON = .0015;
+/**
+* Converts CIE Lab to CIE LCH. A powerless hue is normalized to `0`.
+*
+* @param color - CIE Lab values, with `l` in `[0, 100]`.
+* @returns CIE LCH values, with hue in degrees.
+*
+* @see https://www.w3.org/TR/css-color-4/#lab-to-lch
+*/
+const labToLch = ({ l, a, b }) => {
+	const c = Math.sqrt(a * a + b * b);
+	let h = Math.atan2(b, a) * 180 / Math.PI;
+	if (h < 0) h += 360;
+	if (c <= HUE_EPSILON) return {
+		l,
+		c: 0,
+		h: 0
+	};
+	return {
+		l,
+		c,
+		h
+	};
+};
+/**
+* Parses a CSS color string into a format-specific, input-friendly object.
+*
+* @param input - CSS Color 3 or CSS Color 4 color string.
+* @returns Parsed color values with format and parsing metadata.
+*/
+const stringInputToObject = (input) => {
+	const color = String(input).trim().toLowerCase();
+	if (isColorName(color)) return Object.assign(getRGBFromName(color), {
+		a: 1,
 		format: "rgb",
-		ok: !0
-	} : ([, r, e, s, n] = f.hsl.exec(t) || [], r && e && s ? {
-		h: r,
-		s: e,
-		l: s,
-		a: n !== void 0 ? n : 1,
+		ok: true
+	});
+	if (isNonColor(color)) return {
+		r: 0,
+		g: 0,
+		b: 0,
+		a: color === "transparent" ? 0 : 1,
+		format: "rgb",
+		ok: true
+	};
+	const lab = matchers.lab.exec(color);
+	if (lab) {
+		const [, l, a, b, alpha] = lab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "lab",
+			ok: true
+		};
+	}
+	const lch = matchers.lch.exec(color);
+	if (lch) {
+		const [, l, c, h, alpha] = lch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "lch",
+			ok: true
+		};
+	}
+	const oklab = matchers.oklab.exec(color);
+	if (oklab) {
+		const [, l, a, b, alpha] = oklab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "oklab",
+			ok: true
+		};
+	}
+	const oklch = matchers.oklch.exec(color);
+	if (oklch) {
+		const [, l, c, h, alpha] = oklch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "oklch",
+			ok: true
+		};
+	}
+	let [, m1, m2, m3, m4] = matchers.rgb.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		r: m1,
+		g: m2,
+		b: m3,
+		a: m4 !== void 0 ? m4 : 1,
+		format: "rgb",
+		ok: true
+	};
+	[, m1, m2, m3, m4] = matchers.hsl.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		h: m1,
+		s: m2,
+		l: m3,
+		a: m4 !== void 0 ? m4 : 1,
 		format: "hsl",
-		ok: !0
-	} : ([, r, e, s, n] = f.hsv.exec(t) || [], r && e && s ? {
-		h: r,
-		s: e,
-		v: s,
-		a: n !== void 0 ? n : 1,
+		ok: true
+	};
+	[, m1, m2, m3, m4] = matchers.hsv.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		h: m1,
+		s: m2,
+		v: m3,
+		a: m4 !== void 0 ? m4 : 1,
 		format: "hsv",
-		ok: !0
-	} : ([, r, e, s, n] = f.hwb.exec(t) || [], r && e && s ? {
-		h: r,
-		w: e,
-		b: s,
-		a: n !== void 0 ? n : 1,
+		ok: true
+	};
+	[, m1, m2, m3, m4] = matchers.hwb.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		h: m1,
+		w: m2,
+		b: m3,
+		a: m4 !== void 0 ? m4 : 1,
 		format: "hwb",
-		ok: !0
-	} : ([, r, e, s, n] = f.hex8.exec(t) || [], r && e && s && n ? {
-		r: h(r),
-		g: h(e),
-		b: h(s),
-		a: M(n),
+		ok: true
+	};
+	[, m1, m2, m3, m4] = matchers.hex8.exec(color) || [];
+	if (m1 && m2 && m3 && m4) return {
+		r: parseIntFromHex(m1),
+		g: parseIntFromHex(m2),
+		b: parseIntFromHex(m3),
+		a: convertHexToDecimal(m4),
 		format: "hex",
-		ok: !0
-	} : ([, r, e, s] = f.hex6.exec(t) || [], r && e && s ? {
-		r: h(r),
-		g: h(e),
-		b: h(s),
+		ok: true
+	};
+	[, m1, m2, m3] = matchers.hex6.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		r: parseIntFromHex(m1),
+		g: parseIntFromHex(m2),
+		b: parseIntFromHex(m3),
 		a: 1,
 		format: "hex",
-		ok: !0
-	} : ([, r, e, s, n] = f.hex4.exec(t) || [], r && e && s && n ? {
-		r: h(r + r),
-		g: h(e + e),
-		b: h(s + s),
-		a: M(n + n),
+		ok: true
+	};
+	[, m1, m2, m3, m4] = matchers.hex4.exec(color) || [];
+	if (m1 && m2 && m3 && m4) return {
+		r: parseIntFromHex(m1 + m1),
+		g: parseIntFromHex(m2 + m2),
+		b: parseIntFromHex(m3 + m3),
+		a: convertHexToDecimal(m4 + m4),
 		format: "hex",
-		ok: !0
-	} : ([, r, e, s] = f.hex3.exec(t) || [], r && e && s ? {
-		r: h(r + r),
-		g: h(e + e),
-		b: h(s + s),
+		ok: true
+	};
+	[, m1, m2, m3] = matchers.hex3.exec(color) || [];
+	if (m1 && m2 && m3) return {
+		r: parseIntFromHex(m1 + m1),
+		g: parseIntFromHex(m2 + m2),
+		b: parseIntFromHex(m3 + m3),
 		a: 1,
 		format: "hex",
-		ok: !0
-	} : {
+		ok: true
+	};
+	return {
 		r: 0,
 		g: 0,
 		b: 0,
 		a: 1,
 		format: "rgb",
-		ok: !o
-	})))))));
+		ok: !input ? true : false
+	};
 };
-const or = (o, t, r) => ({
-	r: u(o, 255),
-	g: u(t, 255),
-	b: u(r, 255)
-});
-const B = (o) => {
-	let t = {
+/**
+* Normalizes and bounds RGB input values.
+*
+* @param r - Red value in `[0, 255]` or percentage syntax.
+* @param g - Green value in `[0, 255]` or percentage syntax.
+* @param b - Blue value in `[0, 255]` or percentage syntax.
+* @returns RGB channels in `[0, 1]`.
+*/
+const rgbToRgb = (r, g, b) => {
+	return {
+		r: bound01(r, 255),
+		g: bound01(g, 255),
+		b: bound01(b, 255)
+	};
+};
+/**
+* Converts a linear-light sRGB channel to gamma-encoded `[0, 1]`.
+*
+* @param channel - Linear-light channel value.
+* @returns Gamma-encoded sRGB channel value.
+*
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const linearToSrgb = (channel) => {
+	return channel <= .0031308 ? channel * 12.92 : 1.055 * channel ** (1 / 2.4) - .055;
+};
+/**
+* Converts OKLab to gamma-encoded normalized sRGB. Values outside the sRGB
+* gamut are clamped to the nearest sRGB boundary.
+*
+* @param color - OKLab values, with `l` in `[0, 1]`.
+* @returns Clamped, gamma-encoded normalized RGB channels.
+*
+* @see https://bottosson.github.io/posts/oklab/
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const oklabToRgb = ({ l, a, b }) => {
+	const lRoot = l + .3963377774 * a + .2158037573 * b;
+	const mRoot = l - .1055613458 * a - .0638541728 * b;
+	const sRoot = l - .0894841775 * a - 1.291485548 * b;
+	const L = lRoot ** 3;
+	const M = mRoot ** 3;
+	const S = sRoot ** 3;
+	return {
+		r: clamp01(linearToSrgb(4.0767416621 * L - 3.3077115913 * M + .2309699292 * S)),
+		g: clamp01(linearToSrgb(-1.2684380046 * L + 2.6097574011 * M - .3413193965 * S)),
+		b: clamp01(linearToSrgb(-.0041960863 * L - .7034186147 * M + 1.707614701 * S))
+	};
+};
+/**
+* Converts OKLCH to OKLab.
+*
+* @param color - OKLCH values, with hue in degrees.
+* @returns OKLab values, with `l` in `[0, 1]`.
+*
+* @see https://www.w3.org/TR/css-color-4/#lch-to-lab
+*/
+const oklchToOklab = ({ l, c, h }) => {
+	const angle = h * Math.PI / 180;
+	return {
+		l,
+		a: c * Math.cos(angle),
+		b: c * Math.sin(angle)
+	};
+};
+/** D50 reference white used by CIE Lab. */
+const D50 = [
+	.3457 / .3585,
+	1,
+	.2958 / .3585
+];
+/** Bradford chromatic adaptation from D50 to D65. */
+const D50_TO_D65 = [
+	[
+		.955473421488075,
+		-.02309845494876471,
+		.06325924320057072
+	],
+	[
+		-.0283697093338637,
+		1.0099953980813041,
+		.021041441191917323
+	],
+	[
+		.012314014864481998,
+		-.020507649298898964,
+		1.330365926242124
+	]
+];
+/** XYZ (D65) to linear-light sRGB. */
+const XYZ_TO_SRGB = [
+	[
+		3.2409699419045226,
+		-1.537383177570094,
+		-.4986107602930034
+	],
+	[
+		-.9692436362808796,
+		1.8759675015077202,
+		.04155505740717559
+	],
+	[
+		.05563007969699366,
+		-.20397695888897652,
+		1.0569715142428786
+	]
+];
+/** CIE Lab linear-light threshold. */
+const EPSILON = 216 / 24389;
+/** CIE Lab linear-light slope constant. */
+const KAPPA = 24389 / 27;
+/**
+* Multiplies a three-component column vector by a 3x3 matrix.
+*
+* @param matrix - Row-major 3x3 matrix.
+* @param vector - Three-component vector.
+* @returns Transformed three-component vector.
+*/
+const multiply = (matrix, vector) => matrix.map((row) => row.reduce((sum, coefficient, index) => sum + coefficient * vector[index], 0));
+/**
+* Converts CIE Lab (D50) to gamma-encoded normalized sRGB. Values outside the
+* sRGB gamut are clamped to the nearest sRGB boundary.
+*
+* @param color - CIE Lab values, with `l` in `[0, 100]`.
+* @returns Clamped, gamma-encoded normalized RGB channels.
+*
+* @see https://www.w3.org/TR/css-color-4/#color-conversion-code
+*/
+const labToRgb = ({ l, a, b }) => {
+	const lightness116 = l / 116;
+	const a500 = a / 500;
+	const b200 = b / 200;
+	const fY = lightness116 + 16 / 116;
+	const fX = fY + a500;
+	const fZ = fY - b200;
+	const xyzD50 = [
+		fX ** 3 > EPSILON ? fX ** 3 : (lightness116 + a500) * (116 / KAPPA),
+		l > KAPPA * EPSILON ? ((l + 16) / 116) ** 3 : l / KAPPA,
+		fZ ** 3 > EPSILON ? fZ ** 3 : (lightness116 - b200) * (116 / KAPPA)
+	].map((value, index) => value * D50[index]);
+	const xyzD65 = multiply(D50_TO_D65, xyzD50);
+	const linear = multiply(XYZ_TO_SRGB, xyzD65);
+	return {
+		r: clamp01(linearToSrgb(linear[0])),
+		g: clamp01(linearToSrgb(linear[1])),
+		b: clamp01(linearToSrgb(linear[2]))
+	};
+};
+/**
+* Converts CIE LCH to CIE Lab.
+*
+* @param color - CIE LCH values, with hue in degrees.
+* @returns CIE Lab values, with `l` in `[0, 100]`.
+*
+* @see https://www.w3.org/TR/css-color-4/#lch-to-lab
+*/
+const lchToLab = ({ l, c, h }) => {
+	const angle = h * Math.PI / 180;
+	return {
+		l,
+		a: c * Math.cos(angle),
+		b: c * Math.sin(angle)
+	};
+};
+/**
+* Parses a CSS Color 4 OKLab/OKLCH component. Percentages are converted using
+* the component's percentage reference range.
+*
+* @param value - Number or percentage.
+* @param reference - Absolute value represented by `100%`.
+* @returns Numeric component value.
+*
+* @see https://www.w3.org/TR/css-color-4/#specifying-oklab-oklch
+*/
+const parseOKComponent = (value, reference = 1) => {
+	const input = `${value}`;
+	return input.endsWith("%") ? Number.parseFloat(input) / 100 * reference : Number.parseFloat(input);
+};
+/**
+* Parses a CSS `<hue>` value and normalizes it to degrees in `[0, 360)`.
+*
+* @param value - Number of degrees or a CSS angle.
+* @returns Hue angle in degrees in `[0, 360)`.
+*
+* @see https://www.w3.org/TR/css-color-4/#typedef-hue
+*/
+const parseCSSAngle = (value) => {
+	const input = `${value}`.trim().toLowerCase();
+	const amount = Number.parseFloat(input);
+	let degrees = amount;
+	if (input.endsWith("turn")) degrees = amount * 360;
+	else if (input.endsWith("grad")) degrees = amount * .9;
+	else if (input.endsWith("rad")) degrees = amount * 180 / Math.PI;
+	return (degrees % 360 + 360) % 360;
+};
+/**
+* Given a string or object, convert that input to RGB
+*
+* Possible string inputs:
+* ```
+* "red"
+* "#f00" or "f00"
+* "#ff0000" or "ff0000"
+* "#ff000000" or "ff000000" // CSS4 Module
+* "rgb 255 0 0" or "rgb (255, 0, 0)"
+* "rgb 1.0 0 0" or "rgb (1, 0, 0)"
+* "rgba(255, 0, 0, 1)" or "rgba 255, 0, 0, 1"
+* "rgba(1.0, 0, 0, 1)" or "rgba 1.0, 0, 0, 1"
+* "rgb(255 0 0 / 10%)" or "rgb 255 0 0 0.1" // CSS4 Module
+* "hsl(0, 100%, 50%)" or "hsl 0 100% 50%"
+* "hsla(0, 100%, 50%, 1)" or "hsla 0 100% 50%, 1"
+* "hsl(0deg 100% 50% / 50%)" or "hsl 0 100 50 50" // CSS4 Module
+* "hsv(0, 100%, 100%)" or "hsv 0 100% 100%"
+* "hsva(0, 100%, 100%, 0.1)" or "hsva 0 100% 100% 0.1"
+* "hsv(0deg 100% 100% / 10%)" or "hsv 0 100 100 0.1" // CSS4 Module
+* "hwb(0deg, 100%, 100%, 100%)" or "hwb 0 100% 100% 0.1" // CSS4 Module
+* "oklab(0.5 0.1 -0.1)" or "oklab(50% 25% -25% / 50%)" // CSS Color 4
+* "oklch(0.5 0.1 30deg)" or "oklch(50% 25% 30 / 50%)" // CSS Color 4
+* "lab(50 10 -10)" or "lab(50% 8% -8% / 50%)" // CSS Color 4
+* "lch(50 20 30deg)" or "lch(50% 13.33% 30 / 50%)" // CSS Color 4
+* ```
+*/
+/**
+* Resolves alpha from either CSS Color 4 `alpha` metadata or legacy `a` data.
+*
+* @param color - Parsed color object or arbitrary input.
+* @returns Alpha in `[0, 1]`, defaulting to `1`.
+*/
+const resolveAlpha = (color) => {
+	if (typeof color !== "object" || color === null) return 1;
+	const source = color;
+	const rawAlpha = "alpha" in source ? source.alpha : source.a;
+	if (!isValidCSSUnit(rawAlpha)) return 1;
+	let alpha = rawAlpha;
+	if (isPercentage(alpha) || parseFloat(`${alpha}`) > 1) alpha = bound01(alpha, 100);
+	return boundAlpha(alpha);
+};
+/**
+* Combines normalized RGB channels with parsing metadata and alpha.
+*
+* @param rgb - Normalized RGB channels.
+* @param format - Detected or configured color format.
+* @param ok - Whether the input parsed successfully.
+* @param color - Original input used to resolve alpha.
+* @returns Normalized RGBA result with parsing metadata.
+*/
+const toRGBResult = (rgb, format, ok, color) => {
+	return {
+		...rgb,
+		a: resolveAlpha(color),
+		format,
+		ok
+	};
+};
+/**
+* Converts any supported color input into canonical normalized RGBA data.
+*
+* @param input - CSS color string, color object, `Color` instance, or undefined.
+* @returns Normalized RGBA result with format and parsing metadata.
+*/
+const inputToRGB = (input) => {
+	let color = input;
+	let ok = false;
+	if (!color || typeof color === "string") {
+		color = stringInputToObject(color);
+		ok = color.ok || ok;
+	}
+	if (isColorType(color, {
 		r: 0,
 		g: 0,
 		b: 0
-	}, r = o, e = 1, s, n, g, a, b, l, p, $, m = "rgb", k = !1;
-	if ((!r || typeof r == "string") && (r = W(r), k = r.ok || k), y(r, t) && c(r.r) && c(r.g) && c(r.b)) {
+	}) && isValidCSSUnit(color.r) && isValidCSSUnit(color.g) && isValidCSSUnit(color.b)) {
 		if ([
 			"format",
 			"ok",
 			"originalInput"
-		].every((H) => H in r)) return { ...r };
-		({r: p, g: $, b} = r), t = or(p, $, b), m = "format" in r ? r.format : "rgb";
+		].every((key) => key in color)) return { ...color };
+		const { r, g, b } = color;
+		const format = "format" in color ? color.format : "rgb";
+		return toRGBResult(rgbToRgb(r, g, b), format, ok, color);
 	}
-	return y(r, {
+	if (isColorType(color, {
 		h: 0,
 		s: 0,
 		v: 0
-	}) && c(r.h) && c(r.s) && c(r.v) && ({h: l, s, v: n} = r, l = u(l, 360), s = u(s, 100), n = u(n, 100), t = E(l, s, n), m = "hsv"), y(r, {
+	}) && isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.v)) {
+		const { h, s, v } = color;
+		return toRGBResult(hsvToRgb(bound01(h, 360), bound01(s, 100), bound01(v, 100)), "hsv", ok, color);
+	}
+	if (isColorType(color, {
 		h: 0,
 		s: 0,
 		l: 0
-	}) && c(r.h) && c(r.s) && c(r.l) && ({h: l, s, l: g} = r, l = u(l, 360), s = u(s, 100), g = u(g, 100), t = S(l, s, g), m = "hsl"), y(r, {
+	}) && isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.l)) {
+		const { h, s, l } = color;
+		return toRGBResult(hslToRgb(bound01(h, 360), bound01(s, 100), bound01(l, 100)), "hsl", ok, color);
+	}
+	if (isColorType(color, {
 		h: 0,
 		w: 0,
 		b: 0
-	}) && c(r.h) && c(r.w) && c(r.b) && ({h: l, w: a, b} = r, l = u(l, 360), a = u(a, 100), b = u(b, 100), t = Y(l, a, b), m = "hwb"), c(r.a) && (e = r.a, e = O(e) || parseFloat(`${e}`) > 1 ? u(e, 100) : e), {
-		...t,
-		a: N(e),
-		format: m,
-		ok: k
-	};
+	}) && isValidCSSUnit(color.h) && isValidCSSUnit(color.w) && isValidCSSUnit(color.b)) {
+		const { h, w, b } = color;
+		return toRGBResult(hwbToRgb(bound01(h, 360), bound01(w, 100), bound01(b, 100)), "hwb", ok, color);
+	}
+	if (isColorType(color, {
+		l: 0,
+		a: 0,
+		b: 0
+	}) && "format" in color && color.format === "lab" && isValidCSSUnit(color.l) && isValidCSSUnit(color.a) && isValidCSSUnit(color.b)) {
+		const { l, a, b } = color;
+		return toRGBResult(labToRgb({
+			l: Math.min(100, Math.max(0, parseOKComponent(l, 100))),
+			a: parseOKComponent(a, 125),
+			b: parseOKComponent(b, 125)
+		}), "lab", ok, color);
+	}
+	if (isColorType(color, {
+		l: 0,
+		c: 0,
+		h: 0
+	}) && "format" in color && color.format === "lch" && isValidCSSUnit(color.l) && isValidCSSUnit(color.c) && isValidCSSUnit(color.h)) {
+		const { l, c, h } = color;
+		return toRGBResult(labToRgb(lchToLab({
+			l: Math.min(100, Math.max(0, parseOKComponent(l, 100))),
+			c: Math.max(0, parseOKComponent(c, 150)),
+			h: parseCSSAngle(h)
+		})), "lch", ok, color);
+	}
+	if (isColorType(color, {
+		l: 0,
+		a: 0,
+		b: 0
+	}) && isValidCSSUnit(color.l) && isValidCSSUnit(color.a) && isValidCSSUnit(color.b)) {
+		const { l, a, b } = color;
+		return toRGBResult(oklabToRgb({
+			l: clamp01(parseOKComponent(l)),
+			a: parseOKComponent(a, .4),
+			b: parseOKComponent(b, .4)
+		}), "oklab", ok, color);
+	}
+	if (isColorType(color, {
+		l: 0,
+		c: 0,
+		h: 0
+	}) && isValidCSSUnit(color.l) && isValidCSSUnit(color.c) && isValidCSSUnit(color.h)) {
+		const { l, c, h } = color;
+		return toRGBResult(oklabToRgb(oklchToOklab({
+			l: clamp01(parseOKComponent(l)),
+			c: Math.max(0, parseOKComponent(c, .4)),
+			h: parseCSSAngle(h)
+		})), "oklch", ok, color);
+	}
+	return toRGBResult({
+		r: 0,
+		g: 0,
+		b: 0
+	}, "rgb", ok, color);
 };
-const gr = "1.0.14";
-var rr = class rr {
-	static matchers = f;
-	static isOnePointZero = z;
-	static isPercentage = O;
-	static isValidCSSUnit = c;
-	static isNonColor = Z;
-	static isColorName = K;
-	static isColorType = y;
-	static pad2 = d;
-	static clamp01 = A;
-	static bound01 = u;
-	static boundAlpha = N;
-	static getRGBFromName = Q;
-	static convertHexToDecimal = M;
-	static convertDecimalToHex = X;
-	static rgbToHsl = G;
-	static rgbToHex = R;
-	static rgbToHsv = q;
-	static rgbToHwb = j;
-	static rgbaToHex = C;
-	static hslToRgb = E;
-	static hsvToRgb = E;
-	static hueToRgb = v;
-	static hwbToRgb = Y;
-	static parseIntFromHex = h;
-	static stringInputToObject = W;
-	static inputToRGB = B;
-	static roundPart = i;
-	static webColors = T;
-	static nonColors = I;
-	static version = gr;
+/**
+* Rounds a number to a fixed number of decimal places, retaining numeric
+* trailing-zero omission in string output.
+*
+* @param value - Numeric value.
+* @param decimals - Decimal places, defaults to `5`.
+* @returns Rounded numeric value.
+*/
+const roundTo = (value, decimals = 5) => {
+	const factor = 10 ** decimals;
+	return Math.round((value + Number.EPSILON) * factor) / factor;
+};
+var version$1 = "2.0.0";
+/**
+* A mutable color value with parsing, conversion, formatting, and manipulation
+* methods.
+*
+* Most manipulation methods mutate the instance and return it for chaining.
+*
+* @see https://github.com/bgrins/TinyColor
+*/
+var Color = class Color {
+	/** Public parsing and conversion utilities retained for compatibility. */
+	static matchers = matchers;
+	static isOnePointZero = isOnePointZero;
+	static isPercentage = isPercentage;
+	static isValidCSSUnit = isValidCSSUnit;
+	static isNonColor = isNonColor;
+	static isColorName = isColorName;
+	static isColorType = isColorType;
+	static pad2 = pad2;
+	static clamp01 = clamp01;
+	static bound01 = bound01;
+	static boundAlpha = boundAlpha;
+	static getRGBFromName = getRGBFromName;
+	static convertHexToDecimal = convertHexToDecimal;
+	static convertDecimalToHex = convertDecimalToHex;
+	static rgbToHsl = rgbToHsl;
+	static rgbToHex = rgbToHex;
+	static rgbToHsv = rgbToHsv;
+	static rgbToHwb = rgbToHwb;
+	static rgbaToHex = rgbaToHex;
+	static hslToRgb = hsvToRgb;
+	static hsvToRgb = hsvToRgb;
+	static hueToRgb = hueToRgb;
+	static hwbToRgb = hwbToRgb;
+	static parseIntFromHex = parseIntFromHex;
+	static stringInputToObject = stringInputToObject;
+	static inputToRGB = inputToRGB;
+	static roundPart = roundPart$1;
+	static webColors = webColors;
+	static nonColors = nonColors$1;
+	static version = version$1;
+	/** Red channel in `[0, 1]`. */
 	r;
+	/** Green channel in `[0, 1]`. */
 	g;
+	/** Blue channel in `[0, 1]`. */
 	b;
+	/** Alpha in `[0, 1]`. */
 	a;
+	/** Detected or configured color format. */
 	format;
+	/** Whether constructor input parsed successfully. */
 	ok;
+	/** Original constructor input. */
 	originalInput;
-	constructor(t, r) {
-		const e = r && J.includes(r) ? r : "", { r: s, g: n, b: g, a, ok: b, format: l } = B(t);
-		this.originalInput = t, this.r = s, this.g = n, this.b = g, this.a = a, this.ok = b, this.format = e || l;
+	/**
+	* Creates a `Color` from CSS syntax, a color object, or an existing color.
+	*
+	* @param input - Supported CSS color input, color object, or `Color`.
+	* @param config - Optional output format used by `toString()`.
+	*/
+	constructor(input, config) {
+		const configFormat = config && COLOR_FORMAT.includes(config) ? config : "";
+		const { r, g, b, a, ok, format } = inputToRGB(input);
+		this.originalInput = input;
+		this.r = r;
+		this.g = g;
+		this.b = b;
+		this.a = a;
+		this.ok = ok;
+		this.format = configFormat || format;
 	}
 	/**
 	* Checks if the current input value is a valid colour.
+	*
+	* @returns Whether parsing succeeded.
 	*/
 	get isValid() {
 		return this.ok;
 	}
 	/**
 	* Checks if the current colour requires a light text colour.
+	*
+	* @returns Whether perceived brightness is below the dark threshold.
 	*/
 	get isDark() {
 		return this.brightness < 120;
@@ -1741,244 +2687,454 @@ var rr = class rr {
 	/**
 	* Returns the perceived luminance of a colour.
 	*
+	* @returns WCAG relative luminance in `[0, 1]`.
+	*
 	* @see http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef
 	*/
 	get luminance() {
-		const { r: t, g: r, b: e } = this;
-		let s = 0, n = 0, g = 0;
-		return t <= .03928 ? s = t / 12.92 : s = ((t + .055) / 1.055) ** 2.4, r <= .03928 ? n = r / 12.92 : n = ((r + .055) / 1.055) ** 2.4, e <= .03928 ? g = e / 12.92 : g = ((e + .055) / 1.055) ** 2.4, .2126 * s + .7152 * n + .0722 * g;
+		const { r, g, b } = this;
+		let R = 0;
+		let G = 0;
+		let B = 0;
+		if (r <= .03928) R = r / 12.92;
+		else R = ((r + .055) / 1.055) ** 2.4;
+		if (g <= .03928) G = g / 12.92;
+		else G = ((g + .055) / 1.055) ** 2.4;
+		if (b <= .03928) B = b / 12.92;
+		else B = ((b + .055) / 1.055) ** 2.4;
+		return .2126 * R + .7152 * G + .0722 * B;
 	}
 	/**
 	* Returns the perceived brightness of the colour.
+	*
+	* @returns Brightness in `[0, 255]`.
 	*/
 	get brightness() {
-		const { r: t, g: r, b: e } = this.toRgb();
-		return (t * 299 + r * 587 + e * 114) / 1e3;
+		const { r, g, b } = this.toRgb();
+		return (r * 299 + g * 587 + b * 114) / 1e3;
 	}
 	/**
 	* Returns the web colour name closest to the current colour.
+	*
+	* @returns Lowercase web-color name.
 	*/
 	get name() {
-		const { r: t, g: r, b: e } = this.toRgb(), [s] = T.map(([n, g]) => {
-			return [n, (((g.r - t) * .3) ** 2 + ((g.g - r) * .6) ** 2 + ((g.b - e) * .1) ** 2) ** .5];
-		}).find(([, n], g, a) => n === Math.min(...a.map(([, b]) => b)));
-		return s;
+		const { r, g, b } = this.toRgb();
+		let colorName = webColors[0][0];
+		let closest = Number.POSITIVE_INFINITY;
+		for (const [name, rgb] of webColors) {
+			const distance = ((rgb.r - r) * .3) ** 2 + ((rgb.g - g) * .6) ** 2 + ((rgb.b - b) * .1) ** 2;
+			if (distance < closest) {
+				closest = distance;
+				colorName = name;
+			}
+		}
+		return colorName;
 	}
 	/**
 	* Returns the colour as an RGBA object.
+	*
+	* @returns RGB channels in `[0, 255]` and alpha in `[0, 1]`.
 	*/
 	toRgb() {
-		let { r: t, g: r, b: e, a: s } = this;
-		return [t, r, e] = [
-			t,
-			r,
-			e
-		].map((n) => i(n * 255 * 100) / 100), s = i(s * 100) / 100, {
-			r: t,
-			g: r,
-			b: e,
-			a: s
+		const { r, g, b, a } = this;
+		return {
+			r: roundPart$1(r * 255 * 100) / 100,
+			g: roundPart$1(g * 255 * 100) / 100,
+			b: roundPart$1(b * 255 * 100) / 100,
+			a: roundPart$1(a * 100) / 100
 		};
 	}
 	/**
 	* Returns the RGBA values concatenated into a CSS3 Module string format.
 	* * rgb(255,255,255)
 	* * rgba(255,255,255,0.5)
+	*
+	* @deprecated Use `toRgbCSS4String()` for modern CSS output. This method is
+	* kept for backwards compatibility in 2.0.0.
+	*
+	* @returns CSS Color 3 RGB string.
 	*/
 	toRgbString() {
-		const { r: t, g: r, b: e, a: s } = this.toRgb(), [n, g, a] = [
-			t,
-			r,
-			e
-		].map(i);
-		return s === 1 ? `rgb(${n}, ${g}, ${a})` : `rgba(${n}, ${g}, ${a}, ${s})`;
+		const { r, g, b, a } = this.toRgb();
+		const R = roundPart$1(r);
+		const G = roundPart$1(g);
+		const B = roundPart$1(b);
+		return a === 1 ? `rgb(${R}, ${G}, ${B})` : `rgba(${R}, ${G}, ${B}, ${a})`;
 	}
 	/**
 	* Returns the RGBA values concatenated into a CSS4 Module string format.
 	* * rgb(255 255 255)
 	* * rgb(255 255 255 / 50%)
+	*
+	* @returns CSS Color 4 RGB string.
 	*/
 	toRgbCSS4String() {
-		const { r: t, g: r, b: e, a: s } = this.toRgb(), [n, g, a] = [
-			t,
-			r,
-			e
-		].map(i);
-		return `rgb(${n} ${g} ${a}${s === 1 ? "" : ` / ${i(s * 100)}%`})`;
+		const { r, g, b, a } = this.toRgb();
+		return `rgb(${roundPart$1(r)} ${roundPart$1(g)} ${roundPart$1(b)}${a === 1 ? "" : ` / ${roundPart$1(a * 100)}%`})`;
 	}
 	/**
 	* Returns the hexadecimal value of the colour. When the parameter is *true*
 	* it will find a 3 characters shorthand of the decimal value.
+	*
+	* @param allow3Char - Allow three-digit shorthand when possible.
+	* @returns Hexadecimal RGB or RGBA digits without `#`.
 	*/
-	toHex(t) {
-		let { r, g: e, b: s, a: n } = this;
-		return [r, e, s] = [
-			r,
-			e,
-			s
-		].map((g) => i(g * 255)), n = i(n * 100) / 100, n === 1 ? R(r, e, s, t) : C(r, e, s, n, t);
+	toHex(allow3Char) {
+		const { r, g, b, a } = this;
+		const R = roundPart$1(r * 255);
+		const G = roundPart$1(g * 255);
+		const B = roundPart$1(b * 255);
+		const A = roundPart$1(a * 100) / 100;
+		return A === 1 ? rgbToHex(R, G, B, allow3Char) : rgbaToHex(R, G, B, A, allow3Char);
 	}
 	/**
-	* Returns the CSS valid hexadecimal vaue of the colour. When the parameter is *true*
-	* it will find a 3 characters shorthand of the value.
+	* Returns the CSS valid hexadecimal value of the colour. When the parameter
+	* is *true* it will find a three-character shorthand of the value.
+	*
+	* @param allow3Char - Allow three-digit shorthand when possible.
+	* @returns CSS hexadecimal string.
 	*/
-	toHexString(t) {
-		return `#${this.toHex(t)}`;
-	}
-	/**
-	* Returns the HEX8 value of the colour.
-	*/
-	toHex8(t) {
-		let { r, g: e, b: s, a: n } = this;
-		return [r, e, s] = [
-			r,
-			e,
-			s
-		].map((g) => i(g * 255)), n = i(n * 100) / 100, n === 1 ? R(r, e, s, t) : C(r, e, s, n, t);
+	toHexString(allow3Char) {
+		return `#${this.toHex(allow3Char)}`;
 	}
 	/**
 	* Returns the HEX8 value of the colour.
+	*
+	* @param allow4Char - Allow four-digit shorthand when possible.
+	* @returns Hexadecimal RGB or RGBA digits without `#`.
 	*/
-	toHex8String(t) {
-		return `#${this.toHex8(t)}`;
+	toHex8(allow4Char) {
+		const { r, g, b, a } = this;
+		const R = roundPart$1(r * 255);
+		const G = roundPart$1(g * 255);
+		const B = roundPart$1(b * 255);
+		const A = roundPart$1(a * 100) / 100;
+		return A === 1 ? rgbToHex(R, G, B, allow4Char) : rgbaToHex(R, G, B, A, allow4Char);
+	}
+	/**
+	* Returns the HEX8 value of the colour as a CSS hexadecimal string.
+	*
+	* @param allow4Char - Allow four-digit shorthand when possible.
+	* @returns CSS hexadecimal string.
+	*/
+	toHex8String(allow4Char) {
+		return `#${this.toHex8(allow4Char)}`;
 	}
 	/**
 	* Returns the colour as a HSVA object.
+	*
+	* @returns HSV and alpha values in `[0, 1]`.
 	*/
 	toHsv() {
-		const { r: t, g: r, b: e, a: s } = this, { h: n, s: g, v: a } = q(t, r, e);
+		const { r, g, b, a } = this;
+		const { h, s, v } = rgbToHsv(r, g, b);
 		return {
-			h: n,
-			s: g,
-			v: a,
-			a: s
+			h,
+			s,
+			v,
+			a
 		};
 	}
 	/**
 	* Returns the colour as an HSLA object.
+	*
+	* @returns HSL and alpha values in `[0, 1]`.
 	*/
 	toHsl() {
-		const { r: t, g: r, b: e, a: s } = this, { h: n, s: g, l: a } = G(t, r, e);
+		const { r, g, b, a } = this;
+		const { h, s, l } = rgbToHsl(r, g, b);
 		return {
-			h: n,
-			s: g,
-			l: a,
-			a: s
+			h,
+			s,
+			l,
+			a
 		};
 	}
 	/**
 	* Returns the HSLA values concatenated into a CSS3 Module format string.
 	* * `hsl(150, 100%, 50%)`
 	* * `hsla(150, 100%, 50%, 0.5)`
+	*
+	* @deprecated Use `toHslCSS4String()` for modern CSS output. This method is
+	* kept for backwards compatibility in 2.0.0.
+	*
+	* @returns CSS Color 3 HSL string.
 	*/
 	toHslString() {
-		let { h: t, s: r, l: e, a: s } = this.toHsl();
-		return t = i(t * 360), r = i(r * 100), e = i(e * 100), s = i(s * 100) / 100, s === 1 ? `hsl(${t}, ${r}%, ${e}%)` : `hsla(${t}, ${r}%, ${e}%, ${s})`;
+		let { h, s, l, a } = this.toHsl();
+		h = roundPart$1(h * 360);
+		s = roundPart$1(s * 100);
+		l = roundPart$1(l * 100);
+		a = roundPart$1(a * 100) / 100;
+		return a === 1 ? `hsl(${h}, ${s}%, ${l}%)` : `hsla(${h}, ${s}%, ${l}%, ${a})`;
 	}
 	/**
 	* Returns the HSLA values concatenated into a CSS4 Module format string.
 	* * `hsl(150deg 100% 50%)`
 	* * `hsl(150deg 100% 50% / 50%)`
+	*
+	* @returns CSS Color 4 HSL string.
 	*/
 	toHslCSS4String() {
-		let { h: t, s: r, l: e, a: s } = this.toHsl();
-		t = i(t * 360), r = i(r * 100), e = i(e * 100), s = i(s * 100);
-		const n = s < 100 ? ` / ${i(s)}%` : "";
-		return `hsl(${t}deg ${r}% ${e}%${n})`;
+		let { h, s, l, a } = this.toHsl();
+		h = roundPart$1(h * 360);
+		s = roundPart$1(s * 100);
+		l = roundPart$1(l * 100);
+		a = roundPart$1(a * 100);
+		const A = a < 100 ? ` / ${roundPart$1(a)}%` : "";
+		return `hsl(${h}deg ${s}% ${l}%${A})`;
 	}
 	/**
 	* Returns the colour as an HWBA object.
+	*
+	* @returns HWB and alpha values in `[0, 1]`.
 	*/
 	toHwb() {
-		const { r: t, g: r, b: e, a: s } = this, { h: n, w: g, b: a } = j(t, r, e);
+		const { r, g, b, a } = this;
+		const { h, w, b: bl } = rgbToHwb(r, g, b);
 		return {
-			h: n,
-			w: g,
-			b: a,
-			a: s
+			h,
+			w,
+			b: bl,
+			a
 		};
 	}
 	/**
 	* Returns the HWBA values concatenated into a string.
+	*
+	* @returns CSS Color 4 HWB string.
 	*/
 	toHwbString() {
-		let { h: t, w: r, b: e, a: s } = this.toHwb();
-		t = i(t * 360), r = i(r * 100), e = i(e * 100), s = i(s * 100);
-		const n = s < 100 ? ` / ${i(s)}%` : "";
-		return `hwb(${t}deg ${r}% ${e}%${n})`;
+		let { h, w, b, a } = this.toHwb();
+		h = roundPart$1(h * 360);
+		w = roundPart$1(w * 100);
+		b = roundPart$1(b * 100);
+		a = roundPart$1(a * 100);
+		const A = a < 100 ? ` / ${roundPart$1(a)}%` : "";
+		return `hwb(${h}deg ${w}% ${b}%${A})`;
+	}
+	/**
+	* Returns the colour as an OKLab object with alpha.
+	*
+	* @returns OKLab values and alpha in CSS Color 4 units.
+	*/
+	toOklab() {
+		const { r, g, b, a } = this;
+		const oklab = rgbToOklab(r, g, b);
+		return {
+			l: oklab.l,
+			a: oklab.a,
+			b: oklab.b,
+			alpha: a
+		};
+	}
+	/**
+	* Returns the colour as an OKLCH object with alpha.
+	*
+	* @returns OKLCH values in CSS Color 4 units and alpha in `[0, 1]`.
+	*/
+	toOklch() {
+		const { a } = this;
+		const oklch = oklabToOklch(rgbToOklab(this.r, this.g, this.b));
+		return {
+			l: oklch.l,
+			c: oklch.c,
+			h: oklch.h,
+			alpha: a
+		};
+	}
+	/**
+	* Returns the OKLab values concatenated into a CSS Color 4 string.
+	* * `oklab(0.5 0.1 -0.1)`
+	* * `oklab(0.5 0.1 -0.1 / 50%)`
+	*
+	* @returns CSS Color 4 OKLab string.
+	*/
+	toOklabString() {
+		const { l, a, b } = this.toOklab();
+		const alpha = this.a;
+		const A = alpha === 1 ? "" : ` / ${roundPart$1(alpha * 100)}%`;
+		return `oklab(${roundTo(l)} ${roundTo(a)} ${roundTo(b)}${A})`;
+	}
+	/**
+	* Returns the OKLCH values concatenated into a CSS Color 4 string.
+	* * `oklch(0.5 0.1 30deg)`
+	* * `oklch(0.5 0.1 30deg / 50%)`
+	*
+	* @returns CSS Color 4 OKLCH string.
+	*/
+	toOklchString() {
+		const { l, c, h } = this.toOklch();
+		const alpha = this.a;
+		const A = alpha === 1 ? "" : ` / ${roundPart$1(alpha * 100)}%`;
+		return `oklch(${roundTo(l)} ${roundTo(c)} ${roundTo(h)}deg${A})`;
+	}
+	/**
+	* Returns the colour as a CIE Lab object with alpha.
+	*
+	* @returns CIE Lab values in CSS Color 4 units and alpha in `[0, 1]`.
+	*/
+	toLab() {
+		const { r, g, b, a } = this;
+		const lab = rgbToLab(r, g, b);
+		return {
+			l: lab.l,
+			a: lab.a,
+			b: lab.b,
+			alpha: a
+		};
+	}
+	/**
+	* Returns the colour as a CIE LCH object with alpha.
+	*
+	* @returns CIE LCH values in CSS Color 4 units and alpha in `[0, 1]`.
+	*/
+	toLch() {
+		const { a } = this;
+		const lch = labToLch(rgbToLab(this.r, this.g, this.b));
+		return {
+			l: lch.l,
+			c: lch.c,
+			h: lch.h,
+			alpha: a
+		};
+	}
+	/**
+	* Returns the CIE Lab values concatenated into a CSS Color 4 string.
+	* * `lab(50 10 -10)`
+	* * `lab(50 10 -10 / 0.5)`
+	*
+	* @returns CSS Color 4 CIE Lab string.
+	*/
+	toLabString() {
+		const { l, a, b } = this.toLab();
+		const alpha = roundTo(this.a, 5);
+		const A = alpha === 1 ? "" : ` / ${alpha}`;
+		return `lab(${roundTo(l)} ${roundTo(a)} ${roundTo(b)}${A})`;
+	}
+	/**
+	* Returns the CIE LCH values concatenated into a CSS Color 4 string.
+	* * `lch(50 20 30deg)`
+	* * `lch(50 20 30deg / 0.5)`
+	*
+	* @returns CSS Color 4 CIE LCH string.
+	*/
+	toLchString() {
+		const { l, c, h } = this.toLch();
+		const alpha = roundTo(this.a, 5);
+		const A = alpha === 1 ? "" : ` / ${alpha}`;
+		return `lch(${roundTo(l)} ${roundTo(c)} ${roundTo(h)}deg${A})`;
 	}
 	/**
 	* Sets the alpha value of the current colour.
+	*
+	* @param alpha - New alpha in `[0, 1]`; omitted values leave it unchanged.
+	* @returns The current `Color` instance.
 	*/
-	setAlpha(t) {
-		return typeof t != "number" ? this : (this.a = N(t), this);
+	setAlpha(alpha) {
+		if (typeof alpha !== "number") return this;
+		this.a = boundAlpha(alpha);
+		return this;
 	}
 	/**
 	* Saturate the colour with a given amount.
+	*
+	* @param amount - Saturation amount in `[0, 100]`.
+	* @returns The current `Color` instance.
 	*/
-	saturate(t) {
-		if (typeof t != "number") return this;
-		const { h: r, s: e, l: s } = this.toHsl(), { r: n, g, b: a } = S(r, A(e + t / 100), s);
-		return Object.assign(this, {
-			r: n,
-			g,
-			b: a
-		}), this;
+	saturate(amount) {
+		if (typeof amount !== "number") return this;
+		const { h, s, l } = this.toHsl();
+		const { r, g, b } = hslToRgb(h, clamp01(s + amount / 100), l);
+		this.r = r;
+		this.g = g;
+		this.b = b;
+		return this;
 	}
 	/**
 	* Desaturate the colour with a given amount.
+	*
+	* @param amount - Desaturation amount in `[0, 100]`.
+	* @returns The current `Color` instance.
 	*/
-	desaturate(t) {
-		return typeof t == "number" ? this.saturate(-t) : this;
+	desaturate(amount) {
+		return typeof amount === "number" ? this.saturate(-amount) : this;
 	}
 	/**
 	* Completely desaturates a colour into greyscale.
-	* Same as calling `desaturate(100)`
+	* Same as calling `desaturate(100)`.
+	*
+	* @returns The current `Color` instance.
 	*/
 	greyscale() {
 		return this.saturate(-100);
 	}
 	/**
 	* Increase the colour lightness with a given amount.
+	*
+	* @param amount - Lightness amount in `[0, 100]`.
+	* @returns The current `Color` instance.
 	*/
-	lighten(t) {
-		if (typeof t != "number") return this;
-		const { h: r, s: e, l: s } = this.toHsl(), { r: n, g, b: a } = S(r, e, A(s + t / 100));
-		return Object.assign(this, {
-			r: n,
-			g,
-			b: a
-		}), this;
+	lighten(amount) {
+		if (typeof amount !== "number") return this;
+		const { h, s, l } = this.toHsl();
+		const { r, g, b } = hslToRgb(h, s, clamp01(l + amount / 100));
+		this.r = r;
+		this.g = g;
+		this.b = b;
+		return this;
 	}
 	/**
 	* Decrease the colour lightness with a given amount.
+	*
+	* @param amount - Darkness amount in `[0, 100]`.
+	* @returns The current `Color` instance.
 	*/
-	darken(t) {
-		return typeof t == "number" ? this.lighten(-t) : this;
+	darken(amount) {
+		return typeof amount === "number" ? this.lighten(-amount) : this;
 	}
 	/**
 	* Spin takes a positive or negative amount within [-360, 360] indicating the change of hue.
 	* Values outside of this range will be wrapped into this range.
+	*
+	* @param amount - Hue rotation in degrees.
+	* @returns The current `Color` instance.
 	*/
-	spin(t) {
-		if (typeof t != "number") return this;
-		const { h: r, s: e, l: s } = this.toHsl(), { r: n, g, b: a } = S(A((r * 360 + t) % 360 / 360), e, s);
-		return Object.assign(this, {
-			r: n,
-			g,
-			b: a
-		}), this;
-	}
-	/** Returns a clone of the current `Color` instance. */
-	clone() {
-		return new rr(this);
+	spin(amount) {
+		if (typeof amount !== "number") return this;
+		const { h, s, l } = this.toHsl();
+		const { r, g, b } = hslToRgb(clamp01((h * 360 + amount) % 360 / 360), s, l);
+		this.r = r;
+		this.g = g;
+		this.b = b;
+		return this;
 	}
 	/**
-	* Returns the colour value in CSS valid string format.
+	* Returns a clone of the current `Color` instance.
+	*
+	* @returns A new independent `Color`.
 	*/
-	toString(t) {
-		const { format: r } = this;
-		return r === "hex" ? this.toHexString(t) : r === "hsl" ? this.toHslString() : r === "hwb" ? this.toHwbString() : this.toRgbString();
+	clone() {
+		return new Color(this);
+	}
+	/**
+	* Returns the colour value in the most modern CSS Color 4 string format
+	* supported for the current colour format.
+	*
+	* @param allowShort - Allow hexadecimal shorthand when the format is HEX.
+	* @returns CSS Color 4 string for the configured format.
+	*/
+	toString(allowShort) {
+		const { format } = this;
+		if (format === "hex") return this.toHexString(allowShort);
+		if (format === "hsl") return this.toHslCSS4String();
+		if (format === "hwb") return this.toHwbString();
+		if (format === "oklab") return this.toOklabString();
+		if (format === "oklch") return this.toOklchString();
+		if (format === "lab") return this.toLabString();
+		if (format === "lch") return this.toLchString();
+		return this.toRgbCSS4String();
 	}
 };
 // src/ts/colorPalette.ts
@@ -1990,7 +3146,7 @@ var rr = class rr {
 * // => { hue: 0, hueSteps: 12, lightSteps: 10, saturation: 80, colors: Array<Color> }
 */
 var ColorPalette = class {
-	static Color = rr;
+	static Color = Color;
 	hue;
 	hueSteps;
 	lightSteps;
@@ -2017,7 +3173,7 @@ var ColorPalette = class {
 		}
 		const colors = [];
 		const hueStep = 360 / hueSteps;
-		const half = rr.roundPart((lightSteps - (lightSteps % 2 ? 1 : 0)) / 2);
+		const half = Color.roundPart((lightSteps - (lightSteps % 2 ? 1 : 0)) / 2);
 		const steps1To13 = [
 			.25,
 			.2,
@@ -2045,7 +3201,7 @@ var ColorPalette = class {
 		for (let i = 0; i < hueSteps; i += 1) {
 			const currentHue = (hue + i * hueStep) % 360;
 			lightnessArray.forEach((l) => {
-				const newColor = new rr({
+				const newColor = new Color({
 					h: currentHue,
 					s: 100,
 					l: l * 100
@@ -2079,7 +3235,11 @@ const colorPickerLabels = {
 	lightnessLabel: "Lightness",
 	redLabel: "Red",
 	greenLabel: "Green",
-	blueLabel: "Blue"
+	blueLabel: "Blue",
+	chromaLabel: "Chroma",
+	aLabel: "Green-Red Axis",
+	bLabel: "Blue-Yellow Axis",
+	brightnessLabel: "Brightness"
 };
 // src/ts/util/colorNames.ts
 /** A list of 17 color names used for WAI-ARIA compliance. */
@@ -2102,6 +3262,460 @@ const colorNames = [
 	"magenta",
 	"pink"
 ];
+// src/ts/util/colorFormats.ts
+/**
+* The alpha channel component, shared by all the numeric color formats.
+*
+* The input holds a percentage, the color source object holds a `[0, 1]` value.
+*/
+const alphaComponent = {
+	key: "alpha",
+	source: "alpha",
+	label: "alphaLabel",
+	prefix: "A",
+	min: 0,
+	max: 100,
+	step: "1",
+	parse: 100,
+	display: 100,
+	precision: 0
+};
+/**
+* Appends the alpha channel component to the color components of a format.
+*
+* The `RGB`, `HSL`, `HWB` and `HSV` color spaces use the `a` key for the alpha
+* channel, the CSS Color 4 ones use the `alpha` key.
+*
+* @param components the color components of the format
+* @param source the alpha channel key of the color source object
+* @returns the color components with the alpha channel appended
+*/
+const withAlpha = (components, source = "alpha") => [...components, {
+	...alphaComponent,
+	source
+}];
+/**
+* The configuration of every numeric color format supported by `ColorPicker`.
+*
+* The component values are read in the native units of the color space, so the
+* parsed color source object is passed to `Color` without any normalization.
+*/
+const colorFormats = {
+	rgb: {
+		sourceFormat: "rgb",
+		values: (color) => color.toRgb(),
+		components: withAlpha([
+			{
+				key: "red",
+				source: "r",
+				label: "redLabel",
+				prefix: "R",
+				min: 0,
+				max: 255,
+				step: "1",
+				parse: 1,
+				display: 1,
+				precision: 0
+			},
+			{
+				key: "green",
+				source: "g",
+				label: "greenLabel",
+				prefix: "G",
+				min: 0,
+				max: 255,
+				step: "1",
+				parse: 1,
+				display: 1,
+				precision: 0
+			},
+			{
+				key: "blue",
+				source: "b",
+				label: "blueLabel",
+				prefix: "B",
+				min: 0,
+				max: 255,
+				step: "1",
+				parse: 1,
+				display: 1,
+				precision: 0
+			}
+		], "a")
+	},
+	hsl: {
+		sourceFormat: "hsl",
+		values: (color) => color.toHsl(),
+		components: withAlpha([
+			{
+				key: "hue",
+				source: "h",
+				label: "hueLabel",
+				prefix: "H",
+				min: 0,
+				max: 360,
+				step: "1",
+				parse: 1,
+				display: 360,
+				precision: 0,
+				unit: "°"
+			},
+			{
+				key: "saturation",
+				source: "s",
+				label: "saturationLabel",
+				prefix: "S",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			},
+			{
+				key: "lightness",
+				source: "l",
+				label: "lightnessLabel",
+				prefix: "L",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			}
+		], "a")
+	},
+	hwb: {
+		sourceFormat: "hwb",
+		values: (color) => color.toHwb(),
+		components: withAlpha([
+			{
+				key: "hue",
+				source: "h",
+				label: "hueLabel",
+				prefix: "H",
+				min: 0,
+				max: 360,
+				step: "1",
+				parse: 1,
+				display: 360,
+				precision: 0,
+				unit: "°"
+			},
+			{
+				key: "whiteness",
+				source: "w",
+				label: "whitenessLabel",
+				prefix: "W",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			},
+			{
+				key: "blackness",
+				source: "b",
+				label: "blacknessLabel",
+				prefix: "B",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			}
+		], "a")
+	},
+	hsv: {
+		sourceFormat: "hsv",
+		values: (color) => color.toHsv(),
+		components: withAlpha([
+			{
+				key: "hue",
+				source: "h",
+				label: "hueLabel",
+				prefix: "H",
+				min: 0,
+				max: 360,
+				step: "1",
+				parse: 1,
+				display: 360,
+				precision: 0,
+				unit: "°"
+			},
+			{
+				key: "saturation",
+				source: "s",
+				label: "saturationLabel",
+				prefix: "S",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			},
+			{
+				key: "brightness",
+				source: "v",
+				label: "brightnessLabel",
+				prefix: "V",
+				min: 0,
+				max: 100,
+				step: "1",
+				parse: 1,
+				display: 100,
+				precision: 0,
+				unit: "%"
+			}
+		], "a")
+	},
+	lab: {
+		sourceFormat: "lab",
+		values: (color) => color.toLab(),
+		components: withAlpha([
+			{
+				key: "lightness",
+				source: "l",
+				label: "lightnessLabel",
+				prefix: "L",
+				min: 0,
+				max: 100,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2
+			},
+			{
+				key: "a",
+				source: "a",
+				label: "aLabel",
+				prefix: "A",
+				min: -125,
+				max: 125,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2
+			},
+			{
+				key: "b",
+				source: "b",
+				label: "bLabel",
+				prefix: "B",
+				min: -125,
+				max: 125,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2
+			}
+		])
+	},
+	lch: {
+		sourceFormat: "lch",
+		values: (color) => color.toLch(),
+		components: withAlpha([
+			{
+				key: "lightness",
+				source: "l",
+				label: "lightnessLabel",
+				prefix: "L",
+				min: 0,
+				max: 100,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2
+			},
+			{
+				key: "chroma",
+				source: "c",
+				label: "chromaLabel",
+				prefix: "C",
+				min: 0,
+				max: 150,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2
+			},
+			{
+				key: "hue",
+				source: "h",
+				label: "hueLabel",
+				prefix: "H",
+				min: 0,
+				max: 360,
+				step: "0.1",
+				parse: 1,
+				display: 1,
+				precision: 2,
+				unit: "°"
+			}
+		])
+	},
+	oklab: {
+		sourceFormat: "oklab",
+		values: (color) => color.toOklab(),
+		components: withAlpha([
+			{
+				key: "lightness",
+				source: "l",
+				label: "lightnessLabel",
+				prefix: "L",
+				min: 0,
+				max: 1,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 4
+			},
+			{
+				key: "a",
+				source: "a",
+				label: "aLabel",
+				prefix: "A",
+				min: -.4,
+				max: .4,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 4
+			},
+			{
+				key: "b",
+				source: "b",
+				label: "bLabel",
+				prefix: "B",
+				min: -.4,
+				max: .4,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 4
+			}
+		])
+	},
+	oklch: {
+		sourceFormat: "oklch",
+		values: (color) => color.toOklch(),
+		components: withAlpha([
+			{
+				key: "lightness",
+				source: "l",
+				label: "lightnessLabel",
+				prefix: "L",
+				min: 0,
+				max: 1,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 4
+			},
+			{
+				key: "chroma",
+				source: "c",
+				label: "chromaLabel",
+				prefix: "C",
+				min: 0,
+				max: .4,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 4
+			},
+			{
+				key: "hue",
+				source: "h",
+				label: "hueLabel",
+				prefix: "H",
+				min: 0,
+				max: 360,
+				step: "0.01",
+				parse: 1,
+				display: 1,
+				precision: 2,
+				unit: "°"
+			}
+		])
+	}
+};
+// src/ts/util/roundValue.ts
+/**
+* Rounds a value to a given number of decimals.
+*
+* @param value the value to round
+* @param precision the number of decimals, zero rounds to an integer
+* @returns the rounded value
+*/
+const roundValue = (value, precision) => precision ? Number(value.toFixed(precision)) : Color.roundPart(value);
+// src/ts/util/getColorLabel.ts
+/**
+* Returns the colour label of a color in the given color format.
+*
+* @param color the color to label
+* @param format the color format
+* @returns the colour label
+*/
+const getColorLabel = (color, format) => {
+	const config = colorFormats[format];
+	if (!config) return "";
+	const values = config.values(color);
+	const parts = config.components.filter((c) => c.key !== "alpha").map((c) => {
+		return `${roundValue((values[c.source] ?? 0) * c.display, c.precision)}${c.unit || ""}`;
+	});
+	return `${format.toUpperCase()}: ${parts.join(", ")}`;
+};
+// src/ts/util/getColorString.ts
+/**
+* Returns the value of a color in the given color format.
+*
+* The hexadecimal format allows the three characters shorthand, the other
+* formats use the CSS Color 4 Module syntax.
+*
+* @param color the color to serialize
+* @param format the color format
+* @returns the serialized color value
+*/
+const getColorString = (color, format) => {
+	switch (format) {
+		case "hex": return color.toHexString(true);
+		case "hsl": return color.toHslCSS4String();
+		case "hwb": return color.toHwbString();
+		case "hsv": {
+			const { h, s, v, a } = color.toHsv();
+			return `hsv(${Color.roundPart(h * 360)} ${Color.roundPart(s * 100)}% ${Color.roundPart(v * 100)}%${a === 1 ? "" : ` / ${Color.roundPart(a * 100)}%`})`;
+		}
+		case "lab": return color.toLabString();
+		case "lch": return color.toLchString();
+		case "oklab": return color.toOklabString();
+		case "oklch": return color.toOklchString();
+		default: return color.toRgbCSS4String();
+	}
+};
+// src/ts/util/getHue.ts
+/**
+* Returns a normalized hue in degrees, in the `[0, 360)` range.
+*
+* The color space conversions may return a hue of `360` for the colors with a
+* `0` degrees hue, the value is wrapped around to keep it in range.
+*
+* @param h the normalized hue, in the `[0, 1]` range
+* @returns the hue in degrees
+*/
+const getHue = (h) => {
+	const degrees = roundValue(h * 360, 5);
+	return degrees >= 360 ? 0 : degrees;
+};
 // src/ts/util/isValidJSON.ts
 /**
 * Check if a string is valid JSON string.
@@ -2121,6 +3735,19 @@ const isValidJSON = (str) => {
 // src/ts/util/vHidden.ts
 const vHidden = "v-hidden";
 // src/ts/util/getColorForm.ts
+/** The hexadecimal value component, the only text input of the color form. */
+const hexComponent = {
+	key: "hex",
+	label: "hexLabel",
+	prefix: "#",
+	type: "text",
+	min: 0,
+	max: 100,
+	step: "1",
+	parse: 1,
+	display: 1,
+	precision: 0
+};
 /**
 * Returns the color form for `ColorPicker`.
 *
@@ -2133,35 +3760,16 @@ const getColorForm = (self) => {
 		tagName: "div",
 		className: `color-form ${format}`
 	});
-	let components = ["hex"];
-	if (format === "rgb") components = [
-		"red",
-		"green",
-		"blue",
-		"alpha"
-	];
-	else if (format === "hsl") components = [
-		"hue",
-		"saturation",
-		"lightness",
-		"alpha"
-	];
-	else if (format === "hwb") components = [
-		"hue",
-		"whiteness",
-		"blackness",
-		"alpha"
-	];
-	components.forEach((c) => {
-		const [C] = format === "hex" ? ["#"] : toUpperCase(c).split("");
-		const cID = `color_${format}_${c}_${id}`;
-		const formatLabel = componentLabels[`${c}Label`];
+	const config = colorFormats[format];
+	(format === "hex" || !config ? [hexComponent] : config.components).forEach((c) => {
+		const cID = `color_${format}_${c.key}_${id}`;
+		const formatLabel = componentLabels[c.label];
 		const cInputLabel = createElement({ tagName: "label" });
 		setAttribute(cInputLabel, "for", cID);
 		cInputLabel.append(createElement({
 			tagName: "span",
 			ariaHidden: "true",
-			innerText: `${C}:`
+			innerText: `${c.prefix}:`
 		}), createElement({
 			tagName: "span",
 			className: vHidden,
@@ -2170,27 +3778,16 @@ const getColorForm = (self) => {
 		const cInput = createElement({
 			tagName: "input",
 			id: cID,
-			type: format === "hex" ? "text" : "number",
-			value: c === "alpha" ? "100" : "0",
-			className: `color-input ${c}`,
+			type: c.type || "number",
+			value: c.key === "alpha" ? "100" : "0",
+			className: `color-input ${c.key}`,
 			autocomplete: "off",
 			spellcheck: false
 		});
-		let max = "100";
-		let step = "1";
-		if (c !== "alpha") {
-			if (format === "rgb") {
-				max = "255";
-				step = "1";
-			} else if (c === "hue") {
-				max = "360";
-				step = "1";
-			}
-		}
 		ObjectAssign(cInput, {
-			min: "0",
-			max,
-			step
+			min: `${c.min}`,
+			max: `${c.max}`,
+			step: c.step
 		});
 		colorForm.append(cInputLabel, cInput);
 	});
@@ -2205,12 +3802,13 @@ const getColorForm = (self) => {
 */
 const getColorControls = (self) => {
 	const { format, componentLabels } = self;
-	const { hueLabel, alphaLabel, lightnessLabel, saturationLabel, whitenessLabel, blacknessLabel } = componentLabels;
+	const { hueLabel, alphaLabel, lightnessLabel, saturationLabel, whitenessLabel, blacknessLabel, brightnessLabel } = componentLabels;
 	const max1 = format === "hsl" ? 360 : 100;
 	const max2 = format === "hsl" ? 100 : 360;
 	const max3 = 100;
 	let ctrl1Label = format === "hsl" ? `${hueLabel} & ${lightnessLabel}` : `${lightnessLabel} & ${saturationLabel}`;
 	ctrl1Label = format === "hwb" ? `${whitenessLabel} & ${blacknessLabel}` : ctrl1Label;
+	ctrl1Label = format === "hsv" ? `${brightnessLabel} & ${saturationLabel}` : ctrl1Label;
 	const ctrl2Label = format === "hsl" ? `${saturationLabel}` : `${hueLabel}`;
 	const colorControls = createElement({
 		tagName: "div",
@@ -2271,7 +3869,7 @@ const getColorControls = (self) => {
 * Returns a color-defaults with given values and class.
 */
 const getColorMenu = (self, colorsSource, menuClass) => {
-	const { input, format, componentLabels } = self;
+	const { format, componentLabels } = self;
 	const { defaultsLabel, presetsLabel } = componentLabels;
 	const isOptionsMenu = menuClass === "color-options";
 	const isPalette = colorsSource instanceof ColorPalette;
@@ -2310,11 +3908,12 @@ const getColorMenu = (self, colorsSource, menuClass) => {
 	});
 	colorsArray.forEach((x) => {
 		let [value, label] = typeof x === "string" ? x.trim().split(":") : [];
-		if (x instanceof rr) {
+		if (x instanceof Color) {
 			value = x.toHexString();
 			label = value;
 		}
-		const isActive = new rr(x instanceof rr ? x : value, format).toString() === getAttribute(input, "value");
+		const color = new Color(x instanceof Color ? x : value, format);
+		const isActive = getColorString(color, format) === getColorString(self.color, format);
 		const option = createElement({
 			tagName: "li",
 			className: `color-option${isActive ? " active" : ""}`,
@@ -2338,9 +3937,9 @@ const getColorMenu = (self, colorsSource, menuClass) => {
 const setMarkup = (self) => {
 	const { input, parent, format, id, componentLabels, colorKeywords, colorPresets } = self;
 	const colorValue = getAttribute(input, "value") || "#fff";
-	const { nonColors } = rr;
+	const { nonColors } = Color;
 	const { toggleLabel, pickerLabel, formatLabel, hexLabel } = componentLabels;
-	self.color = new rr(nonColors.includes(colorValue) ? "#fff" : colorValue, format);
+	self.color = new Color(nonColors.includes(colorValue) ? "#fff" : colorValue, format);
 	const formatString = format === "hex" ? hexLabel : toUpperCase(format);
 	const pickerBtn = createElement({
 		id: `picker-btn-${id}`,
@@ -2401,7 +4000,7 @@ const setMarkup = (self) => {
 	setAttribute(input, tabindex, "-1");
 };
 // package.json
-var version = "2.0.4";
+var version = "3.0.0";
 // src/ts/index.ts
 const colorPickerString = "color-picker";
 const colorPickerSelector = `[data-function="${colorPickerString}"]`;
@@ -2413,7 +4012,7 @@ const colorPickerDefaults = {
 	colorPresets: false,
 	colorKeywords: false
 };
-const { roundPart, nonColors } = rr;
+const { roundPart, nonColors } = Color;
 const getColorPickerInstance = (element) => getInstance(element, colorPickerString);
 const initColorPicker = (element) => new ColorPicker(element);
 /**
@@ -2494,7 +4093,7 @@ const showDropdown = (self, dropdown) => {
 * @see http://thednp.github.io/color-picker
 */
 var ColorPicker = class {
-	static Color = rr;
+	static Color = Color;
 	static ColorPalette = ColorPalette;
 	static getInstance = getColorPickerInstance;
 	static init = initColorPicker;
@@ -2562,7 +4161,7 @@ var ColorPicker = class {
 		ObjectAssign(this.colorLabels, ObjectFromEntries(translatedColorLabels.map((c, i) => [colorNames[i], c])));
 		const tempComponentLabels = isString(componentLabels) && isValidJSON(componentLabels) ? JSON.parse(componentLabels) : componentLabels;
 		this.componentLabels = ObjectAssign({ ...colorPickerLabels }, tempComponentLabels);
-		this.color = new rr(input.value || "#fff", format);
+		this.color = new Color(input.value || "#fff", format);
 		this.format = format;
 		if (isArray(colorKeywords) && colorKeywords.length) this.colorKeywords = colorKeywords;
 		else if (isString(colorKeywords) && colorKeywords.length) this.colorKeywords = colorKeywords.split(",").map((x) => x.trim());
@@ -2622,6 +4221,22 @@ var ColorPicker = class {
 	get rgb() {
 		return this.color.toRgb();
 	}
+	/** Returns the current colour value in {l,a,b,alpha} object format. */
+	get lab() {
+		return this.color.toLab();
+	}
+	/** Returns the current colour value in {l,c,h,alpha} object format. */
+	get lch() {
+		return this.color.toLch();
+	}
+	/** Returns the current colour value in {l,a,b,alpha} object format. */
+	get oklab() {
+		return this.color.toOklab();
+	}
+	/** Returns the current colour value in {l,c,h,alpha} object format. */
+	get oklch() {
+		return this.color.toOklch();
+	}
 	/** Returns the current colour brightness. */
 	get brightness() {
 		return this.color.brightness;
@@ -2638,12 +4253,12 @@ var ColorPicker = class {
 	/** Checks if the current input value is a valid colour. */
 	get isValid() {
 		const inputValue = this.input.value;
-		return inputValue !== "" && new rr(inputValue).isValid;
+		return inputValue !== "" && new Color(inputValue).isValid;
 	}
 	/** Returns the colour appearance, usually the closest colour name for the current value. */
 	get appearance() {
 		const { colorLabels, hsl, hsv, format } = this;
-		const hue = roundPart(hsl.h * 360);
+		const hue = roundPart(getHue(hsl.h));
 		const saturationSource = format === "hsl" ? hsl.s : hsv.s;
 		const saturation = roundPart(saturationSource * 100);
 		const lightness = roundPart(hsl.l * 100);
@@ -2674,7 +4289,7 @@ var ColorPicker = class {
 		const [v1, v2, v3] = visuals;
 		const { offsetHeight } = v1;
 		const hue = controlPositions.c2y / offsetHeight;
-		const { r, g, b } = new rr({
+		const { r, g, b } = new Color({
 			h: hue * 360,
 			s: 100,
 			l: 50
@@ -2682,7 +4297,7 @@ var ColorPicker = class {
 		const whiteGrad = "linear-gradient(rgb(255,255,255) 0%, rgb(255,255,255) 100%)";
 		const alpha = 1 - controlPositions.c3y / offsetHeight;
 		const roundA = roundPart(alpha * 100) / 100;
-		const fill = new rr({
+		const fill = new Color({
 			h: hue * 360,
 			s: 100,
 			l: 50,
@@ -2773,7 +4388,7 @@ var ColorPicker = class {
 		let newColor = newOption;
 		newColor = nonColors.includes(newColor) ? "white" : newColor;
 		newColor = newColor === "transparent" ? "rgba(0,0,0,0)" : newColor;
-		const { r, g, b, a } = new rr(newColor);
+		const { r, g, b, a } = new Color(newColor);
 		ObjectAssign(this.color, {
 			r,
 			g,
@@ -2904,37 +4519,25 @@ var ColorPicker = class {
 	/** The event listener of the colour form inputs. */
 	changeHandler = () => {
 		let colorSource;
-		const { inputs, format, value: currentValue, input, controlPositions, visuals } = this;
+		const { inputs, format, value: currentValue, input } = this;
 		const { activeElement } = getDocument(input);
-		const { offsetHeight } = visuals[0];
-		const [i1, , , i4] = inputs;
-		const [v1, v2, v3, v4] = format === "rgb" ? inputs.map((i) => parseFloat(i.value) / (i === i4 ? 100 : 1)) : inputs.map((i) => parseFloat(i.value) / (i !== i1 ? 100 : 360));
+		const [i1] = inputs;
+		const config = colorFormats[format];
 		const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
-		const alpha = i4 ? v4 : 1 - controlPositions.c3y / offsetHeight;
 		if (activeElement === input || activeElement && inputs.includes(activeElement)) {
 			if (activeElement === input) {
 				if (isNonColorValue) colorSource = currentValue === "transparent" ? "rgba(0,0,0,0)" : "rgb(0,0,0)";
 				else colorSource = currentValue;
-			} else if (format === "hex") colorSource = i1.value;
-			else if (format === "hsl") colorSource = {
-				h: v1,
-				s: v2,
-				l: v3,
-				a: alpha
-			};
-			else if (format === "hwb") colorSource = {
-				h: v1,
-				w: v2,
-				b: v3,
-				a: alpha
-			};
-			else colorSource = {
-				r: v1,
-				g: v2,
-				b: v3,
-				a: alpha
-			};
-			const { r, g, b, a } = new rr(colorSource);
+			} else if (format === "hex" || !config) colorSource = i1.value;
+			else {
+				const source = { format: config.sourceFormat };
+				config.components.forEach((c, index) => {
+					const componentInput = inputs[index];
+					source[c.source] = componentInput ? parseFloat(componentInput.value) / c.parse : 0;
+				});
+				colorSource = source;
+			}
+			const { r, g, b, a } = new Color(colorSource);
 			ObjectAssign(this.color, {
 				r,
 				g,
@@ -2969,7 +4572,7 @@ var ColorPicker = class {
 		const saturation = offsetX / offsetWidth;
 		const lightness = 1 - offsetY / offsetHeight;
 		const alpha = 1 - controlPositions.c3y / offsetHeight;
-		const { r, g, b, a } = new rr({
+		const { r, g, b, a } = new Color({
 			h: hue * 360,
 			s: saturation * 100,
 			v: lightness * 100,
@@ -3005,7 +4608,7 @@ var ColorPicker = class {
 		const saturation = controlPositions.c1x / offsetWidth;
 		const lightness = 1 - controlPositions.c1y / offsetHeight;
 		const alpha = 1 - controlPositions.c3y / offsetHeight;
-		const { r, g, b, a } = new rr({
+		const { r, g, b, a } = new Color({
 			h: hue * 360,
 			s: saturation * 100,
 			v: lightness * 100,
@@ -3079,12 +4682,11 @@ var ColorPicker = class {
 	}
 	/** Updates control knobs' positions. */
 	setControlPositions() {
-		const { visuals, color, hsv } = this;
+		const { visuals, color } = this;
 		const { offsetHeight, offsetWidth } = visuals[0];
 		const alpha = color.a;
-		const hue = hsv.h;
-		const saturation = hsv.s;
-		const lightness = hsv.v;
+		const { h, s: saturation, v: lightness } = color.toHsv();
+		const hue = getHue(h) / 360;
 		this.controlPositions.c1x = saturation * offsetWidth;
 		this.controlPositions.c1y = (1 - lightness) * offsetHeight;
 		this.controlPositions.c2y = hue * offsetHeight;
@@ -3094,32 +4696,23 @@ var ColorPicker = class {
 	updateAppearance() {
 		const { componentLabels, color, parent, hsv, hex, format, controlKnobs } = this;
 		const { appearanceLabel, hexLabel, valueLabel } = componentLabels;
-		let { r, g, b } = color.toRgb();
 		const [knob1, knob2, knob3] = controlKnobs;
-		const hue = roundPart(hsv.h * 360);
+		const hue = roundPart(getHue(hsv.h));
 		const alpha = color.a;
 		const saturation = roundPart(hsv.s * 100);
 		const lightness = roundPart(hsv.v * 100);
 		const colorName = this.appearance;
-		let colorLabel = `${hexLabel} ${hex.split("").join(" ")}`;
+		const colorLabel = format === "hex" ? `${hexLabel} ${hex.split("").join(" ")}` : getColorLabel(color, format) || `${hexLabel} ${hex.split("").join(" ")}`;
 		if (format === "hwb") {
 			const { hwb } = this;
 			const whiteness = roundPart(hwb.w * 100);
 			const blackness = roundPart(hwb.b * 100);
-			colorLabel = `HWB: ${hue}°, ${whiteness}%, ${blackness}%`;
 			setAttribute(knob1, ariaValueText, `${whiteness}% & ${blackness}%`);
 			setAttribute(knob1, ariaValueNow, `${whiteness}`);
 			setAttribute(knob2, ariaDescription, `${valueLabel}: ${colorLabel}. ${appearanceLabel}: ${colorName}.`);
 			setAttribute(knob2, ariaValueText, `${hue}%`);
 			setAttribute(knob2, ariaValueNow, `${hue}`);
 		} else {
-			[r, g, b] = [
-				r,
-				g,
-				b
-			].map(roundPart);
-			colorLabel = format === "hsl" ? `HSL: ${hue}°, ${saturation}%, ${lightness}%` : colorLabel;
-			colorLabel = format === "rgb" ? `RGB: ${r}, ${g}, ${b}` : colorLabel;
 			setAttribute(knob1, ariaValueText, `${lightness}% & ${saturation}%`);
 			setAttribute(knob1, ariaValueNow, `${lightness}`);
 			setAttribute(knob2, ariaDescription, `${valueLabel}: ${colorLabel}. ${appearanceLabel}: ${colorName}.`);
@@ -3129,7 +4722,7 @@ var ColorPicker = class {
 		const alphaValue = roundPart(alpha * 100);
 		setAttribute(knob3, ariaValueText, `${alphaValue}%`);
 		setAttribute(knob3, ariaValueNow, `${alphaValue}`);
-		const newColor = color.toString();
+		const newColor = color.toRgbCSS4String();
 		setElementStyle(this.input, { backgroundColor: newColor });
 		if (!this.isDark) {
 			if (hasClass(parent, "txt-dark")) removeClass(parent, "txt-dark");
@@ -3160,43 +4753,18 @@ var ColorPicker = class {
 	* @param isPrevented when `true`, the component original event is prevented
 	*/
 	updateInputs(isPrevented) {
-		const { value: oldColor, format, inputs, color, hsl } = this;
-		const [i1, i2, i3, i4] = inputs;
-		const alpha = roundPart(color.a * 100);
-		const hue = roundPart(hsl.h * 360);
-		let newColor = color.toString();
-		if (format === "hex") {
-			newColor = this.color.toHexString(true);
-			i1.value = this.hex;
-		} else if (format === "hsl") {
-			const lightness = roundPart(hsl.l * 100);
-			const saturation = roundPart(hsl.s * 100);
-			newColor = this.color.toHslString();
-			i1.value = `${hue}`;
-			i2.value = `${saturation}`;
-			i3.value = `${lightness}`;
-			i4.value = `${alpha}`;
-		} else if (format === "hwb") {
-			const { w, b } = this.hwb;
-			const whiteness = roundPart(w * 100);
-			const blackness = roundPart(b * 100);
-			newColor = this.color.toHwbString();
-			i1.value = `${hue}`;
-			i2.value = `${whiteness}`;
-			i3.value = `${blackness}`;
-			i4.value = `${alpha}`;
-		} else if (format === "rgb") {
-			let { r, g, b } = this.rgb;
-			[r, g, b] = [
-				r,
-				g,
-				b
-			].map(roundPart);
-			newColor = this.color.toRgbString();
-			i1.value = `${r}`;
-			i2.value = `${g}`;
-			i3.value = `${b}`;
-			i4.value = `${alpha}`;
+		const { value: oldColor, format, inputs, color } = this;
+		const [i1] = inputs;
+		const config = colorFormats[format];
+		const newColor = getColorString(color, format);
+		if (format === "hex") i1.value = this.hex;
+		else if (config) {
+			const values = config.values(color);
+			config.components.forEach((c, index) => {
+				const componentInput = inputs[index];
+				if (!componentInput) return;
+				componentInput.value = `${roundValue((values[c.source] ?? 0) * c.display, c.precision)}`;
+			});
 		}
 		this.value = newColor;
 		if (!isPrevented && newColor !== oldColor) firePickerChange(this);
@@ -3241,7 +4809,7 @@ var ColorPicker = class {
 		const openDropdown = openPicker ? colorPicker : colorMenu;
 		const relatedBtn = openPicker ? pickerToggle : menuToggle;
 		const animationDuration = openDropdown && getElementTransitionDuration(openDropdown);
-		this.value = this.color.toString(true);
+		this.value = getColorString(this.color, this.format);
 		if (openDropdown) {
 			removeClass(openDropdown, "show");
 			setAttribute(relatedBtn, ariaExpanded, "false");

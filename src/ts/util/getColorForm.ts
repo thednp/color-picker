@@ -1,7 +1,23 @@
-import { createElement, ObjectAssign, setAttribute, toUpperCase } from "@thednp/shorty";
+import { createElement, ObjectAssign, setAttribute } from "@thednp/shorty";
 
 import vHidden from "./vHidden";
+import colorFormats from "./colorFormats";
+import ColorFormatComponent from "../interface/colorFormatComponent";
 import ColorPicker from "../index";
+
+/** The hexadecimal value component, the only text input of the color form. */
+const hexComponent: ColorFormatComponent = {
+  key: "hex",
+  label: "hexLabel",
+  prefix: "#",
+  type: "text",
+  min: 0,
+  max: 100,
+  step: "1",
+  parse: 1,
+  display: 1,
+  precision: 0,
+};
 
 /**
  * Returns the color form for `ColorPicker`.
@@ -16,25 +32,19 @@ const getColorForm = (self: ColorPicker): HTMLElement => {
     className: `color-form ${format}`,
   }) as HTMLElement;
 
-  let components = ["hex"];
-  if (format === "rgb") components = ["red", "green", "blue", "alpha"];
-  else if (format === "hsl") {
-    components = ["hue", "saturation", "lightness", "alpha"];
-  } else if (format === "hwb") {
-    components = ["hue", "whiteness", "blackness", "alpha"];
-  }
+  const config = colorFormats[format];
+  const components = format === "hex" || !config ? [hexComponent] : config.components;
 
-  components.forEach((c: string): void => {
-    const [C] = format === "hex" ? ["#"] : toUpperCase(c).split("");
-    const cID = `color_${format}_${c}_${id}`;
-    const formatLabel = componentLabels[`${c}Label`];
+  components.forEach((c: ColorFormatComponent): void => {
+    const cID = `color_${format}_${c.key}_${id}`;
+    const formatLabel = componentLabels[c.label];
     const cInputLabel = createElement({ tagName: "label" }) as HTMLElement;
     setAttribute(cInputLabel, "for", cID);
     cInputLabel.append(
       createElement({
         tagName: "span",
         ariaHidden: "true",
-        innerText: `${C}:`,
+        innerText: `${c.prefix}:`,
       }) as HTMLElement,
       createElement({
         tagName: "span",
@@ -46,29 +56,17 @@ const getColorForm = (self: ColorPicker): HTMLElement => {
       tagName: "input",
       id: cID,
       // name: cID, - prevent saving the value to a form
-      type: format === "hex" ? "text" : "number",
-      value: c === "alpha" ? "100" : "0",
-      className: `color-input ${c}`,
+      type: c.type || "number",
+      value: c.key === "alpha" ? "100" : "0",
+      className: `color-input ${c.key}`,
       autocomplete: "off",
       spellcheck: false,
     } as Partial<HTMLInputElement>) as HTMLInputElement;
 
-    // alpha
-    let max = "100";
-    let step = "1";
-    if (c !== "alpha") {
-      if (format === "rgb") {
-        max = "255";
-        step = "1";
-      } else if (c === "hue") {
-        max = "360";
-        step = "1";
-      }
-    }
     ObjectAssign(cInput, {
-      min: "0",
-      max,
-      step,
+      min: `${c.min}`,
+      max: `${c.max}`,
+      step: c.step,
     });
     colorForm.append(cInputLabel, cInput);
   });

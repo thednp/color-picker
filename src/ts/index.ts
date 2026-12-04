@@ -59,12 +59,28 @@ import {
 // ColorPicker Util
 // ================
 import Color from "@thednp/color";
-import type { HSLA, HSVA, HWBA, RGBA } from "@thednp/color";
+import type {
+  ColorFormats,
+  ColorInputTypes,
+  HSLA,
+  HSVA,
+  HWBA,
+  LCHA,
+  LabA,
+  OKLabA,
+  OKLCHA,
+  RGBA,
+} from "@thednp/color";
 
 import ColorPalette from "./colorPalette";
 import colorPickerLabels from "./util/colorPickerLabels";
 import colorNames from "./util/colorNames";
+import colorFormats from "./util/colorFormats";
+import getColorLabel from "./util/getColorLabel";
+import getColorString from "./util/getColorString";
+import getHue from "./util/getHue";
 import isValidJSON from "./util/isValidJSON";
+import roundValue from "./util/roundValue";
 import setMarkup from "./util/setMarkup";
 
 import { ColorPickerOptions } from "./interface/colorPickerOptions";
@@ -223,7 +239,7 @@ export default class ColorPicker {
   id: number;
   input: HTMLInputElement;
   color: Color;
-  format = "rgb";
+  format: ColorFormats = "rgb";
   parent: HTMLElement;
   dragElement: HTMLElement | undefined;
   isOpen = false;
@@ -409,6 +425,26 @@ export default class ColorPicker {
     return this.color.toRgb();
   }
 
+  /** Returns the current colour value in {l,a,b,alpha} object format. */
+  get lab(): LabA {
+    return this.color.toLab();
+  }
+
+  /** Returns the current colour value in {l,c,h,alpha} object format. */
+  get lch(): LCHA {
+    return this.color.toLch();
+  }
+
+  /** Returns the current colour value in {l,a,b,alpha} object format. */
+  get oklab(): OKLabA {
+    return this.color.toOklab();
+  }
+
+  /** Returns the current colour value in {l,c,h,alpha} object format. */
+  get oklch(): OKLCHA {
+    return this.color.toOklch();
+  }
+
   /** Returns the current colour brightness. */
   get brightness(): number {
     return this.color.brightness;
@@ -435,7 +471,7 @@ export default class ColorPicker {
   get appearance(): string {
     const { colorLabels, hsl, hsv, format } = this;
 
-    const hue = roundPart(hsl.h * 360);
+    const hue = roundPart(getHue(hsl.h));
     const saturationSource = format === "hsl" ? hsl.s : hsv.s;
     const saturation = roundPart(saturationSource * 100);
     const lightness = roundPart(hsl.l * 100);
@@ -807,16 +843,11 @@ export default class ColorPicker {
   /** The event listener of the colour form inputs. */
   changeHandler = (): void => {
     let colorSource;
-    const { inputs, format, value: currentValue, input, controlPositions, visuals } = this;
+    const { inputs, format, value: currentValue, input } = this;
     const { activeElement } = getDocument(input);
-    const { offsetHeight } = visuals[0];
-    const [i1, , , i4] = inputs;
-    const [v1, v2, v3, v4] =
-      format === "rgb"
-        ? inputs.map((i) => parseFloat(i.value) / (i === i4 ? 100 : 1))
-        : inputs.map((i) => parseFloat(i.value) / (i !== i1 ? 100 : 360));
+    const [i1] = inputs;
+    const config = colorFormats[format];
     const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
-    const alpha = i4 ? v4 : 1 - controlPositions.c3y / offsetHeight;
 
     /* istanbul ignore else */
     if (
@@ -829,29 +860,16 @@ export default class ColorPicker {
         } else {
           colorSource = currentValue;
         }
-      } else if (format === "hex") {
+      } else if (format === "hex" || !config) {
         colorSource = i1.value;
-      } else if (format === "hsl") {
-        colorSource = {
-          h: v1,
-          s: v2,
-          l: v3,
-          a: alpha,
-        };
-      } else if (format === "hwb") {
-        colorSource = {
-          h: v1,
-          w: v2,
-          b: v3,
-          a: alpha,
-        };
       } else {
-        colorSource = {
-          r: v1,
-          g: v2,
-          b: v3,
-          a: alpha,
-        };
+        const source: Record<string, number | string> = { format: config.sourceFormat };
+        config.components.forEach((c, index) => {
+          const componentInput = inputs[index];
+          /* istanbul ignore next */
+          source[c.source] = componentInput ? parseFloat(componentInput.value) / c.parse : 0;
+        });
+        colorSource = source as ColorInputTypes;
       }
 
       const { r, g, b, a } = new Color(colorSource);
@@ -1044,13 +1062,11 @@ export default class ColorPicker {
 
   /** Updates control knobs' positions. */
   setControlPositions() {
-    const { visuals, color, hsv } = this;
+    const { visuals, color } = this;
     const { offsetHeight, offsetWidth } = visuals[0];
     const alpha = color.a;
-    const hue = hsv.h;
-
-    const saturation = hsv.s;
-    const lightness = hsv.v;
+    const { h, s: saturation, v: lightness } = color.toHsv();
+    const hue = getHue(h) / 360;
 
     this.controlPositions.c1x = saturation * offsetWidth;
     this.controlPositions.c1y = (1 - lightness) * offsetHeight;
@@ -1062,21 +1078,23 @@ export default class ColorPicker {
   updateAppearance() {
     const { componentLabels, color, parent, hsv, hex, format, controlKnobs } = this;
     const { appearanceLabel, hexLabel, valueLabel } = componentLabels;
-    let { r, g, b } = color.toRgb();
     const [knob1, knob2, knob3] = controlKnobs;
-    const hue = roundPart(hsv.h * 360);
+    const hue = roundPart(getHue(hsv.h));
     const alpha = color.a;
     const saturation = roundPart(hsv.s * 100);
     const lightness = roundPart(hsv.v * 100);
     const colorName = this.appearance;
 
-    let colorLabel = `${hexLabel} ${hex.split("").join(" ")}`;
+    // the unsupported formats fall back to the hexadecimal label
+    const colorLabel =
+      format === "hex"
+        ? `${hexLabel} ${hex.split("").join(" ")}`
+        : getColorLabel(color, format) || `${hexLabel} ${hex.split("").join(" ")}`;
 
     if (format === "hwb") {
       const { hwb } = this;
       const whiteness = roundPart(hwb.w * 100);
       const blackness = roundPart(hwb.b * 100);
-      colorLabel = `HWB: ${hue}°, ${whiteness}%, ${blackness}%`;
       setAttribute(knob1, ariaValueText, `${whiteness}% & ${blackness}%`);
       setAttribute(knob1, ariaValueNow, `${whiteness}`);
       setAttribute(
@@ -1087,10 +1105,6 @@ export default class ColorPicker {
       setAttribute(knob2, ariaValueText, `${hue}%`);
       setAttribute(knob2, ariaValueNow, `${hue}`);
     } else {
-      [r, g, b] = [r, g, b].map(roundPart);
-      colorLabel = format === "hsl" ? `HSL: ${hue}°, ${saturation}%, ${lightness}%` : colorLabel;
-      colorLabel = format === "rgb" ? `RGB: ${r}, ${g}, ${b}` : colorLabel;
-
       setAttribute(knob1, ariaValueText, `${lightness}% & ${saturation}%`);
       setAttribute(knob1, ariaValueNow, `${lightness}`);
       setAttribute(
@@ -1107,7 +1121,8 @@ export default class ColorPicker {
     setAttribute(knob3, ariaValueNow, `${alphaValue}`);
 
     // update the input backgroundColor
-    const newColor = color.toString();
+    // the HSV format has no CSS counterpart, the RGB one is always valid
+    const newColor = color.toRgbCSS4String();
     setElementStyle(this.input, { backgroundColor: newColor });
 
     // toggle dark/light classes will also style the placeholder
@@ -1143,43 +1158,22 @@ export default class ColorPicker {
    * @param isPrevented when `true`, the component original event is prevented
    */
   updateInputs(isPrevented?: boolean) {
-    const { value: oldColor, format, inputs, color, hsl } = this;
-    const [i1, i2, i3, i4] = inputs;
-    const alpha = roundPart(color.a * 100);
-    const hue = roundPart(hsl.h * 360);
-    let newColor = color.toString();
+    const { value: oldColor, format, inputs, color } = this;
+    const [i1] = inputs;
+    const config = colorFormats[format];
+    const newColor = getColorString(color, format);
 
     /* istanbul ignore else */
     if (format === "hex") {
-      newColor = this.color.toHexString(true);
       i1.value = this.hex;
-    } else if (format === "hsl") {
-      const lightness = roundPart(hsl.l * 100);
-      const saturation = roundPart(hsl.s * 100);
-      newColor = this.color.toHslString();
-      i1.value = `${hue}`;
-      i2.value = `${saturation}`;
-      i3.value = `${lightness}`;
-      i4.value = `${alpha}`;
-    } else if (format === "hwb") {
-      const { w, b } = this.hwb;
-      const whiteness = roundPart(w * 100);
-      const blackness = roundPart(b * 100);
-
-      newColor = this.color.toHwbString();
-      i1.value = `${hue}`;
-      i2.value = `${whiteness}`;
-      i3.value = `${blackness}`;
-      i4.value = `${alpha}`;
-    } else if (format === "rgb") {
-      let { r, g, b } = this.rgb;
-      [r, g, b] = [r, g, b].map(roundPart);
-
-      newColor = this.color.toRgbString();
-      i1.value = `${r}`;
-      i2.value = `${g}`;
-      i3.value = `${b}`;
-      i4.value = `${alpha}`;
+    } else if (config) {
+      const values = config.values(color);
+      config.components.forEach((c, index) => {
+        const componentInput = inputs[index];
+        if (!componentInput) return;
+        const value = roundValue((values[c.source] ?? 0) * c.display, c.precision);
+        componentInput.value = `${value}`;
+      });
     }
 
     // update the color value
@@ -1247,7 +1241,7 @@ export default class ColorPicker {
     const relatedBtn = openPicker ? pickerToggle : menuToggle;
     const animationDuration = openDropdown && getElementTransitionDuration(openDropdown);
 
-    this.value = this.color.toString(true);
+    this.value = getColorString(this.color, this.format);
 
     /* istanbul ignore else */
     if (openDropdown) {

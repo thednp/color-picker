@@ -10,8 +10,15 @@ import ColorPicker from "..";
  */
 const getColorControls = (self: ColorPicker): HTMLElement => {
   const { format, componentLabels } = self;
-  const { hueLabel, alphaLabel, lightnessLabel, saturationLabel, whitenessLabel, blacknessLabel } =
-    componentLabels;
+  const {
+    hueLabel,
+    alphaLabel,
+    lightnessLabel,
+    saturationLabel,
+    whitenessLabel,
+    blacknessLabel,
+    brightnessLabel,
+  } = componentLabels;
 
   const max1 = format === "hsl" ? 360 : 100;
   const max2 = format === "hsl" ? 100 : 360;
@@ -21,6 +28,7 @@ const getColorControls = (self: ColorPicker): HTMLElement => {
     format === "hsl" ? `${hueLabel} & ${lightnessLabel}` : `${lightnessLabel} & ${saturationLabel}`;
 
   ctrl1Label = format === "hwb" ? `${whitenessLabel} & ${blacknessLabel}` : ctrl1Label;
+  ctrl1Label = format === "hsv" ? `${brightnessLabel} & ${saturationLabel}` : ctrl1Label;
 
   const ctrl2Label = format === "hsl" ? `${saturationLabel}` : `${hueLabel}`;
 

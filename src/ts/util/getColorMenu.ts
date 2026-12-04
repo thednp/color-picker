@@ -1,7 +1,8 @@
-import { createElement, getAttribute, setAttribute, setElementStyle } from "@thednp/shorty";
+import { createElement, setAttribute, setElementStyle } from "@thednp/shorty";
 
 import Color from "@thednp/color";
 import ColorPalette from "../colorPalette";
+import getColorString from "./getColorString";
 import ColorPicker from "../index";
 
 /**
@@ -12,7 +13,7 @@ const getColorMenu = (
   colorsSource: ColorPalette | string[],
   menuClass: string,
 ): HTMLElement => {
-  const { input, format, componentLabels } = self;
+  const { format, componentLabels } = self;
   const { defaultsLabel, presetsLabel } = componentLabels;
   const isOptionsMenu = menuClass === "color-options";
   const isPalette = colorsSource instanceof ColorPalette;
@@ -64,7 +65,7 @@ const getColorMenu = (
       label = value;
     }
     const color = new Color(x instanceof Color ? x : value, format);
-    const isActive = color.toString() === getAttribute(input, "value");
+    const isActive = getColorString(color, format) === getColorString(self.color, format);
     const active = isActive ? " active" : "";
 
     const option = createElement({

@@ -1,9 +1,9 @@
 /*!
-* ColorPicker v2.0.4 (https://thednp.github.io/color-picker)
+* ColorPicker v3.0.0 (https://thednp.github.io/color-picker)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
 */
-import Color, { ColorFormats, HSLA, HSVA, HWBA, RGBA } from "@thednp/color";
+import Color, { ColorFormats, HSLA, HSVA, HWBA, LCHA, LabA, OKLCHA, OKLabA, RGBA } from "@thednp/color";
 /**
  * Returns a color palette with a given set of parameters.
  *
@@ -97,7 +97,7 @@ export default class ColorPicker {
   id: number;
   input: HTMLInputElement;
   color: Color;
-  format: string;
+  format: ColorFormats;
   parent: HTMLElement;
   dragElement: HTMLElement | undefined;
   isOpen: boolean;
@@ -147,6 +147,14 @@ export default class ColorPicker {
   get hwb(): HWBA;
   /** Returns the current colour value in {r,g,b,a} object format. */
   get rgb(): RGBA;
+  /** Returns the current colour value in {l,a,b,alpha} object format. */
+  get lab(): LabA;
+  /** Returns the current colour value in {l,c,h,alpha} object format. */
+  get lch(): LCHA;
+  /** Returns the current colour value in {l,a,b,alpha} object format. */
+  get oklab(): OKLabA;
+  /** Returns the current colour value in {l,c,h,alpha} object format. */
+  get oklch(): OKLCHA;
   /** Returns the current colour brightness. */
   get brightness(): number;
   /** Returns the current colour luminance. */

@@ -17,6 +17,7 @@ minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0"
   - "@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0"
   - vite-plus@1.9.0
+  - "@thednp/color@2.0.0"
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"

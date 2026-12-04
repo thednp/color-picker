@@ -2,6 +2,7 @@ import { expect, it, describe, beforeEach, vi } from "vite-plus/test";
 import Color from "@thednp/color";
 import ColorPalette from "../src/ts/colorPalette";
 import ColorPicker from "../src/ts/index";
+import getColorString from "../src/ts/util/getColorString";
 import getRandomInt from "./fixtures/getRandomInt";
 import FORMAT from "./fixtures/format";
 import getMarkup from "./fixtures/getMarkup";
@@ -107,7 +108,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("initialize with all DATA API", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { init } = ColorPicker;
     const { container, value } = getMarkup(id, format);
     wrapper.append(container);
@@ -135,7 +136,7 @@ describe("ColorPicker Class Test", async () => {
     expect(Object.values(cp.colorLabels!)).to.deep.equal(colorNamesFrench.split(","));
     expect(cp.format).to.equal(format);
     expect(cp.value).to.equal(value);
-    expect(cp.value).to.equal(new Color(value, format).toString(true));
+    expect(cp.value).to.equal(getColorString(new Color(value, format), format));
     expect(cp.colorKeywords).to.deep.equal([
       "magenta",
       "olive",
@@ -151,7 +152,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("initialize via JavaScript API", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container, value } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -178,7 +179,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("initialize with `colorKeywords`", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -194,7 +195,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("initialize with `colorPresets`", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -211,7 +212,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("shows & hides `colorPicker` / `presetsMenu`", async function () {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -322,7 +323,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("can do `pointer` event listeners", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container, value } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -386,7 +387,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("can do `keyboard` event listeners", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -544,7 +545,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("can do `scroll` event listeners", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     Object.assign(container.style, { margin: "750px 0" });
     wrapper.append(container);
@@ -583,7 +584,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("can do mouse & keyboard events on controls", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -777,7 +778,7 @@ describe("ColorPicker Class Test", async () => {
 
   it("can do private methods", async () => {
     const id = getRandomInt(0, 999);
-    const format = FORMAT[getRandomInt(0, 3)];
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
     const { container } = getMarkup(id, format);
     wrapper.append(container);
     await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -831,7 +832,7 @@ describe("ColorPicker Class Test", async () => {
     // const color = frenchColors[i];
     it(`can do color appearance and color luminance ${color}`, async () => {
       const id = getRandomInt(0, 999);
-      const format = FORMAT[getRandomInt(0, 3)];
+      const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
       const { container } = getMarkup(id, format);
       wrapper.append(container);
       await vi.waitFor(() => container.querySelector("input") !== null, 200);
@@ -862,6 +863,161 @@ describe("ColorPicker Class Test", async () => {
     });
   });
 
+  const formatComponents: Record<string, string[]> = {
+    hex: ["hex"],
+    rgb: ["red", "green", "blue", "alpha"],
+    hsl: ["hue", "saturation", "lightness", "alpha"],
+    hwb: ["hue", "whiteness", "blackness", "alpha"],
+    hsv: ["hue", "saturation", "brightness", "alpha"],
+    lab: ["lightness", "a", "b", "alpha"],
+    lch: ["lightness", "chroma", "hue", "alpha"],
+    oklab: ["lightness", "a", "b", "alpha"],
+    oklch: ["lightness", "chroma", "hue", "alpha"],
+  };
+
+  FORMAT.forEach((format) => {
+    it(`renders the ${format.toUpperCase()} color form components`, async () => {
+      const id = getRandomInt(0, 999);
+      const { container } = getMarkup(id, format);
+      wrapper.append(container);
+      await vi.waitFor(() => container.querySelector("input") !== null, 200);
+      const input = container.querySelector<HTMLInputElement>("input")!;
+      if (!input) return;
+
+      const cp = new ColorPicker(input);
+      const components = formatComponents[format];
+      expect(cp.inputs.length).to.equal(components.length);
+      cp.inputs.forEach((component, index) => {
+        expect(component.className).to.contain(`color-input ${components[index]}`);
+      });
+    });
+  });
+
+  const formatValues: Record<string, string[]> = {
+    hex: ["f00"],
+    rgb: ["255", "0", "0", "100"],
+    hsl: ["0", "100", "50", "100"],
+    hwb: ["0", "0", "0", "100"],
+    hsv: ["0", "100", "100", "100"],
+    lab: ["54.29", "80.8", "69.89", "100"],
+    lch: ["54.29", "106.84", "40.86", "100"],
+    oklab: ["0.628", "0.2249", "0.1258", "100"],
+    oklch: ["0.628", "0.2577", "29.23", "100"],
+  };
+
+  FORMAT.forEach((format) => {
+    it(`updates the ${format.toUpperCase()} color form inputs`, async () => {
+      const id = getRandomInt(0, 999);
+      const { container } = getMarkup(id, format);
+      wrapper.append(container);
+      await vi.waitFor(() => container.querySelector("input") !== null, 200);
+      const input = container.querySelector<HTMLInputElement>("input")!;
+      if (!input) return;
+
+      // the red sample, the same colour for every format
+      input.setAttribute("value", "#f00");
+      const cp = new ColorPicker(input);
+      expect(cp.inputs.map((component) => component.value)).to.deep.equal(formatValues[format]);
+    });
+  });
+
+  it("keeps the hue control in the 0 - 360 degrees range", async () => {
+    const id = getRandomInt(0, 999);
+    const { container } = getMarkup(id, "lab");
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    // the LAB to RGB conversion of the red sample returns a hue of 360 degrees
+    input.setAttribute("value", "lab(54.29054 80.80493 69.89096)");
+    const cp = new ColorPicker(input);
+    const knob2 = cp.controlKnobs[1];
+    expect(knob2.getAttribute("aria-valuenow")).to.equal("0");
+    expect(knob2.getAttribute("aria-valuetext")).to.equal("0°");
+    expect(cp.appearance).to.equal("red");
+  });
+
+  it("parses the color form components in their native units", async () => {
+    const id = getRandomInt(0, 999);
+    const { container } = getMarkup(id, "hsl");
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    input.setAttribute("value", "hsl(0deg 100% 50%)");
+    const cp = new ColorPicker(input);
+    cp.showPicker();
+    await new Promise((res) => setTimeout(res, 350));
+
+    // the hue input holds degrees, the saturation and the lightness hold percentages
+    expect(cp.inputs.map((component) => component.value)).to.deep.equal(["0", "100", "50", "100"]);
+
+    write(cp.inputs[0], "270Enter");
+    await vi.waitFor(() => {
+      expect(cp.rgb).to.deep.equal({ r: 127.5, g: 0, b: 255, a: 1 });
+    }, 350);
+
+    write(cp.inputs[2], "25Enter");
+    await vi.waitFor(() => {
+      expect(cp.rgb).to.deep.equal({ r: 63.75, g: 0, b: 127.5, a: 1 });
+    }, 350);
+  });
+
+  it("serializes the color value in the CSS Color 4 syntax", async () => {
+    const id = getRandomInt(0, 999);
+    const { container } = getMarkup(id, "rgb");
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    input.setAttribute("value", "#f00");
+    const cp = new ColorPicker(input);
+    expect(cp.value).to.be.equal("rgb(255 0 0)");
+
+    write(input, "rgba(255, 0, 0, 0.5) Enter");
+    await vi.waitFor(() => {
+      expect(cp.value).to.be.equal("rgb(255 0 0 / 50%)");
+    }, 350);
+  });
+
+  it("exposes the color values of every color space", async () => {
+    const id = getRandomInt(0, 999);
+    const { container } = getMarkup(id, "oklch");
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    input.setAttribute("value", "#f00");
+    const cp = new ColorPicker(input);
+    expect(cp.rgb).to.deep.equal({ r: 255, g: 0, b: 0, a: 1 });
+    expect(cp.hsv).to.deep.equal({ h: 0, s: 1, v: 1, a: 1 });
+    expect(cp.hsl).to.deep.equal({ h: 0, s: 1, l: 0.5, a: 1 });
+    expect(cp.hwb).to.deep.equal({ h: 0, w: 0, b: 0, a: 1 });
+    expect(cp.lab.l).to.be.closeTo(54.29054, 0.00001);
+    expect(cp.lch.l).to.be.closeTo(54.29054, 0.00001);
+    expect(cp.oklab.l).to.be.closeTo(0.62796, 0.00001);
+    expect(cp.oklch.l).to.be.closeTo(0.62796, 0.00001);
+  });
+
+  it("falls back to the hexadecimal form on unsupported color formats", async () => {
+    const id = getRandomInt(0, 999);
+    const { container } = getMarkup(id, "rgb");
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    input.setAttribute("value", "#f00");
+    const cp = new ColorPicker(input, { format: "hex3" });
+    expect(cp.inputs.length).to.equal(1);
+    expect(cp.inputs[0].className).to.contain("color-input hex");
+    expect(cp.value).to.be.equal("rgb(255 0 0)");
+  });
+
   FORMAT.forEach((format) => {
     it(`can do format specific event listeners - ${format.toUpperCase()}`, async () => {
       const id = getRandomInt(0, 999);
@@ -883,13 +1039,23 @@ describe("ColorPicker Class Test", async () => {
       write(input, "hsl 0 100 50 Enter");
       await vi.waitFor(() => {
         if (format === "hsl") {
-          expect(cp.value).to.be.equal("hsl(0, 100%, 50%)");
+          expect(cp.value).to.be.equal("hsl(0deg 100% 50%)");
         } else if (format === "rgb") {
-          expect(cp.value).to.be.equal("rgb(255, 0, 0)");
+          expect(cp.value).to.be.equal("rgb(255 0 0)");
         } else if (format === "hex") {
           expect(cp.value).to.be.equal("#f00");
         } else if (format === "hwb") {
           expect(cp.value).to.be.equal("hwb(0deg 0% 0%)");
+        } else if (format === "hsv") {
+          expect(cp.value).to.be.equal("hsv(0 100% 100%)");
+        } else if (format === "lab") {
+          expect(cp.value).to.be.equal("lab(54.29054 80.80493 69.89096)");
+        } else if (format === "lch") {
+          expect(cp.value).to.be.equal("lch(54.29054 106.83718 40.85766deg)");
+        } else if (format === "oklab") {
+          expect(cp.value).to.be.equal("oklab(0.62796 0.22486 0.12585)");
+        } else if (format === "oklch") {
+          expect(cp.value).to.be.equal("oklch(0.62796 0.25768 29.23389deg)");
         }
       }, 350);
 
@@ -926,7 +1092,7 @@ describe("ColorPicker Class Test", async () => {
         await vi.waitFor(() => {
           expect(cp.rgb).to.not.deep.equal(rgb);
         }, 350);
-      } else if (format === "hsl" || format === "hwb") {
+      } else {
         write(input, "hsl 270 100 50 Enter");
         await new Promise((res) => setTimeout(res, 350));
         let rgb = cp.rgb;

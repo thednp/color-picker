@@ -25,8 +25,8 @@ importers:
   .:
     dependencies:
       '@thednp/color':
-        specifier: ^1.0.14
-        version: 1.0.14
+        specifier: ^2.0.0
+        version: 2.0.0
       '@thednp/shorty':
         specifier: ^2.0.14
         version: 2.0.14
@@ -619,8 +619,8 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@thednp/color@1.0.14':
-    resolution: {integrity: sha512-MpzcLi2Jb9Xdi/ZbMgrJDxT0HQnZvceTr/t9BKO2A71vBDnPe2gsA6Tx0gYu5jiIagXbZtUwJqBDSLgmRpepew==}
+  '@thednp/color@2.0.0':
+    resolution: {integrity: sha512-Uk2faGCB1rt6TfmVi+I4VyTTo0aFTTfnpF8/JirPIrhjFkWAM4voC6HL2lZINonvHaNCThtIHXLTITlJxBiRGA==}
 
   '@thednp/shorty@2.0.14':
     resolution: {integrity: sha512-jCxbkyQryQjovIzK5ko683RNq1pZRAKiscJfhtF71yGxneEzFR9IQgzayw/WRjQ5KDD/5UVqTwgtfQ7pJpmIYA==}
@@ -1874,7 +1874,7 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@thednp/color@1.0.14': {}
+  '@thednp/color@2.0.0': {}
 
   '@thednp/shorty@2.0.14': {}
 
