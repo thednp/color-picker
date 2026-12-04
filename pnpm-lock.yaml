@@ -25,11 +25,11 @@ importers:
   .:
     dependencies:
       '@thednp/color':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^2.0.1
+        version: 2.0.1
       '@thednp/shorty':
-        specifier: ^2.0.14
-        version: 2.0.14
+        specifier: ^2.1.0
+        version: 2.1.0
     devDependencies:
       '@types/node':
         specifier: ^26.6.11
@@ -528,12 +528,11 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@thednp/color@2.0.0':
-    resolution: {integrity: sha512-Uk2faGCB1rt6TfmVi+I4VyTTo0aFTTfnpF8/JirPIrhjFkWAM4voC6HL2lZINonvHaNCThtIHXLTITlJxBiRGA==}
+  '@thednp/color@2.0.1':
+    resolution: {integrity: sha512-qlgxf3HTBO4PWl7m4dT/bh6xhb+rn7+qAOmJflzS9ivWDgE2D7n6Vjf5/6E2rJ5ui1GAg5qWx1IcnrCapkspKQ==}
 
-  '@thednp/shorty@2.0.14':
-    resolution: {integrity: sha512-jCxbkyQryQjovIzK5ko683RNq1pZRAKiscJfhtF71yGxneEzFR9IQgzayw/WRjQ5KDD/5UVqTwgtfQ7pJpmIYA==}
-    engines: {node: '>=16', pnpm: '>=8.6.0'}
+  '@thednp/shorty@2.1.0':
+    resolution: {integrity: sha512-TdJgUURt2sN+g01oTlLCo26v0QTxEpqDXbwspQSd7DpyMnA0Y75aHmc+UicQtJ5fFmbhGxdkepOIKJzzjpc/1A==}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs7':
     resolution: {integrity: sha512-ReFWTefHpdpfeTr788cd8eQNZiwOingJhhFWRzdy2564NUz100F0hGUUFrJZr0dpGJ6ASML+YbGE6pU0KxyDrw==}
@@ -1654,9 +1653,9 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@thednp/color@2.0.0': {}
+  '@thednp/color@2.0.1': {}
 
-  '@thednp/shorty@2.0.14': {}
+  '@thednp/shorty@2.1.0': {}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs7':
     optional: true

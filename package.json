@@ -81,14 +81,16 @@
     "build": "vp pack && vpr check-dist",
     "check-dist": "vpx scripts/check-dist.mjs",
     "dev": "vp dev --open ./docs/dev.html --port 8577",
-    "copy": "vpr copy-js && vpr copy-js-map",
+    "copy": "vpr copy-js && vpr copy-js-map && vpr copy-css && vpr copy-css-rtl",
     "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",
     "copy-js-map": "cp dist/js/color-picker.js.map docs/js/color-picker.js.map",
+    "copy-css": "cp dist/css/color-picker.css docs/css/color-picker.css",
+    "copy-css-rtl": "cp dist/css/color-picker.rtl.css docs/css/color-picker.rtl.css",
     "prepare": "vp config"
   },
   "dependencies": {
-    "@thednp/color": "^2.0.0",
-    "@thednp/shorty": "^2.0.14"
+    "@thednp/color": "^2.0.1",
+    "@thednp/shorty": "^2.1.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

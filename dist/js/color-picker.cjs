@@ -3,9 +3,9 @@
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
 */
-// node_modules/.pnpm/@thednp+shorty@2.0.14/node_modules/@thednp/shorty/dist/index.js
+// node_modules/.pnpm/@thednp+shorty@2.1.0/node_modules/@thednp/shorty/dist/index.mjs
 /*!
-* @thednp/shorty ESM v2.0.14 (https://github.com/thednp/shorty)
+* @thednp/shorty ESM v2.1.0 (https://github.com/thednp/shorty)
 * Copyright 2026 © thednp
 * Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
 */
@@ -53,6 +53,7 @@ const keydownEvent = "keydown";
 * A global namespace for `keyup` event.
 */
 const keyupEvent = "keyup";
+[["mouseover", "mouseout"], ["mouseenter", "mouseleave"]][Number("onmouseleave" in document)];
 /**
 * A global namespace for `click` event.
 */
@@ -77,7 +78,10 @@ const resizeEvent = "resize";
 * A global namespace for `scroll` event.
 */
 const scrollEvent = "scroll";
-"onmouseleave" in document;
+/**
+* A global namespace for the `tabindex` attribute.
+*/
+const tabindex = "tabindex";
 /**
 * A global namespace for 'transitionDuration' string.
 */
@@ -86,26 +90,31 @@ const transitionDuration = "transitionDuration";
 * A global namespace for `transitionProperty` string for modern browsers.
 */
 const transitionProperty = "transitionProperty";
-/**
-* A global namespace for `touchcancel` event.
-*/
-const tabindex = "tabindex";
-navigator.userAgentData;
 const { userAgent: userAgentString } = navigator;
+navigator.userAgentData;
 /**
-* Add eventListener to an `EventTarget` object.
+* Adds an event listener to an `EventTarget` object.
+*
+* @param element the target object
+* @param eventName the event name
+* @param listener the event listener
+* @param options the event listener options
 */
 const on = (element, eventName, listener, options) => {
-	const ops = options || false;
-	element.addEventListener(eventName, listener, ops);
+	element.addEventListener(eventName, listener, options);
 };
 /**
-* Remove eventListener from an `EventTarget` object.
+* Removes an event listener from an `EventTarget` object.
+*
+* @param element the target object
+* @param eventName the event name
+* @param listener the event listener
+* @param options the event listener options
 */
 const off = (element, eventName, listener, options) => {
-	const ops = options || false;
-	element.removeEventListener(eventName, listener, ops);
+	element.removeEventListener(eventName, listener, options);
 };
+"ontouchstart" in window, "msMaxTouchPoints" in navigator;
 /**
 * Shortcut for `Element.getAttribute()` method.
 *
@@ -115,6 +124,13 @@ const off = (element, eventName, listener, options) => {
 */
 const getAttribute = (element, att) => element.getAttribute(att);
 /**
+* Shortcut for `Element.removeAttribute()` method.
+*
+* @param element target element
+* @param att attribute name
+*/
+const removeAttribute = (element, att) => element.removeAttribute(att);
+/**
 * Shortcut for `Element.setAttribute()` method.
 *
 * @param element target element
@@ -123,63 +139,88 @@ const getAttribute = (element, att) => element.getAttribute(att);
 */
 const setAttribute = (element, att, value) => element.setAttribute(att, value);
 /**
-* Shortcut for `Element.removeAttribute()` method.
+* Adds one or more CSS classes to `Element.classList`.
 *
 * @param element target element
-* @param att attribute name
-*/
-const removeAttribute = (element, att) => element.removeAttribute(att);
-/**
-* Add one or more CSS classes to `Element.classList`.
-*
-* @param element target
-* @param classNAME to add
+* @param classNAME class name(s) to add
 */
 const addClass = (element, ...classNAME) => {
 	element.classList.add(...classNAME);
 };
 /**
-* Remove one or more classes from `Element.classList`.
+* Checks if an element has a given CSS class.
 *
-* @param element target
-* @param classNAME to remove
+* @param element target element
+* @param classNAME class name to check
+* @returns the query result
+*/
+const hasClass = (element, classNAME) => element.classList.contains(classNAME);
+/**
+* Removes one or more CSS classes from `Element.classList`.
+*
+* @param element target element
+* @param classNAME class name(s) to remove
 */
 const removeClass = (element, ...classNAME) => {
 	element.classList.remove(...classNAME);
 };
+document.body;
+document.documentElement;
+document.head;
 /**
-* Check class in `Element.classList`.
+* Shortcut for `Object.assign()` static method.
 *
-* @param element target
-* @param classNAME to check
+* @param obj a target object
+* @param source source object(s)
+* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
 */
-const hasClass = (element, classNAME) => {
-	return element.classList.contains(classNAME);
-};
+const ObjectAssign = (obj, ...source) => Object.assign(obj, ...source);
 /**
-* A global namespace for `document.body`.
+* Shortcut for `Object.entries()` static method.
+*
+* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
+*
+* @param obj a target object
+* @returns the entries of an object in an array format [key, value][]
 */
-const { body: documentBody } = document;
+const ObjectEntries = (obj) => Object.entries(obj);
 /**
-* A global namespace for `document.documentElement` or the `<HTML>`.
+* Shortcut for `Object.fromEntries()` static method.
+*
+* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
+*
+* @param entries a target entries object
+* @returns a new Object created from the specified entries in array format [key, value][]
 */
-const { documentElement } = document;
-/**
-* A global namespace for `document.head`.
-*/
-const { head: documentHead } = document;
+const ObjectFromEntries = (entries) => Object.fromEntries(entries);
 /**
 * Checks if a value is an `Object`.
 *
 * @param obj the target object
 * @returns the query result
 */
-const isObject = (obj) => obj !== null && obj !== void 0 && typeof obj === "object" || false;
+const isObject = (obj) => obj !== null && obj !== void 0 && typeof obj === "object";
+/**
+* Transforms a string to camel case.
+*
+* @param input source string
+* @returns the camel case string
+*/
+const camelCase = (input) => input?.trim().replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => index === 0 ? word.toLowerCase() : word.toUpperCase()).replace(/\s+/g, "");
+/**
+* Shortcut for `typeof SOMETHING === "string"`.
+*
+* @param str input value
+* @returns the query result
+*/
+const isString = (str) => typeof str === "string";
 /**
 * Checks if an object is a `Node`.
 *
-* @param node the target object
 * @see https://dom.spec.whatwg.org/#node
+*
+* @param node the target object
+* @returns the query result
 *
 * ```
 * ELEMENT_NODE = 1;
@@ -193,80 +234,20 @@ const isObject = (obj) => obj !== null && obj !== void 0 && typeof obj === "obje
 * DOCUMENT_NODE = 9;
 * DOCUMENT_TYPE_NODE = 10;
 * DOCUMENT_FRAGMENT_NODE = 11;
-* @returns the query result
+* ```
 */
-const isNode = (node) => isObject(node) && typeof node.nodeType === "number" && [
-	1,
-	2,
-	3,
-	4,
-	5,
-	6,
-	7,
-	8,
-	9,
-	10,
-	11
-].some((x) => node.nodeType === x) || false;
-/**
-* Checks if an object is an `Element`.
-*
-* @param element the target object
-* @returns the query result
-*/
-const isElement = (element) => isNode(element) && element.nodeType === 1 || false;
-const componentData = new Map();
-/**
-* An interface for web components background data.
-*
-* @see https://github.com/thednp/bootstrap.native/blob/master/src/components/base-component.js
-*/
-const Data = {
-	data: componentData,
-	set: (element, component, instance) => {
-		if (!isElement(element)) return;
-		if (!componentData.has(component)) componentData.set(component, new Map());
-		componentData.get(component).set(element, instance);
-	},
-	getAllFor: (component) => {
-		return componentData.get(component) || null;
-	},
-	get: (element, component) => {
-		if (!isElement(element) || !component) return null;
-		const instanceMap = Data.getAllFor(component);
-		return element && instanceMap && instanceMap.get(element) || null;
-	},
-	remove: (element, component) => {
-		const instanceMap = Data.getAllFor(component);
-		if (!instanceMap || !isElement(element)) return;
-		instanceMap.delete(element);
-		if (instanceMap.size === 0) componentData.delete(component);
-	}
+const isNode = (node) => {
+	if (!isObject(node)) return false;
+	const { nodeType } = node;
+	return typeof nodeType === "number" && nodeType >= 1 && nodeType <= 11;
 };
 /**
-* An alias for `Data.get()`.
-*/
-const getInstance = (target, component) => Data.get(target, component);
-/**
-* Transform a string to camel case.
-* @param input source string
-*/
-const camelCase = (input) => input?.trim().replace(/(?:^\w|[A-Z]|\b\w)/g, (word, index) => index === 0 ? word.toLowerCase() : word.toUpperCase()).replace(/\s+/g, "");
-/**
-* Shortie for `typeof SOMETHING === "string"`.
-*
-* @param str input value
-* @returns the query result
-*/
-const isString = (str) => typeof str === "string" || false;
-/**
-* Check if a target object is `Window`.
-* => equivalent to `object instanceof Window`
+* Checks if a target object is `Window`.
 *
 * @param obj the target object
 * @returns the query result
 */
-const isWindow = (obj) => isObject(obj) && obj.constructor.name === "Window" || false;
+const isWindow = (obj) => isObject(obj) && obj.constructor.name === "Window";
 /**
 * Checks if an object is a `Document`.
 *
@@ -275,7 +256,7 @@ const isWindow = (obj) => isObject(obj) && obj.constructor.name === "Window" || 
 * @param obj the target object
 * @returns the query result
 */
-const isDocument = (obj) => isNode(obj) && obj.nodeType === 9 || false;
+const isDocument = (obj) => isNode(obj) && obj.nodeType === 9;
 /**
 * Returns the `document` or the `#document` element.
 *
@@ -291,23 +272,16 @@ const getDocument = (node) => {
 	return globalThis.document;
 };
 /**
-* Shortcut for `Object.assign()` static method.
-*
-* @param obj a target object
-* @param source source object(s)
-* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
-*/
-const ObjectAssign = (obj, ...source) => Object.assign(obj, ...source);
-/**
-* Shortie for `document.createElement` method
+* Shortcut for `document.createElement` method
 * which allows you to create a new `HTMLElement` for a given `tagName`
 * or based on an object with specific non-readonly attributes with string values:
 * `id`, `className`, `textContent`, `style`, etc.
+* If no compatible parameter value is provided, it returns `undefined`.
 *
 * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
 *
 * @param param `tagName` or object
-* @return a new `HTMLElement`
+* @returns a new `HTMLElement`
 */
 const createElement = (param) => {
 	if (!param) return void 0;
@@ -320,7 +294,7 @@ const createElement = (param) => {
 	return ObjectAssign(newElement, attr);
 };
 /**
-* Shortie for `document.createElementNS` method
+* Shortcut for `document.createElementNS` method
 * which allows you to create a new `Element` for a given `tagName`
 * or based on an object with specific non-readonly attributes with string values:
 * `id`, `className`, `textContent`, `style`, etc.
@@ -331,7 +305,7 @@ const createElement = (param) => {
 *
 * @param ns `namespaceURI` to associate with the new `Element`
 * @param param `tagName` or object
-* @return a new `Element`
+* @returns a new `Element`
 */
 const createElementNS = (ns, param) => {
 	if (!ns || !param) return void 0;
@@ -344,76 +318,155 @@ const createElementNS = (ns, param) => {
 	return ObjectAssign(newElement, attr);
 };
 /**
+* Checks if an object is an `Element`.
+*
+* @param element the target object
+* @returns the query result
+*/
+const isElement = (element) => isNode(element) && element.nodeType === 1;
+/** Internal store for component instances, grouped by component name. */
+const componentData = new Map();
+/**
+* A store for web component instances.
+*
+* @see https://github.com/thednp/bootstrap.native/blob/master/src/components/base-component.js
+*/
+const Data = {
+	data: componentData,
+	/**
+	* Sets web components data.
+	*
+	* @param element target element
+	* @param component the component's name or a unique key
+	* @param instance the component instance
+	*/
+	set: (element, component, instance) => {
+		if (!isElement(element)) return;
+		let instanceMap = componentData.get(component);
+		if (!instanceMap) {
+			instanceMap = new Map();
+			componentData.set(component, instanceMap);
+		}
+		instanceMap.set(element, instance);
+	},
+	/**
+	* Returns all instances for specified component.
+	*
+	* @param component the component's name or a unique key
+	* @returns all the component instances
+	*/
+	getAllFor: (component) => {
+		return componentData.get(component) || null;
+	},
+	/**
+	* Returns the instance associated with the target.
+	*
+	* @param element target element
+	* @param component the component's name or a unique key
+	* @returns the instance
+	*/
+	get: (element, component) => {
+		if (!isElement(element) || !component) return null;
+		const instanceMap = Data.getAllFor(component);
+		return element && instanceMap && instanceMap.get(element) || null;
+	},
+	/**
+	* Removes web components data.
+	*
+	* @param element target element
+	* @param component the component's name or a unique key
+	*/
+	remove: (element, component) => {
+		const instanceMap = Data.getAllFor(component);
+		if (!instanceMap || !isElement(element)) return;
+		instanceMap.delete(element);
+		if (instanceMap.size === 0) componentData.delete(component);
+	}
+};
+/**
 * Shortcut for the `Element.dispatchEvent(Event)` method.
 *
-* @param element is the target
-* @param event is the `Event` object
+* @param element the target object
+* @param event the `Event` object
+* @returns the query result
 */
 const dispatchEvent = (element, event) => element.dispatchEvent(event);
+/** Cache of normalized CSS property names. */
+const propertyCache = new Map();
 /**
-* Shortcut for `window.getComputedStyle(element).propertyName`
-* static method.
+* Normalizes a CSS property name to its computed style key.
 *
-* * If `element` parameter is not an `Element`, `getComputedStyle`
-* throws a `ReferenceError`.
+* @param property the css property
+* @returns the normalized css property name
+*/
+const toCSSProperty = (property) => {
+	const cached = propertyCache.get(property);
+	if (cached !== void 0) return cached;
+	const cssProperty = property.replace("webkit", "Webkit").replace(/([A-Z])/g, "-$1").toLowerCase();
+	propertyCache.set(property, cssProperty);
+	return cssProperty;
+};
+/**
+* Shortcut for `window.getComputedStyle(element).propertyName` static method.
+* The utility also works with prefixed properties like `"-webkit-transition"`
+* and CSS variables like `--bs-transition` via
+* `CSSStyleDeclaration.getPropertyValue()`.
+*
+* If `element` parameter is not an `Element`, `getComputedStyle` throws a
+* `ReferenceError`.
 *
 * @param element target `Element`
 * @param property the css property
 * @param pseudoElt pseudo-elements
-* @return the css property value
+* @returns the css property value
 */
-const getElementStyle = (element, property, pseudoElt) => {
-	const computedStyle = getComputedStyle(element, pseudoElt);
-	const prop = property.replace("webkit", "Webkit").replace(/([A-Z])/g, "-$1").toLowerCase();
-	return computedStyle.getPropertyValue(prop);
-};
+const getElementStyle = (element, property, pseudoElt) => getComputedStyle(element, pseudoElt).getPropertyValue(toCSSProperty(property));
+/** Multipliers that normalize a CSS time unit to milliseconds. */
+const timeScales = [1e3, 1];
 /**
 * Utility to get the computed `transitionDuration`
-* from Element in miliseconds.
+* from Element in milliseconds.
 *
 * @param element target
-* @return the `transitionDuration` value in miliseconds
+* @returns the `transitionDuration` value in milliseconds
 */
 const getElementTransitionDuration = (element) => {
 	const propertyValue = getElementStyle(element, transitionProperty);
 	const durationValue = getElementStyle(element, transitionDuration);
-	const durationScale = durationValue.includes("ms") ? 1 : 1e3;
-	const duration = propertyValue && propertyValue !== "none" ? parseFloat(durationValue) * durationScale : 0;
-	return !Number.isNaN(duration) ? duration : 0;
+	const durationScale = timeScales[Number(durationValue.includes("ms"))];
+	return (propertyValue && propertyValue !== "none" ? parseFloat(durationValue) * durationScale : 0) || 0;
 };
 /**
-* Shortie for `HTMLOrSVGElement.focus()` method.
+* Shortcut for `HTMLOrSVGElement.focus()` method.
 *
 * @param element is the target
 * @param options allows to pass additional options such as `preventScroll: boolean`
 */
 const focus = (element, options) => element.focus(options);
 /**
-* Utility to normalize component options
+* An alias for `Data.get()` that returns the component instance
+* stored for a target element.
+*
+* @param target the target element
+* @param component the component name or key
+* @returns the stored instance or `null`
+*/
+const getInstance = (target, component) => Data.get(target, component);
+/**
+* Normalizes a component option value into a `boolean`, `number`, `string`,
+* function, or `null`.
 *
 * @param value the input value
-* @return the normalized value
+* @returns the normalized value
 */
 const normalizeValue = (value) => {
-	if (["true", true].includes(value)) return true;
-	if (["false", false].includes(value)) return false;
-	if ([
-		"null",
-		"",
-		null,
-		void 0
-	].includes(value)) return null;
-	if (value !== "" && !Number.isNaN(+value)) return +value;
+	if (value === true || value === "true") return true;
+	if (value === false || value === "false") return false;
+	if (value === null || value === "" || value === void 0 || value === "null") return null;
+	const numericValue = +value;
+	if (!Number.isNaN(numericValue)) return numericValue;
 	return value;
 };
-/**
-* Shortcut for `Object.entries()` static method.
-*
-* @param obj a target object
-* @returns the entries of an object in an array format [key, value][]
-* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
-*/
-const ObjectEntries = (obj) => Object.entries(obj);
 /**
 * Utility to normalize component options.
 *
@@ -421,12 +474,12 @@ const ObjectEntries = (obj) => Object.entries(obj);
 * @param defaultOps component default options
 * @param inputOps component instance options
 * @param ns component namespace
-* @return normalized component options object
+* @returns normalized component options object
 */
 const normalizeOptions = (element, defaultOps, inputOps, ns) => {
 	if (!isElement(element)) return defaultOps;
 	const INPUT = { ...inputOps };
-	const data = { ...element.dataset };
+	const data = element.dataset;
 	const normalOps = { ...defaultOps };
 	const dataOps = {};
 	const title = "title";
@@ -445,18 +498,10 @@ const normalizeOptions = (element, defaultOps, inputOps, ns) => {
 	return normalOps;
 };
 /**
-* Shortcut for `Object.fromEntries()` static method.
-*
-* @param entries a target entries object
-* @returns a new Object created from the specified entries in array format [key, value][]
-* @see https://github.com/devinrhode2/ObjectTyped/blob/master/src/index.ts
-*/
-const ObjectFromEntries = (entries) => Object.fromEntries(entries);
-/**
 * Utility to force re-paint of an `HTMLElement` target.
 *
 * @param element is the target
-* @return the `Element.offsetHeight` value
+* @returns the `Element.offsetHeight` value
 */
 const reflow = (element) => element.offsetHeight;
 /**
@@ -467,7 +512,8 @@ const reflow = (element) => element.offsetHeight;
 */
 const setElementStyle = (element, styles) => {
 	ObjectEntries(styles).forEach(([key, value]) => {
-		if (value && isString(key) && key.includes("--")) element.style.setProperty(key, value);
+		const styleKey = key;
+		if (value && styleKey.includes("--")) element.style.setProperty(styleKey, value);
 		else {
 			const propObject = {};
 			propObject[key] = value;
@@ -481,7 +527,7 @@ const setElementStyle = (element, styles) => {
 * @param obj the target object
 * @returns the query result
 */
-const isMap = (obj) => isObject(obj) && obj.constructor.name === "Map" || false;
+const isMap = (obj) => isObject(obj) && obj.constructor.name === "Map";
 // @license test  comment
 /* @license comment */
 /* test @license comment */
@@ -500,7 +546,7 @@ const toUpperCase = (source) => source.toUpperCase();
 * @param element the target object
 * @returns the query result
 */
-const isHTMLElement = (element) => isElement(element) && "offsetWidth" in element || false;
+const isHTMLElement = (element) => isElement(element) && "offsetWidth" in element;
 /**
 * Returns the bounding client rect of a target `Element`.
 *
@@ -536,9 +582,7 @@ const getBoundingClientRect = (element, includeScale) => {
 * @param node the reference node
 * @returns the parent `<HTML>` of the node's parent document
 */
-const getDocumentElement = (node) => {
-	return getDocument(node).documentElement;
-};
+const getDocumentElement = (node) => getDocument(node).documentElement;
 /**
 * Returns the `Window` object of a target node.
 *
@@ -583,12 +627,12 @@ const getUID = (element, key) => {
 	return result;
 };
 /**
-* Shortie for the `Array.isArray()` static method.
+* Shortcut for the `Array.isArray()` static method.
 *
 * @param obj array-like iterable object
 * @returns the query result
 */
-const isArray = (obj) => Array.isArray(obj) || false;
+const isArray = (obj) => Array.isArray(obj);
 /**
 * Shortcut for `HTMLElement.closest` method which also works
 * with children of `ShadowRoot`. The order of the parameters
@@ -598,23 +642,11 @@ const isArray = (obj) => Array.isArray(obj) || false;
 *
 * @param element target Element to check
 * @param selector the selector string
-* @return the query result
+* @returns the query result
 */
 const closest = (element, selector) => {
 	if (!element || !selector) return null;
 	return element.closest(selector) || closest(element.getRootNode().host, selector) || null;
-};
-/**
-* Utility to check if target is typeof `Element`, `Node`
-* or find one that matches a selector.
-*
-* @param selector the input selector or target element
-* @param parent optional node to look into
-* @return the `Element` or null
-*/
-const querySelector = (selector, parent) => {
-	if (isElement(selector)) return selector;
-	return (isElement(parent) ? parent : getDocument()).querySelector(selector);
 };
 /**
 * Shortcut for `Element.getElementsByClassName` method. Some `Node` elements
@@ -622,14 +654,26 @@ const querySelector = (selector, parent) => {
 *
 * @param selector the class name
 * @param parent optional Element to look into
-* @return the 'HTMLCollection'
+* @returns the 'HTMLCollection'
 */
 const getElementsByClassName = (selector, parent) => {
-	return (parent && isNode(parent) ? parent : getDocument()).getElementsByClassName(selector);
+	return (isNode(parent) ? parent : getDocument()).getElementsByClassName(selector);
 };
-// node_modules/.pnpm/@thednp+color@2.0.0/node_modules/@thednp/color/dist/index.mjs
+/**
+* Returns the first `Element` that matches a selector, or the target
+* element when one is provided.
+*
+* @param selector the input selector or target element
+* @param parent optional node to look into
+* @returns the `Element` or `null`
+*/
+const querySelector = (selector, parent) => {
+	if (isElement(selector)) return selector;
+	return (isNode(parent) ? parent : getDocument()).querySelector(selector);
+};
+// node_modules/.pnpm/@thednp+color@2.0.1/node_modules/@thednp/color/dist/index.mjs
 /*!
-* Color ESM v2.0.0 (http://github.com/thednp/color)
+* Color ESM v2.0.1 (http://github.com/thednp/color)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
 */
@@ -1670,14 +1714,47 @@ const rgbToHsl = (r, g, b) => {
 		const d = max - min;
 		s = l > .5 ? d / (2 - max - min) : d / (max + min);
 		if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-		if (max === g) h = (b - r) / d + 2;
-		if (max === b) h = (r - g) / d + 4;
+		else if (max === g) h = (b - r) / d + 2;
+		else h = (r - g) / d + 4;
 		h /= 6;
 	}
 	return {
 		h,
 		s,
 		l
+	};
+};
+/**
+* Converts an RGB colour value to HSLA without an intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HSL and alpha values in `[0, 1]`.
+*/
+const rgbToHsla = (r, g, b, a) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	let s = 0;
+	const l = (max + min) / 2;
+	if (max === min) {
+		s = 0;
+		h = 0;
+	} else {
+		const d = max - min;
+		s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+		else if (max === g) h = (b - r) / d + 2;
+		else h = (r - g) / d + 4;
+		h /= 6;
+	}
+	return {
+		h,
+		s,
+		l,
+		a
 	};
 };
 /**
@@ -1751,15 +1828,61 @@ const rgbToHwb = (r, g, b) => {
 	if (r === whiteness) {
 		f = g - b;
 		i = 3;
+	} else if (g === whiteness) {
+		f = b - r;
+		i = 5;
 	} else {
-		f = g === whiteness ? b - r : r - g;
-		i = g === whiteness ? 5 : 1;
+		f = r - g;
+		i = 1;
 	}
 	const h = (i - f / (max - whiteness)) / 6;
 	return {
 		h: h === 1 ? 0 : h,
 		w: whiteness,
 		b: black
+	};
+};
+/**
+* Returns an HWBA colour object from an RGB colour object without an
+* intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HWB and alpha values in `[0, 1]`.
+*
+* @link https://www.w3.org/TR/css-color-4/#hwb-to-rgb
+* @link http://alvyray.com/Papers/CG/hwb2rgb.htm
+*/
+const rgbToHwba = (r, g, b, a) => {
+	let f = 0;
+	let i = 0;
+	const whiteness = Math.min(r, g, b);
+	const max = Math.max(r, g, b);
+	const black = 1 - max;
+	if (max === whiteness) return {
+		h: 0,
+		w: whiteness,
+		b: black,
+		a
+	};
+	if (r === whiteness) {
+		f = g - b;
+		i = 3;
+	} else if (g === whiteness) {
+		f = b - r;
+		i = 5;
+	} else {
+		f = r - g;
+		i = 1;
+	}
+	const h = (i - f / (max - whiteness)) / 6;
+	return {
+		h: h === 1 ? 0 : h,
+		w: whiteness,
+		b: black,
+		a
 	};
 };
 /**
@@ -1806,16 +1929,54 @@ const rgbToHsv = (r, g, b) => {
 	const d = max - min;
 	const s = max === 0 ? 0 : d / max;
 	if (max === min) h = 0;
-	else {
-		if (r === max) h = (g - b) / d + (g < b ? 6 : 0);
-		if (g === max) h = (b - r) / d + 2;
-		if (b === max) h = (r - g) / d + 4;
+	else if (r === max) {
+		h = (g - b) / d + (g < b ? 6 : 0);
+		h /= 6;
+	} else if (g === max) {
+		h = (b - r) / d + 2;
+		h /= 6;
+	} else {
+		h = (r - g) / d + 4;
 		h /= 6;
 	}
 	return {
 		h,
 		s,
 		v
+	};
+};
+/**
+* Converts an RGB colour value to HSVA without an intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HSV and alpha values in `[0, 1]`.
+*/
+const rgbToHsva = (r, g, b, a) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	const v = max;
+	const d = max - min;
+	const s = max === 0 ? 0 : d / max;
+	if (max === min) h = 0;
+	else if (r === max) {
+		h = (g - b) / d + (g < b ? 6 : 0);
+		h /= 6;
+	} else if (g === max) {
+		h = (b - r) / d + 2;
+		h /= 6;
+	} else {
+		h = (r - g) / d + 4;
+		h /= 6;
+	}
+	return {
+		h,
+		s,
+		v,
+		a
 	};
 };
 /**
@@ -2096,54 +2257,6 @@ const stringInputToObject = (input) => {
 		format: "rgb",
 		ok: true
 	};
-	const lab = matchers.lab.exec(color);
-	if (lab) {
-		const [, l, a, b, alpha] = lab;
-		return {
-			l,
-			a,
-			b,
-			alpha: alpha ?? 1,
-			format: "lab",
-			ok: true
-		};
-	}
-	const lch = matchers.lch.exec(color);
-	if (lch) {
-		const [, l, c, h, alpha] = lch;
-		return {
-			l,
-			c,
-			h,
-			alpha: alpha ?? 1,
-			format: "lch",
-			ok: true
-		};
-	}
-	const oklab = matchers.oklab.exec(color);
-	if (oklab) {
-		const [, l, a, b, alpha] = oklab;
-		return {
-			l,
-			a,
-			b,
-			alpha: alpha ?? 1,
-			format: "oklab",
-			ok: true
-		};
-	}
-	const oklch = matchers.oklch.exec(color);
-	if (oklch) {
-		const [, l, c, h, alpha] = oklch;
-		return {
-			l,
-			c,
-			h,
-			alpha: alpha ?? 1,
-			format: "oklch",
-			ok: true
-		};
-	}
 	let [, m1, m2, m3, m4] = matchers.rgb.exec(color) || [];
 	if (m1 && m2 && m3) return {
 		r: m1,
@@ -2216,6 +2329,54 @@ const stringInputToObject = (input) => {
 		format: "hex",
 		ok: true
 	};
+	const lab = matchers.lab.exec(color);
+	if (lab) {
+		const [, l, a, b, alpha] = lab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "lab",
+			ok: true
+		};
+	}
+	const lch = matchers.lch.exec(color);
+	if (lch) {
+		const [, l, c, h, alpha] = lch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "lch",
+			ok: true
+		};
+	}
+	const oklab = matchers.oklab.exec(color);
+	if (oklab) {
+		const [, l, a, b, alpha] = oklab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "oklab",
+			ok: true
+		};
+	}
+	const oklch = matchers.oklch.exec(color);
+	if (oklch) {
+		const [, l, c, h, alpha] = oklch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "oklch",
+			ok: true
+		};
+	}
 	return {
 		r: 0,
 		g: 0,
@@ -2596,7 +2757,7 @@ const roundTo = (value, decimals = 5) => {
 	const factor = 10 ** decimals;
 	return Math.round((value + Number.EPSILON) * factor) / factor;
 };
-var version$1 = "2.0.0";
+var version$1 = "2.0.1";
 /**
 * A mutable color value with parsing, conversion, formatting, and manipulation
 * methods.
@@ -2828,13 +2989,7 @@ var Color = class Color {
 	*/
 	toHsv() {
 		const { r, g, b, a } = this;
-		const { h, s, v } = rgbToHsv(r, g, b);
-		return {
-			h,
-			s,
-			v,
-			a
-		};
+		return rgbToHsva(r, g, b, a);
 	}
 	/**
 	* Returns the colour as an HSLA object.
@@ -2843,13 +2998,7 @@ var Color = class Color {
 	*/
 	toHsl() {
 		const { r, g, b, a } = this;
-		const { h, s, l } = rgbToHsl(r, g, b);
-		return {
-			h,
-			s,
-			l,
-			a
-		};
+		return rgbToHsla(r, g, b, a);
 	}
 	/**
 	* Returns the HSLA values concatenated into a CSS3 Module format string.
@@ -2892,13 +3041,7 @@ var Color = class Color {
 	*/
 	toHwb() {
 		const { r, g, b, a } = this;
-		const { h, w, b: bl } = rgbToHwb(r, g, b);
-		return {
-			h,
-			w,
-			b: bl,
-			a
-		};
+		return rgbToHwba(r, g, b, a);
 	}
 	/**
 	* Returns the HWBA values concatenated into a string.
