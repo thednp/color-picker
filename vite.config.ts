@@ -1,11 +1,7 @@
-import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { defineConfig } from "vite-plus";
+import { configDefaults, defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
-
-const pkg = JSON.parse(
-  readFileSync(new URL("./package.json", import.meta.url), "utf8"),
-) as typeof import("./package.json");
+import pkg from "./package.json" with { type: "JSON" };
 
 const NAME = "ColorPicker";
 
@@ -21,6 +17,16 @@ const miniBanner = `/*! ColorPicker v${pkg.version} | ${pkg.author} © ${year} |
 
 const entry = { "color-picker": resolve(__dirname, "src/ts/index.ts") };
 const outDir = "dist/js";
+// The stylesheets are plain CSS, the Lightning CSS pipeline of Vite+ bundles
+// the RTL variant with the base one and lowers the native nesting for the
+// baseline browser targets.
+const cssOutDir = "dist/css";
+const cssTargets = [
+  { source: "color-picker.css", fileName: "color-picker.css", minify: false },
+  { source: "color-picker.css", fileName: "color-picker.min.css", minify: true },
+  { source: "color-picker.rtl.css", fileName: "color-picker.rtl.css", minify: false },
+  { source: "color-picker.rtl.css", fileName: "color-picker.rtl.min.css", minify: true },
+];
 // The published bundles are self-contained, the runtime dependencies are
 // inlined instead of being left as external imports. The declarations keep
 // referencing the packages, so the types stay shared with the consumers.
@@ -53,6 +59,8 @@ export default defineConfig({
     clearMocks: false,
     css: true,
     globals: true,
+    // the scratch files are not part of the library source.
+    exclude: [...configDefaults.exclude, "**/experiments/**"],
     coverage: {
       provider: "istanbul",
       reporter: ["html", "text", "lcov"],
@@ -146,5 +154,21 @@ export default defineConfig({
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
     },
+    ...cssTargets.map(({ source, fileName, minify }, index) => ({
+      // CSS
+      format: "esm" as const,
+      entry: { [source.replace(/\.css$/, "")]: resolve(__dirname, `src/css/${source}`) },
+      outDir: cssOutDir,
+      // the stylesheets share the output directory, the clean up runs once
+      // for all the pack configs, before the first build.
+      clean: index === 0,
+      css: {
+        fileName,
+        splitting: false,
+        minify,
+      },
+      platform: "neutral" as const,
+      target: "baseline-widely-available",
+    })),
   ],
 });

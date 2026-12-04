@@ -10,7 +10,7 @@ import componentLabelsFrench from "./fixtures/componentLabelsFrench";
 import colorNamesFrench from "./fixtures/colorNamesFrench";
 import write from "./fixtures/write";
 import swipe from "./fixtures/swipe";
-import "../src/scss/color-picker.scss";
+import "../src/css/color-picker.css";
 
 const colorNames = [
   "white",

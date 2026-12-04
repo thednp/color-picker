@@ -12,6 +12,10 @@ const required = [
   "dist/js/color-picker.mjs",
   "dist/js/color-picker.cjs",
   "dist/js/color-picker.d.ts",
+  "dist/css/color-picker.css",
+  "dist/css/color-picker.min.css",
+  "dist/css/color-picker.rtl.css",
+  "dist/css/color-picker.rtl.min.css",
 ];
 
 const missing = required.filter((file) => !existsSync(file));

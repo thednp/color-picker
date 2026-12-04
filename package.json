@@ -23,6 +23,16 @@
   },
   "style": "./dist/css/color-picker.css",
   "source": "./src/ts/index.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "llms.txt",
+    "package.json"
+  ],
   "type": "module",
   "sideEffects": false,
   "main": "./dist/js/color-picker.js",
@@ -42,12 +52,12 @@
       "require": "./dist/css/color-picker.rtl.css"
     },
     "./color-picker.scss": {
-      "import": "./src/scss/color-picker.scss",
-      "require": "./src/scss/color-picker.scss"
+      "import": "./dist/css/color-picker.css",
+      "require": "./dist/css/color-picker.css"
     },
     "./color-picker.rtl.scss": {
-      "import": "./src/scss/color-picker.rtl.scss",
-      "require": "./src/scss/color-picker.rtl.scss"
+      "import": "./dist/css/color-picker.rtl.css",
+      "require": "./dist/css/color-picker.rtl.css"
     }
   },
   "publishConfig": {
@@ -61,27 +71,20 @@
     "test:ui": "vpr pre-test && vp test --ui --browser.headless=false",
     "badges": "vpx -p dependency-version-badge update-badge typescript",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vpr compile && vpr badges && vpr copy",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vpr badges && vpr copy",
     "format": "vp fmt src test",
     "lint": "vpr lint:types && vpr lint:ts && vpr lint:css",
     "fix:ts": "vp lint src test --fix",
     "lint:ts": "vp lint src test",
     "lint:types": "tsc --noEmit",
-    "fix:css": "stylelint --config .stylelintrc.json --fix scss \"src/scss/*.scss\"",
-    "lint:css": "stylelint --config .stylelintrc.json scss \"src/scss/*.scss\"",
+    "fix:css": "stylelint --config .stylelintrc.json --fix \"src/css/*.css\"",
+    "lint:css": "stylelint --config .stylelintrc.json \"src/css/*.css\"",
     "build": "vp pack && vpr check-dist",
     "check-dist": "vpx scripts/check-dist.mjs",
     "dev": "vp dev --open ./docs/dev.html --port 8577",
-    "copy": "vpr copy-js && vpr copy-js-map && vpr copy-css && vpr copy-css-rtl",
+    "copy": "vpr copy-js && vpr copy-js-map",
     "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",
     "copy-js-map": "cp dist/js/color-picker.js.map docs/js/color-picker.js.map",
-    "copy-css": "cp dist/css/color-picker.css docs/css/color-picker.css",
-    "copy-css-rtl": "cp dist/css/color-picker.rtl.css docs/css/color-picker.rtl.css",
-    "compile": "vpr lint:css && vpr compile-scss && vpr compile-scss-min && vpr compile-scss-rtl && vpr compile-scss-rtl-min",
-    "compile-scss": "vpx sass src/scss/color-picker.scss dist/css/color-picker.css --pkg-importer=node --style=expanded --load-path=src/scss",
-    "compile-scss-min": "vpx sass src/scss/color-picker.scss dist/css/color-picker.min.css --pkg-importer=node --style=compressed --load-path=src/scss",
-    "compile-scss-rtl": "vpx sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.css --pkg-importer=node --style=expanded --load-path=src/scss",
-    "compile-scss-rtl-min": "vpx sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.min.css --pkg-importer=node --style=compressed --load-path=src/scss",
     "prepare": "vp config"
   },
   "dependencies": {
@@ -94,14 +97,11 @@
     "@vitest/coverage-istanbul": "catalog:",
     "@vitest/ui": "catalog:",
     "playwright": "^1.65.2",
-    "sass": "^1.108.2",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
-    "stylelint-config-standard-scss": "^18.0.0",
     "stylelint-order": "^9.0.0",
-    "stylelint-scss": "^7.5.0",
     "typescript": "^7.0.2",
     "vite-plus": "catalog:"
   },
-  "sass": "./src/scss/color-picker.scss"
+  "sass": "./dist/css/color-picker.css"
 }

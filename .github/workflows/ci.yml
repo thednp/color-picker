@@ -49,9 +49,6 @@ jobs:
       - name: Build package
         run: vpr build
 
-      - name: Build CSS
-        run: vpr compile
-
       - name: Copy assets
         run: vpr copy
 
