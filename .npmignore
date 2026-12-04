@@ -1,6 +1,7 @@
 .github
 .gitignore
 .nyc_output
+.vitest
 node_modules
 experiments
 docs
@@ -12,6 +13,7 @@ tsconfig.json
 vite.config.ts
 pnpm-workspace.yaml
 AGENTS.md
+CLAUDE.md
 .vite-hooks
 .vscode
 scripts
