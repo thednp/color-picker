@@ -7,7 +7,8 @@
 `ColorPicker` class in `src/ts/index.ts`; it enhances an `<input type="text">`
 element with a popup menu, a palette of presets and a generated color palette.
 `ColorPalette` in `src/ts/colorPalette.ts` generates evenly distributed hue,
-lightness and saturation palettes and is re-exported from the package.
+lightness and saturation palettes and is exposed as the static
+`ColorPicker.ColorPalette` member.
 
 The component supports HEX(a), RGB(a), HSL(a), HWB(a), HSV, LAB, LCH, OKLAB and
 OKLCH values, CSS Color 4 flavours for all of them but HSV, keyboard and touch
@@ -24,7 +25,8 @@ input, right-to-left languages and a DATA API for declarative configuration.
 - `test/color-palette.test.ts`: browser suite for the `ColorPalette` class.
 - `test/fixtures/`: markup, locale and interaction helpers used by the tests.
 - `scripts/check-dist.mjs`: verifies that the published bundle files exist.
-- `docs/`: GitHub Pages demo site; the built bundle is copied into `docs/js`.
+- `docs/`: GitHub Pages demo site; the built bundle and the stylesheets are
+  copied into `docs/js` and `docs/css`.
 - `experiments/`: local scratch files; not library source.
 - `vite.config.ts`: Vite+ build, check, test and staged-file configuration.
 - `dist/`: generated package bundles and declarations; never edit by hand.

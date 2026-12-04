@@ -9,7 +9,7 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 
 **ColorPicker** can use existing colour palettes or generate custom ones via DATA API configuration. If you want to play, check out [this codepen](https://codepen.io/thednp/pen/WNdRWPN) I've setup for you. Have fun!
 
-[![image](./docs/img/color-picker.png)](http://thednp.github.io/color-picker)
+[![image](./docs/img/color-picker.png)](https://thednp.github.io/color-picker)
 
 ## Highlights
 
@@ -23,7 +23,7 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Plain CSS sources with minimal style required
 - Vitest tested
 - Right To Left Languages Supported
-- light footprint, `16kb` in size when minified and gZipped
+- light footprint, `22kb` for the minified and gZipped IIFE bundle, `31kb` for the ESM and the CommonJS bundles, `2kb` for the minified stylesheet
 
 ## Install
 
@@ -63,7 +63,7 @@ For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 
 ## Browser Usage
 
-Download the [latest package](https://github.com/thednp/color-picker/archive/master.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
+Download the [latest package](https://github.com/thednp/color-picker/archive/main.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
 Link the required CSS in your document `<head>` tag
 
 ```html
@@ -137,7 +137,7 @@ The `rgb`, `hsl`, `hwb` and `hsv` getters return the values in the `[0, 1]` rang
 
 ## Stylesheets
 
-The component ships with the plain CSS sources, the compiled stylesheets are published in the `dist/css` folder.
+The compiled stylesheets are published in the `dist/css` folder, the plain CSS sources are in the `src/css` folder of the repository.
 
 ```html
 <link rel="stylesheet" href="@thednp/color-picker/dist/css/color-picker.css" />

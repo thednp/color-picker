@@ -5,7 +5,7 @@ All the notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.0.0] - 2026-12-04
+## [3.0.0] - 2026-12-05
 
 The color values are serialized with the CSS Color 4 Module syntax now, the
 output of the `rgb` and the `hsl` formats changed, this is a breaking change.
@@ -37,7 +37,11 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
   of Vite+.
 - The toolchain moved to Vite+, the Deno and the standalone Vite setups are
   gone, the tests run in a real Chromium browser.
-- The `@thednp/color` dependency was updated to v2.
+- The `@thednp/color` dependency was updated to v2 and the `@thednp/shorty`
+  dependency to v2.1.
+- The documentation was refreshed, the README, the agent guide and the
+  `llms.txt` describe the plain CSS sources, the color space getters and the
+  `ColorPicker.ColorPalette` static member.
 
 ### Deprecated
 

@@ -8,11 +8,11 @@
 > right-to-left languages and a DATA API for the declarative configuration.
 
 The default export is the `ColorPicker` class. The `ColorPalette` class is
-re-exported from the package, it generates the evenly distributed hue,
-lightness and saturation palettes. The color values are parsed and serialized
-with `@thednp/color`, the values are serialized with the CSS Color 4 Module
-syntax, the `hsv` format being the only exception, it is not a CSS color
-function.
+exposed as the static `ColorPicker.ColorPalette` member, it generates the
+evenly distributed hue, lightness and saturation palettes. The color values
+are parsed and serialized with `@thednp/color`, the values are serialized with
+the CSS Color 4 Module syntax, the `hsv` format being the only exception, it
+is not a CSS color function.
 
 ## Documentation
 
@@ -93,10 +93,11 @@ vpr copy
 ```
 
 `vp pack` builds the JavaScript bundles and the stylesheets, `vpr copy` copies
-the bundles to the demo pages. Run `vp check` and `vp test` after source or
-test changes. Tests use `vite-plus/test` and run in a real Chromium browser;
-Vitest is provided by Vite+, not installed as a direct dependency. Do not edit
-generated files in `dist/`, `coverage/`, or `node_modules/`.
+the bundles and the stylesheets to the demo pages. Run `vp check` and
+`vp test` after source or test changes. Tests use `vite-plus/test` and run in
+a real Chromium browser; Vitest is provided by Vite+, not installed as a direct
+dependency. Do not edit generated files in `dist/`, `coverage/`, or
+`node_modules/`.
 
 ## Optional
 

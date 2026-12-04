@@ -12,6 +12,7 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
+      - .stylelintrc.json
       - .github/workflows/ci.yml
   pull_request:
     branches:
@@ -24,6 +25,7 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
+      - .stylelintrc.json
       - .github/workflows/ci.yml
 
 jobs:
@@ -45,6 +47,9 @@ jobs:
 
       - name: Check formatting, lint, and types
         run: vp check
+
+      - name: Lint the CSS sources
+        run: vpr lint:css
 
       - name: Build package
         run: vpr build
