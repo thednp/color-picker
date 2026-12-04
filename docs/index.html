@@ -6,7 +6,7 @@
     <meta name="description" content="A modern and fully featured color picker web component" />
     <meta
       name="keywords"
-      content="color, picker, colorpicker, web component, hwb, hex, rgb, hsl, hsv"
+      content="color, picker, colorpicker, web component, hex, rgb, hsl, hwb, hsv, lab, lch, oklab, oklch"
     />
     <meta property="og:title" content="ColorPicker Modern Web Component" />
     <meta
@@ -19,7 +19,7 @@
     <link
       id="favicon"
       rel="shortcut icon"
-      href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='rgb(0,102,153)'&gt;&lt;path d='M0 32a32 32 0 1 0 64 0a32 32 0 1 0 -64 0M21.83 47.18v-30.3q0 -4.65 2.66 -6.79T33 7.96c2.78 -0.15 5.55 0.42 8.04 1.67c0.23 0.13 0.45 0.28 0.66 0.43q2.85 2.1 2.85 6.9v9.97l-6.37 0.82v-9.22q0 -2.55 -0.98 -3.94t-4.05 -1.39q-2.93 0 -3.86 1.46t-0.94 3.79v27.23q0 1.95 1.05 3.23t3.75 1.27q2.77 0 3.9 -1.27t1.13 -3.23v-8.7l6.38 -0.75v10.95q0 3.98 -2.92 6.15t-8.4 2.17c-2.79 0.17 -5.57 -0.45 -8.03 -1.79C25.01 53.6 24.82 53.47 24.64 53.33q-2.81 -2.17 -2.81 -6.15z'&gt;&lt;/path&gt;&lt;/svg&gt;"
+      href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='rgb(0,102,153)'><path d='M0 32a32 32 0 1 0 64 0a32 32 0 1 0 -64 0M21.83 47.18v-30.3q0 -4.65 2.66 -6.79T33 7.96c2.78 -0.15 5.55 0.42 8.04 1.67c0.23 0.13 0.45 0.28 0.66 0.43q2.85 2.1 2.85 6.9v9.97l-6.37 0.82v-9.22q0 -2.55 -0.98 -3.94t-4.05 -1.39q-2.93 0 -3.86 1.46t-0.94 3.79v27.23q0 1.95 1.05 3.23t3.75 1.27q2.77 0 3.9 -1.27t1.13 -3.23v-8.7l6.38 -0.75v10.95q0 3.98 -2.92 6.15t-8.4 2.17c-2.79 0.17 -5.57 -0.45 -8.03 -1.79C25.01 53.6 24.82 53.47 24.64 53.33q-2.81 -2.17 -2.81 -6.15z'></path></svg>"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,172 +58,486 @@
     </header>
 
     <main>
-      <h2>Regular Input</h2>
-      <button
-        class="btn-appearance switch"
-        id="rtlSwitch"
-        title="Switch language direction"
-        aria-label="Right To Left Languages Testing"
-      >
-        RTL
-      </button>
-      <div class="row">
-        <div class="col">
-          <label for="picker31">Accent Colour</label>
-          <div class="color-picker">
-            <input
-              type="text"
-              name="picker31"
-              id="picker31"
-              class="color-preview btn-appearance"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Définir la couleur au format HSL"
-              value="red"
-              data-format="rgb"
-              data-color-presets='{"hue": 0, "hueSteps": 12, "lightSteps": 10, "saturation": 85}'
-            />
+      <section class="hero">
+        <p class="eyebrow">@thednp/color-picker</p>
+        <h1>One picker, nine color spaces.</h1>
+        <p class="lede">
+          A framework agnostic, WAI-ARIA compliant color picker supporting HEX, RGB, HSL, HWB, HSV,
+          LAB, LCH, OKLAB and OKLCH. Every value is read and written with the CSS Color 4 Module
+          syntax.
+        </p>
+        <ul class="badges">
+          <li>CSS Color 4</li>
+          <li>Keyboard & touch</li>
+          <li>TypeScript</li>
+          <li>~16 kB gzipped</li>
+        </ul>
+      </section>
+
+      <section class="section-head">
+        <h2>Color spaces</h2>
+        <p>
+          All the pickers below are linked, pick a color in any space and every other one follows,
+          each one keeping its own color syntax.
+        </p>
+      </section>
+
+      <div class="spaces-grid" id="spacesGrid">
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-hex">HEX</label>
+            <span class="space-card__name">Hexadecimal</span>
           </div>
-          <ul class="mb-5">
-            <li>manually initialized via JavaScript;</li>
-            <li><code>componentLabels</code> option is default;</li>
-            <li><code>colorLabels</code> option is default;</li>
-            <li><code>data-format="hsl"</code> attribute is used;</li>
-            <li>
-              <code>colorPresets</code> option is set to
-              <a
-                href="https://material.io/archive/guidelines/style/color.html"
-                target="_blank"
-                title="Material Design Colors"
-                >Material Colors</a
-              >
-              via JavaScript API;
-            </li>
-            <li><code>colorKeywords</code> option is set via JavaScript API;</li>
-          </ul>
-        </div>
-        <div class="col">
-          <label for="picker0">Primary Color</label>
           <div class="color-picker">
             <input
               type="text"
+              id="space-hex"
+              class="color-preview btn-appearance"
               data-function="color-picker"
-              data-color-keywords="red,orange,yellow,lime,green,blue,magenta,pink"
-              class="color-preview btn-appearance"
-              name="picker0"
-              id="picker0"
-              value="rgb(29 78 216 / 90%)"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Set colour RGB format"
-            />
-          </div>
-          <ul class="mb-5">
-            <li>manually initialized with the default selector;</li>
-            <li>when changed, creates a colour tetrad with the others in the line;</li>
-            <li><code>format</code> option is default (<code>rgb</code>);</li>
-            <li><code>componentLabels</code> option is default;</li>
-            <li><code>colorLabels</code> option is default;</li>
-            <li><code>colorPresets</code> option is default (<code>false</code>);</li>
-            <li>
-              <code>colorKeywords</code> option is set via DATA API with a couple of web colors.
-            </li>
-          </ul>
-        </div>
-        <div class="col">
-          <label for="picker1">Secondary Color</label>
-          <div class="color-picker light">
-            <input
-              type="text"
               data-format="hex"
-              class="color-preview btn-appearance"
-              name="picker1"
-              id="picker1"
-              value="#be185de6"
+              data-space-input="hex"
+              value="#f00"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Set color HEXADECIMAL format"
             />
           </div>
-          <ul class="mb-5">
-            <li>manually initialized via JavaScript;</li>
-            <li><code>data-format="hex"</code> attribute is used;</li>
-            <li><code>componentLabels</code> option is default;</li>
-            <li><code>colorLabels</code> option is default;</li>
-            <li>
-              <code>colorPresets</code> option is set to
-              <a
-                href="https://getbootstrap.com/docs/5.0/customize/color/#all-colors"
-                target="_blank"
-                title="All Bootstrap Colors"
-                >Bootstrap Colors</a
-              >;
-            </li>
-            <li><code>colorKeywords</code> option is set to use some non-color values.</li>
-          </ul>
+          <div class="space-card__value">
+            <code data-space-value="hex">#f00</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="hex"
+              aria-label="Copy the HEX color value"
+            >
+              Copy
+            </button>
+          </div>
         </div>
-        <div class="col" lang="ro-RO">
-          <label for="picker2">Culoare Terțiară</label>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-rgb">RGB</label>
+            <span class="space-card__name">Red · Green · Blue</span>
+          </div>
           <div class="color-picker">
             <input
               type="text"
+              id="space-rgb"
               class="color-preview btn-appearance"
-              name="picker2"
-              id="picker2"
-              value="hwb(17deg 5% 24% 90%)"
+              data-function="color-picker"
+              data-format="rgb"
+              data-space-input="rgb"
+              value="rgb(255 0 0)"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Alege o culoare în format HWB"
             />
           </div>
-          <ul class="mb-5">
-            <li>manually initialized via JavaScript;</li>
-            <li><code>format</code> option is set via JavaScript to <code>hwb</code>;</li>
-            <li><code>componentLabels</code> option is set via JavaScript;</li>
-            <li><code>colorLabels</code> option is set to via JavaScript;</li>
-            <li>
-              <code>colorPresets</code> option is set via JavaScript to
-              <a href="https://tailwindcolor.com/" target="_blank" title="Tailwind Colors"
-                >Tailwind Colors</a
-              >;
-            </li>
-            <li><code>colorKeywords</code> option is set via JavaScript;</li>
-          </ul>
+          <div class="space-card__value">
+            <code data-space-value="rgb">rgb(255 0 0)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="rgb"
+              aria-label="Copy the RGB color value"
+            >
+              Copy
+            </button>
+          </div>
         </div>
-        <div class="col">
-          <label for="picker3">Accent Colour</label>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-hsl">HSL</label>
+            <span class="space-card__name">Hue · Saturation · Lightness</span>
+          </div>
           <div class="color-picker">
             <input
               type="text"
-              name="picker3"
-              id="picker3"
+              id="space-hsl"
               class="color-preview btn-appearance"
-              autocomplete="off"
-              spellcheck="false"
-              placeholder="Définir la couleur au format HSL"
-              value="hsl(86deg 78% 27% / 90%)"
+              data-function="color-picker"
               data-format="hsl"
+              data-space-input="hsl"
+              value="hsl(0deg 100% 50%)"
+              autocomplete="off"
+              spellcheck="false"
             />
           </div>
-          <ul class="mb-5">
-            <li>manually initialized via JavaScript;</li>
-            <li><code>componentLabels</code> option is default;</li>
-            <li><code>colorLabels</code> option is default;</li>
-            <li><code>data-format="hsl"</code> attribute is used;</li>
-            <li>
-              <code>colorPresets</code> option is set to
-              <a
-                href="https://material.io/archive/guidelines/style/color.html"
-                target="_blank"
-                title="Material Design Colors"
-                >Material Colors</a
-              >
-              via JavaScript API;
-            </li>
-            <li><code>colorKeywords</code> option is set via JavaScript API;</li>
-          </ul>
+          <div class="space-card__value">
+            <code data-space-value="hsl">hsl(0deg 100% 50%)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="hsl"
+              aria-label="Copy the HSL color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-hwb">HWB</label>
+            <span class="space-card__name">Hue · Whiteness · Blackness</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-hwb"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="hwb"
+              data-space-input="hwb"
+              value="hwb(0deg 0% 0%)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="hwb">hwb(0deg 0% 0%)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="hwb"
+              aria-label="Copy the HWB color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-hsv">HSV</label>
+            <span class="space-card__name">Hue · Saturation · Value</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-hsv"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="hsv"
+              data-space-input="hsv"
+              value="hsv(0 100% 100%)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="hsv">hsv(0 100% 100%)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="hsv"
+              aria-label="Copy the HSV color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-lab">LAB</label>
+            <span class="space-card__name">Lightness · a axis · b axis</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-lab"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="lab"
+              data-space-input="lab"
+              value="lab(54.29054 80.80493 69.89096)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="lab">lab(54.29054 80.80493 69.89096)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="lab"
+              aria-label="Copy the LAB color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-lch">LCH</label>
+            <span class="space-card__name">Lightness · Chroma · Hue</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-lch"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="lch"
+              data-space-input="lch"
+              value="lch(54.29054 106.83718 40.85766deg)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="lch">lch(54.29054 106.83718 40.85766deg)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="lch"
+              aria-label="Copy the LCH color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-oklab">OKLAB</label>
+            <span class="space-card__name">Lightness · a axis · b axis</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-oklab"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="oklab"
+              data-space-input="oklab"
+              value="oklab(0.62796 0.22486 0.12585)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="oklab">oklab(0.62796 0.22486 0.12585)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="oklab"
+              aria-label="Copy the OKLAB color value"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card__head">
+            <label class="space-card__tag" for="space-oklch">OKLCH</label>
+            <span class="space-card__name">Lightness · Chroma · Hue</span>
+          </div>
+          <div class="color-picker">
+            <input
+              type="text"
+              id="space-oklch"
+              class="color-preview btn-appearance"
+              data-function="color-picker"
+              data-format="oklch"
+              data-space-input="oklch"
+              value="oklch(0.62796 0.25768 29.23391deg)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <div class="space-card__value">
+            <code data-space-value="oklch">oklch(0.62796 0.25768 29.23391deg)</code>
+            <button
+              class="copy-btn"
+              type="button"
+              data-space-copy="oklch"
+              aria-label="Copy the OKLCH color value"
+            >
+              Copy
+            </button>
+          </div>
         </div>
       </div>
+
+      <section class="examples-section">
+        <div class="section-head">
+          <h2>Regular input</h2>
+          <p>
+            The same component, enhanced on any
+            <code>&lt;input type="text"&gt;</code> element, initialized through the JavaScript API
+            or through the DATA API.
+          </p>
+        </div>
+        <button
+          class="btn-appearance switch"
+          id="rtlSwitch"
+          title="Switch language direction"
+          aria-label="Right To Left Languages Testing"
+        >
+          RTL
+        </button>
+        <div class="row examples">
+          <div class="col">
+            <label for="picker31">Accent Colour</label>
+            <div class="color-picker">
+              <input
+                type="text"
+                name="picker31"
+                id="picker31"
+                class="color-preview btn-appearance"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Définir la couleur au format HSL"
+                value="red"
+                data-format="rgb"
+                data-color-presets='{"hue": 0, "hueSteps": 12, "lightSteps": 10, "saturation": 85}'
+              />
+            </div>
+            <ul class="mb-5">
+              <li>manually initialized via JavaScript;</li>
+              <li><code>componentLabels</code> option is default;</li>
+              <li><code>colorLabels</code> option is default;</li>
+              <li><code>data-format="hsl"</code> attribute is used;</li>
+              <li>
+                <code>colorPresets</code> option is set to
+                <a
+                  href="https://material.io/archive/guidelines/style/color.html"
+                  target="_blank"
+                  title="Material Design Colors"
+                  >Material Colors</a
+                >
+                via JavaScript API;
+              </li>
+              <li><code>colorKeywords</code> option is set via JavaScript API;</li>
+            </ul>
+          </div>
+          <div class="col">
+            <label for="picker0">Primary Color</label>
+            <div class="color-picker">
+              <input
+                type="text"
+                data-function="color-picker"
+                data-color-keywords="red,orange,yellow,lime,green,blue,magenta,pink"
+                class="color-preview btn-appearance"
+                name="picker0"
+                id="picker0"
+                value="rgb(29 78 216 / 90%)"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Set colour RGB format"
+              />
+            </div>
+            <ul class="mb-5">
+              <li>manually initialized with the default selector;</li>
+              <li>when changed, creates a colour tetrad with the others in the line;</li>
+              <li><code>format</code> option is default (<code>rgb</code>);</li>
+              <li><code>componentLabels</code> option is default;</li>
+              <li><code>colorLabels</code> option is default;</li>
+              <li><code>colorPresets</code> option is default (<code>false</code>);</li>
+              <li>
+                <code>colorKeywords</code> option is set via DATA API with a couple of web colors.
+              </li>
+            </ul>
+          </div>
+          <div class="col">
+            <label for="picker1">Secondary Color</label>
+            <div class="color-picker light">
+              <input
+                type="text"
+                data-format="hex"
+                class="color-preview btn-appearance"
+                name="picker1"
+                id="picker1"
+                value="#be185de6"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Set color HEXADECIMAL format"
+              />
+            </div>
+            <ul class="mb-5">
+              <li>manually initialized via JavaScript;</li>
+              <li><code>data-format="hex"</code> attribute is used;</li>
+              <li><code>componentLabels</code> option is default;</li>
+              <li><code>colorLabels</code> option is default;</li>
+              <li>
+                <code>colorPresets</code> option is set to
+                <a
+                  href="https://getbootstrap.com/docs/5.0/customize/color/#all-colors"
+                  target="_blank"
+                  title="All Bootstrap Colors"
+                  >Bootstrap Colors</a
+                >;
+              </li>
+              <li><code>colorKeywords</code> option is set to use some non-color values.</li>
+            </ul>
+          </div>
+          <div class="col" lang="ro-RO">
+            <label for="picker2">Culoare Terțiară</label>
+            <div class="color-picker">
+              <input
+                type="text"
+                class="color-preview btn-appearance"
+                name="picker2"
+                id="picker2"
+                value="hwb(17deg 5% 24% 90%)"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Alege o culoare în format HWB"
+              />
+            </div>
+            <ul class="mb-5">
+              <li>manually initialized via JavaScript;</li>
+              <li><code>format</code> option is set via JavaScript to <code>hwb</code>;</li>
+              <li><code>componentLabels</code> option is set via JavaScript;</li>
+              <li><code>colorLabels</code> option is set to via JavaScript;</li>
+              <li>
+                <code>colorPresets</code> option is set via JavaScript to
+                <a href="https://tailwindcolor.com/" target="_blank" title="Tailwind Colors"
+                  >Tailwind Colors</a
+                >;
+              </li>
+              <li><code>colorKeywords</code> option is set via JavaScript;</li>
+            </ul>
+          </div>
+          <div class="col">
+            <label for="picker3">Accent Colour</label>
+            <div class="color-picker">
+              <input
+                type="text"
+                name="picker3"
+                id="picker3"
+                class="color-preview btn-appearance"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Définir la couleur au format HSL"
+                value="hsl(86deg 78% 27% / 90%)"
+                data-format="hsl"
+              />
+            </div>
+            <ul class="mb-5">
+              <li>manually initialized via JavaScript;</li>
+              <li><code>componentLabels</code> option is default;</li>
+              <li><code>colorLabels</code> option is default;</li>
+              <li><code>data-format="hsl"</code> attribute is used;</li>
+              <li>
+                <code>colorPresets</code> option is set to
+                <a
+                  href="https://material.io/archive/guidelines/style/color.html"
+                  target="_blank"
+                  title="Material Design Colors"
+                  >Material Colors</a
+                >
+                via JavaScript API;
+              </li>
+              <li><code>colorKeywords</code> option is set via JavaScript API;</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -257,6 +571,6 @@
     <script src="./js/bootstrapColors.js"></script>
     <script src="./js/materialColors.js"></script>
     <script src="./js/tailwindColors.js"></script>
-    <script src="./js/script.js"></script>
+    <script type="module" src="./js/script.js"></script>
   </body>
 </html>
