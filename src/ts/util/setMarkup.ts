@@ -23,15 +23,7 @@ import ColorPicker from "../index";
  * @param self
  */
 const setMarkup = (self: ColorPicker) => {
-  const {
-    input,
-    parent,
-    format,
-    id,
-    componentLabels,
-    colorKeywords,
-    colorPresets,
-  } = self;
+  const { input, parent, format, id, componentLabels, colorKeywords, colorPresets } = self;
   const colorValue = getAttribute(input, "value") || "#fff";
   const { nonColors } = Color;
 
@@ -61,14 +53,12 @@ const setMarkup = (self: ColorPicker) => {
     }) as HTMLElement,
   );
 
-  const pickerDropdown = createElement(
-    {
-      tagName: "div",
-      className: "color-dropdown picker",
-      role: "group",
-      ariaLabelledBy: `picker-btn-${id}`,
-    } as Partial<HTMLElement> & { ariaLabelledBy: string },
-  ) as HTMLElement;
+  const pickerDropdown = createElement({
+    tagName: "div",
+    className: "color-dropdown picker",
+    role: "group",
+    ariaLabelledBy: `picker-btn-${id}`,
+  } as Partial<HTMLElement> & { ariaLabelledBy: string }) as HTMLElement;
 
   const colorControls = getColorControls(self);
   const colorForm = getColorForm(self);
@@ -94,9 +84,7 @@ const setMarkup = (self: ColorPicker) => {
     // also custom defaults [default: #069, complementary: #930]
     /* istanbul ignore else @preserve */
     if (colorKeywords && colorKeywords.length) {
-      presetsDropdown.append(
-        getColorMenu(self, colorKeywords, "color-defaults"),
-      );
+      presetsDropdown.append(getColorMenu(self, colorKeywords, "color-defaults"));
     }
 
     const presetsBtn = createElement<HTMLButtonElement>({
@@ -119,11 +107,7 @@ const setMarkup = (self: ColorPicker) => {
     const path = createElementNS(xmlns, {
       tagName: "path",
     }) as HTMLElement;
-    setAttribute(
-      path,
-      "d",
-      "M98,158l157,156L411,158l27,27L255,368L71,185L98,158z",
-    );
+    setAttribute(path, "d", "M98,158l157,156L411,158l27,27L255,368L71,185L98,158z");
     setAttribute(path, "fill", "#fff");
     presetsIcon.append(path);
     presetsBtn.append(

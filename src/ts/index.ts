@@ -125,9 +125,7 @@ const toggleEventsOnShown = (self: ColorPicker, action?: boolean) => {
   fn(win, scrollEvent, self.handleScroll);
   fn(win, resizeEvent, self.update);
 
-  [input, ...self.inputs].forEach((x) =>
-    fn(x, changeEvent, self.changeHandler)
-  );
+  [input, ...self.inputs].forEach((x) => fn(x, changeEvent, self.changeHandler));
 
   /* istanbul ignore else @preserve */
   if (colorMenu) {
@@ -235,9 +233,7 @@ export default class ColorPicker {
     c2y: number;
     c3y: number;
   };
-  colorLabels: ColorNames = ObjectFromEntries(
-    colorNames.map((c) => [c, c]),
-  ) as ColorNames;
+  colorLabels: ColorNames = ObjectFromEntries(colorNames.map((c) => [c, c])) as ColorNames;
   colorKeywords: string[] | false;
   colorPresets: ColorPalette | string[] | false;
   componentLabels: ColorPickerLabels;
@@ -257,10 +253,7 @@ export default class ColorPicker {
    * @param target the target `<input>` element
    * @param config instance options
    */
-  constructor(
-    target: Element | string,
-    config?: Partial<ColorPickerOptions>,
-  ) {
+  constructor(target: Element | string, config?: Partial<ColorPickerOptions>) {
     const input = querySelector<Element>(target) as HTMLInputElement | null;
 
     // invalidate
@@ -292,13 +285,7 @@ export default class ColorPicker {
     this.colorPresets = false;
 
     // process options
-    const {
-      format,
-      componentLabels,
-      colorLabels,
-      colorKeywords,
-      colorPresets,
-    } = normalizeOptions(
+    const { format, componentLabels, colorLabels, colorKeywords, colorPresets } = normalizeOptions(
       input,
       colorPickerDefaults,
       config || {},
@@ -315,9 +302,7 @@ export default class ColorPicker {
     // expose colour labels to all methods
     ObjectAssign(
       this.colorLabels,
-      ObjectFromEntries(
-        translatedColorLabels.map((c, i) => [colorNames[i], c]),
-      ),
+      ObjectFromEntries(translatedColorLabels.map((c, i) => [colorNames[i], c])),
     );
 
     // update and expose component labels
@@ -325,10 +310,7 @@ export default class ColorPicker {
       isString(componentLabels) && isValidJSON(componentLabels)
         ? (JSON.parse(componentLabels) as ColorPickerLabels)
         : componentLabels;
-    this.componentLabels = ObjectAssign(
-      { ...colorPickerLabels },
-      tempComponentLabels,
-    );
+    this.componentLabels = ObjectAssign({ ...colorPickerLabels }, tempComponentLabels);
     this.color = new Color(input.value || "#fff", format);
     this.format = format;
 
@@ -343,20 +325,13 @@ export default class ColorPicker {
     if (isArray(colorPresets) && colorPresets.length) {
       this.colorPresets = colorPresets;
     } else if (colorPresets && isValidJSON(colorPresets)) {
-      const { hue, hueSteps, lightSteps, saturation } = JSON.parse(
-        colorPresets,
-      ) as {
+      const { hue, hueSteps, lightSteps, saturation } = JSON.parse(colorPresets) as {
         hue: number;
         hueSteps: number;
         lightSteps: number;
         saturation: number;
       };
-      this.colorPresets = new ColorPalette(
-        hue,
-        hueSteps,
-        lightSteps,
-        saturation,
-      );
+      this.colorPresets = new ColorPalette(hue, hueSteps, lightSteps, saturation);
     } else if (isString(colorPresets)) {
       this.colorPresets = colorPresets.split(",").map((x: string) => x.trim());
     }
@@ -364,29 +339,17 @@ export default class ColorPicker {
     // generate markup
     setMarkup(this);
 
-    const [colorPicker, colorMenu] = getElementsByClassName<HTMLElement>(
-      "color-dropdown",
-      parent,
-    );
+    const [colorPicker, colorMenu] = getElementsByClassName<HTMLElement>("color-dropdown", parent);
     // set main elements
     this.pickerToggle = querySelector(".picker-toggle", parent) as HTMLElement;
     this.menuToggle = querySelector(".menu-toggle", parent) as HTMLElement;
     this.colorPicker = colorPicker;
     this.colorMenu = colorMenu;
-    this.inputs = [
-      ...getElementsByClassName("color-input", parent),
-    ] as HTMLInputElement[];
-    const [controls] = getElementsByClassName<HTMLElement>(
-      "color-controls",
-      parent,
-    );
+    this.inputs = [...getElementsByClassName("color-input", parent)] as HTMLInputElement[];
+    const [controls] = getElementsByClassName<HTMLElement>("color-controls", parent);
     this.controls = controls;
-    this.controlKnobs = [
-      ...getElementsByClassName<HTMLElement>("knob", controls),
-    ];
-    this.visuals = [
-      ...getElementsByClassName<HTMLElement>("visual-control", controls),
-    ];
+    this.controlKnobs = [...getElementsByClassName<HTMLElement>("knob", controls)];
+    this.visuals = [...getElementsByClassName<HTMLElement>("visual-control", controls)];
 
     // update colour picker controls, inputs and visuals
     this.update();
@@ -415,8 +378,9 @@ export default class ColorPicker {
 
   /** Check if the colour presets include any non-colour. */
   get hasNonColor(): boolean {
-    return this.colorKeywords instanceof Array &&
-      this.colorKeywords.some((x) => nonColors.includes(x));
+    return (
+      this.colorKeywords instanceof Array && this.colorKeywords.some((x) => nonColors.includes(x))
+    );
   }
 
   /** Returns hexadecimal value of the current colour. */
@@ -489,9 +453,7 @@ export default class ColorPicker {
     } else if (hue < 15 || hue >= 345) {
       colorName = colorLabels.red;
     } else if (hue >= 15 && hue < 45) {
-      colorName = hsvl > 80 && saturation > 80
-        ? colorLabels.orange
-        : colorLabels.brown;
+      colorName = hsvl > 80 && saturation > 80 ? colorLabels.orange : colorLabels.brown;
     } else if (hue >= 45 && hue < 75) {
       const isGold = hue > 46 && hue < 54 && hsvl < 80 && saturation > 90;
       const isOlive = hue >= 54 && hue < 75 && hsvl < 80;
@@ -522,8 +484,7 @@ export default class ColorPicker {
     const { offsetHeight } = v1;
     const hue = controlPositions.c2y / offsetHeight;
     const { r, g, b } = new Color({ h: hue * 360, s: 100, l: 50 }).toRgb();
-    const whiteGrad =
-      "linear-gradient(rgb(255,255,255) 0%, rgb(255,255,255) 100%)";
+    const whiteGrad = "linear-gradient(rgb(255,255,255) 0%, rgb(255,255,255) 100%)";
     const alpha = 1 - controlPositions.c3y / offsetHeight;
     const roundA = roundPart(alpha * 100) / 100;
 
@@ -539,16 +500,14 @@ export default class ColorPicker {
       rgb(0,0,255) 66.67%, rgb(255,0,255) 83.33%,
       rgb(255,0,0) 100%)`;
     setElementStyle(v1, {
-      background:
-        `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,${roundA}) 100%),
+      background: `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,${roundA}) 100%),
       linear-gradient(to right, rgba(255,255,255,${roundA}) 0%, ${fill} 100%),
       ${whiteGrad}`,
     });
     setElementStyle(v2, { background: hueGradient });
 
     setElementStyle(v3, {
-      background:
-        `linear-gradient(rgba(${r},${g},${b},1) 0%,rgba(${r},${g},${b},0) 100%)`,
+      background: `linear-gradient(rgba(${r},${g},${b},1) 0%,rgba(${r},${g},${b},0) 100%)`,
     });
   }
 
@@ -558,9 +517,7 @@ export default class ColorPicker {
    * @param e
    * @this {ColorPicker}
    */
-  handleFocusOut = (
-    { relatedTarget }: FocusEvent & { relatedTarget: HTMLElement },
-  ): void => {
+  handleFocusOut = ({ relatedTarget }: FocusEvent & { relatedTarget: HTMLElement }): void => {
     if (relatedTarget && !this.parent.contains(relatedTarget)) {
       this.hide(true);
     }
@@ -591,10 +548,8 @@ export default class ColorPicker {
 
     /* istanbul ignore next @preserve */
     if (
-      ([pointermoveEvent, touchmoveEvent].includes(e.type) &&
-        this.dragElement) ||
-      (activeElement &&
-        this.controlKnobs.includes(activeElement as HTMLElement))
+      ([pointermoveEvent, touchmoveEvent].includes(e.type) && this.dragElement) ||
+      (activeElement && this.controlKnobs.includes(activeElement as HTMLElement))
     ) {
       e.stopPropagation();
       e.preventDefault();
@@ -608,22 +563,19 @@ export default class ColorPicker {
    */
   menuKeyHandler = (e: KeyboardEvent & { target: HTMLElement }) => {
     const { target, code } = e;
-    const { previousElementSibling, nextElementSibling, parentElement } =
-      target;
-    const isColorOptionsMenu = parentElement &&
-      hasClass(parentElement, "color-options");
+    const { previousElementSibling, nextElementSibling, parentElement } = target;
+    const isColorOptionsMenu = parentElement && hasClass(parentElement, "color-options");
     const allSiblings = parentElement
       ? [...parentElement.children]
       : /* istanbul ignore next @preserve */ [];
     // const columnsCount =
     //   isColorOptionsMenu && getElementStyle(parentElement, 'grid-template-columns').split(' ').length;
-    const columnsCount = isColorOptionsMenu &&
-      Number(getElementStyle(parentElement, "--grid-fit"));
+    const columnsCount = isColorOptionsMenu && Number(getElementStyle(parentElement, "--grid-fit"));
     const currentIndex = allSiblings.indexOf(target);
-    const previousElement = currentIndex > -1 && columnsCount &&
-      allSiblings[currentIndex - columnsCount];
-    const nextElement = currentIndex > -1 && columnsCount &&
-      allSiblings[currentIndex + columnsCount];
+    const previousElement =
+      currentIndex > -1 && columnsCount && allSiblings[currentIndex - columnsCount];
+    const nextElement =
+      currentIndex > -1 && columnsCount && allSiblings[currentIndex + columnsCount];
 
     if ([keyArrowDown, keyArrowUp, keySpace].includes(code)) {
       // prevent scroll when navigating the menu via arrow keys / Space
@@ -639,13 +591,9 @@ export default class ColorPicker {
       } else if (nextElementSibling && code === keyArrowRight) {
         focus(nextElementSibling as HTMLElement);
       }
-    } else if (
-      previousElementSibling && [keyArrowLeft, keyArrowUp].includes(code)
-    ) {
+    } else if (previousElementSibling && [keyArrowLeft, keyArrowUp].includes(code)) {
       focus(previousElementSibling as HTMLElement);
-    } else if (
-      nextElementSibling && [keyArrowRight, keyArrowDown].includes(code)
-    ) {
+    } else if (nextElementSibling && [keyArrowRight, keyArrowDown].includes(code)) {
       focus(nextElementSibling as HTMLElement);
     }
 
@@ -663,20 +611,17 @@ export default class ColorPicker {
   menuClickHandler = (e: Event) => {
     const { target } = e;
     const { colorMenu } = this;
-    const newOption = (getAttribute(
-      target as HTMLElement,
-      "data-value",
-    ) || /* istanbul ignore next @preserve */ "")
-      .trim();
+    const newOption = (
+      getAttribute(target as HTMLElement, "data-value") || /* istanbul ignore next @preserve */ ""
+    ).trim();
     // invalidate for targets other than color options
     /* istanbul ignore next @preserve */
     if (!newOption.length) return;
     const currentActive = querySelector("li.active", colorMenu);
     let newColor = newOption;
     newColor = nonColors.includes(newColor) ? "white" : newColor;
-    newColor = newColor === "transparent"
-      ? /* istanbul ignore next @preserve */ "rgba(0,0,0,0)"
-      : newColor;
+    newColor =
+      newColor === "transparent" ? /* istanbul ignore next @preserve */ "rgba(0,0,0,0)" : newColor;
 
     const { r, g, b, a } = new Color(newColor);
 
@@ -760,12 +705,12 @@ export default class ColorPicker {
   pointerUp = ({ target }: PointerEvent & { target: HTMLElement }) => {
     const { parent } = this;
     const doc = getDocument(parent);
-    const currentOpen =
-      querySelector(`${colorPickerParentSelector}.open`, doc) !== null;
+    const currentOpen = querySelector(`${colorPickerParentSelector}.open`, doc) !== null;
     const selection = doc.getSelection();
 
     if (
-      !this.dragElement && (!selection || !selection.toString().length) &&
+      !this.dragElement &&
+      (!selection || !selection.toString().length) &&
       !parent.contains(target)
     ) {
       this.hide(currentOpen);
@@ -813,9 +758,7 @@ export default class ColorPicker {
     const { target, code } = e;
 
     // only react to arrow buttons
-    if (
-      ![keyArrowUp, keyArrowDown, keyArrowLeft, keyArrowRight].includes(code)
-    ) return;
+    if (![keyArrowUp, keyArrowDown, keyArrowLeft, keyArrowRight].includes(code)) return;
     e.preventDefault();
 
     const { controlKnobs, visuals } = this;
@@ -836,9 +779,7 @@ export default class ColorPicker {
 
         /* istanbul ignore else @preserve */
         if ([keyArrowLeft, keyArrowRight].includes(code)) {
-          this.controlPositions.c1x += code === keyArrowRight
-            ? xRatio
-            : -xRatio;
+          this.controlPositions.c1x += code === keyArrowRight ? xRatio : -xRatio;
         } else if ([keyArrowUp, keyArrowDown].includes(code)) {
           this.controlPositions.c1y += code === keyArrowDown ? yRatio : -yRatio;
         }
@@ -847,14 +788,16 @@ export default class ColorPicker {
         offsetY = this.controlPositions.c1y;
         this.changeControl1(offsetX, offsetY);
       } else if (target === c2) {
-        this.controlPositions.c2y +=
-          [keyArrowDown, keyArrowRight].includes(code) ? yRatio : -yRatio;
+        this.controlPositions.c2y += [keyArrowDown, keyArrowRight].includes(code)
+          ? yRatio
+          : -yRatio;
 
         offsetY = this.controlPositions.c2y;
         this.changeControl2(offsetY);
       } else if (target === c3) {
-        this.controlPositions.c3y +=
-          [keyArrowDown, keyArrowRight].includes(code) ? yRatio : -yRatio;
+        this.controlPositions.c3y += [keyArrowDown, keyArrowRight].includes(code)
+          ? yRatio
+          : -yRatio;
 
         offsetY = this.controlPositions.c3y;
         this.changeAlpha(offsetY);
@@ -866,22 +809,15 @@ export default class ColorPicker {
   /** The event listener of the colour form inputs. */
   changeHandler = (): void => {
     let colorSource;
-    const {
-      inputs,
-      format,
-      value: currentValue,
-      input,
-      controlPositions,
-      visuals,
-    } = this;
+    const { inputs, format, value: currentValue, input, controlPositions, visuals } = this;
     const { activeElement } = getDocument(input);
     const { offsetHeight } = visuals[0];
     const [i1, , , i4] = inputs;
-    const [v1, v2, v3, v4] = format === "rgb"
-      ? inputs.map((i) => parseFloat(i.value) / (i === i4 ? 100 : 1))
-      : inputs.map((i) => parseFloat(i.value) / (i !== i1 ? 100 : 360));
-    const isNonColorValue = this.hasNonColor &&
-      nonColors.includes(currentValue);
+    const [v1, v2, v3, v4] =
+      format === "rgb"
+        ? inputs.map((i) => parseFloat(i.value) / (i === i4 ? 100 : 1))
+        : inputs.map((i) => parseFloat(i.value) / (i !== i1 ? 100 : 360));
+    const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
     const alpha = i4 ? v4 : 1 - controlPositions.c3y / offsetHeight;
 
     /* istanbul ignore else @preserve */
@@ -891,9 +827,7 @@ export default class ColorPicker {
     ) {
       if (activeElement === input) {
         if (isNonColorValue) {
-          colorSource = currentValue === "transparent"
-            ? "rgba(0,0,0,0)"
-            : "rgb(0,0,0)";
+          colorSource = currentValue === "transparent" ? "rgba(0,0,0,0)" : "rgb(0,0,0)";
         } else {
           colorSource = currentValue;
         }
@@ -1099,7 +1033,8 @@ export default class ColorPicker {
 
     if (
       (hasClass(dropdown, "bottom") || !topExceed) &&
-      distanceBottom < distanceTop && bottomExceed
+      distanceBottom < distanceTop &&
+      bottomExceed
     ) {
       removeClass(dropdown, "bottom");
       addClass(dropdown, "top");
@@ -1127,8 +1062,7 @@ export default class ColorPicker {
 
   /** Update the visual appearance label and control knob labels. */
   updateAppearance() {
-    const { componentLabels, color, parent, hsv, hex, format, controlKnobs } =
-      this;
+    const { componentLabels, color, parent, hsv, hex, format, controlKnobs } = this;
     const { appearanceLabel, hexLabel, valueLabel } = componentLabels;
     let { r, g, b } = color.toRgb();
     const [knob1, knob2, knob3] = controlKnobs;
@@ -1156,9 +1090,7 @@ export default class ColorPicker {
       setAttribute(knob2, ariaValueNow, `${hue}`);
     } else {
       [r, g, b] = [r, g, b].map(roundPart);
-      colorLabel = format === "hsl"
-        ? `HSL: ${hue}°, ${saturation}%, ${lightness}%`
-        : colorLabel;
+      colorLabel = format === "hsl" ? `HSL: ${hue}°, ${saturation}%, ${lightness}%` : colorLabel;
       colorLabel = format === "rgb" ? `RGB: ${r}, ${g}, ${b}` : colorLabel;
 
       setAttribute(knob1, ariaValueText, `${lightness}% & ${saturation}%`);
@@ -1311,19 +1243,11 @@ export default class ColorPicker {
   hide(focusPrevented?: boolean) {
     /* istanbul ignore next @preserve */
     if (!this.isOpen) return;
-    const {
-      pickerToggle,
-      menuToggle,
-      colorPicker,
-      colorMenu,
-      parent,
-      input,
-    } = this;
+    const { pickerToggle, menuToggle, colorPicker, colorMenu, parent, input } = this;
     const openPicker = hasClass(colorPicker, "show");
     const openDropdown = openPicker ? colorPicker : colorMenu;
     const relatedBtn = openPicker ? pickerToggle : menuToggle;
-    const animationDuration = openDropdown &&
-      getElementTransitionDuration(openDropdown);
+    const animationDuration = openDropdown && getElementTransitionDuration(openDropdown);
 
     this.value = this.color.toString(true);
 

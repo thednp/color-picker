@@ -1,4 +1,6 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -269,7 +271,7 @@
 .color-options {
   --grid-item-size: 2rem;
   --grid-fit: 5;
-  --grid-gap: .25rem;
+  --grid-gap: 0.25rem;
   --grid-height: auto;
   --grid-hover-height: auto;
   display: grid;
@@ -501,7 +503,6 @@
   padding: 0 !important;
   margin: -1px !important;
   overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
 }

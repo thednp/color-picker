@@ -1,4 +1,5 @@
 name: badges
+
 on:
   push:
     # [push, pull_request]
@@ -27,10 +28,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout 🛎
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.21.2
+        with:
+          node-version: "24"
+          cache: true
 
       - name: Update version badges 🏷
-        run: npx -p dependency-version-badge update-badge typescript vitest vite
+        run: vpr badges
 
       - name: Commit any changed files 💾
         uses: stefanzweifel/git-auto-commit-action@v4

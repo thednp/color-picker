@@ -1,9 +1,4 @@
-import {
-  createElement,
-  ObjectAssign,
-  setAttribute,
-  toUpperCase,
-} from "@thednp/shorty";
+import { createElement, ObjectAssign, setAttribute, toUpperCase } from "@thednp/shorty";
 
 import vHidden from "./vHidden";
 import ColorPicker from "../index";

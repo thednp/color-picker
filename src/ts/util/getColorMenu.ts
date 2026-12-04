@@ -1,9 +1,4 @@
-import {
-  createElement,
-  getAttribute,
-  setAttribute,
-  setElementStyle,
-} from "@thednp/shorty";
+import { createElement, getAttribute, setAttribute, setElementStyle } from "@thednp/shorty";
 
 import Color from "@thednp/color";
 import ColorPalette from "../colorPalette";
@@ -25,8 +20,7 @@ const getColorMenu = (
   const colorsArray = isPalette ? colorsSource.colors : colorsSource;
   const colorsCount = colorsArray.length;
   const { lightSteps } = isPalette ? colorsSource : { lightSteps: null };
-  const fit = lightSteps ||
-    [9, 10].find((x) => colorsCount >= x * 2 && !(colorsCount % x)) || 5;
+  const fit = lightSteps || [9, 10].find((x) => colorsCount >= x * 2 && !(colorsCount % x)) || 5;
   const isMultiLine = isOptionsMenu && colorsCount > fit;
   let rowCountHover = 2;
   rowCountHover = isMultiLine && colorsCount > fit * 2 ? 3 : rowCountHover;

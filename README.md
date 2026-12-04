@@ -4,9 +4,8 @@
 [![ci](https://github.com/thednp/color-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/thednp/color-picker/actions/workflows/ci.yml)
 [![jsDeliver](https://img.shields.io/jsdelivr/npm/hw/@thednp/color-picker)](https://www.jsdelivr.com/package/npm/@thednp/color-picker)
 [![NPM Version](https://img.shields.io/npm/v/@thednp/color-picker.svg)](https://www.npmjs.com/package/@thednp/color-picker)
-[![typescript version](https://img.shields.io/badge/typescript-5.8.3-brightgreen)](https://www.typescriptlang.org/)
-[![vitest version](https://img.shields.io/badge/vitest-3.1.4-brightgreen)](https://vitest.dev/)
-[![vite version](https://img.shields.io/badge/vite-6.3.5-brightgreen)](https://github.com/vitejs)
+[![typescript version](https://img.shields.io/badge/typescript-7.0.2-brightgreen)](https://www.typescriptlang.org/)
+[![vite-plus version](https://img.shields.io/badge/vite--plus-1.9.0-brightgreen)](https://viteplus.dev/)
 
 The feature rich **ColorPicker** component for the modern web, sourced with TypeScript, Vitest tested, WAI-ARIA compliant and lots of goodies. In addition, it features its own version of [TinyColor](https://github.com/bgrins/TinyColor) called simply [Color](http://github.com/thednp/color).
 
@@ -27,7 +26,6 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Right To Left Languages Supported
 - light footprint, `10kb` in size when minified and gZipped
 
-
 ## Install
 
 ```bash
@@ -46,7 +44,6 @@ npm install @thednp/color-picker
 deno add npm:@thednp/color-picker@latest
 ```
 
-
 ## Wiki
 
 For an in depth guide on all things **ColorPicker**, check out the wiki pages:
@@ -57,7 +54,6 @@ For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 - [Usage](https://github.com/thednp/color-picker/wiki/Usage) - an in-depth browser usage.
 - [ES6+](https://github.com/thednp/color-picker/wiki/ES6) - your usual quick ES6+ guide.
 - [Node.js](https://github.com/thednp/color-picker/wiki/Node.js) - is this a thing?
-
 
 ## Browser Usage
 
@@ -78,7 +74,7 @@ Now you can initialize the function for your elements at the end of your `<body>
 
 ```html
 <script>
-  var myPicker = new ColorPicker('input.SELECTOR');
+  var myPicker = new ColorPicker("input.SELECTOR");
 </script>
 ```
 
@@ -104,9 +100,9 @@ The `data-function="color-picker"` attribute is useful for mass initialization, 
 ## Initialize INPUT
 
 ```javascript
-import ColorPicker from '@thednp/color-picker';
+import ColorPicker from "@thednp/color-picker";
 
-const myPicker = new ColorPicker('#myPicker');
+const myPicker = new ColorPicker("#myPicker");
 ```
 
 ## Thanks

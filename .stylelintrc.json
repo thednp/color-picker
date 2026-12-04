@@ -1,8 +1,5 @@
 {
-  "plugins": [
-    "stylelint-scss",
-    "stylelint-order"
-  ],
+  "plugins": ["stylelint-scss", "stylelint-order"],
   "extends": ["stylelint-config-standard-scss"],
   "rules": {
     "color-named": "never",

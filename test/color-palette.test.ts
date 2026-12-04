@@ -1,4 +1,4 @@
-import { expect, it, describe } from 'vitest';
+import { expect, it, describe } from "vite-plus/test";
 import Color from "@thednp/color";
 import ColorPalette from "~/ts/colorPalette";
 
@@ -19,7 +19,7 @@ describe("ColorPalette Class Test", () => {
       expect(error).to.be.instanceOf(TypeError);
       expect(error).to.have.property(
         "message",
-        'ColorPalette: the two minimum arguments must be numbers higher than 0.'
+        "ColorPalette: the two minimum arguments must be numbers higher than 0.",
       );
     }
   });
@@ -31,7 +31,7 @@ describe("ColorPalette Class Test", () => {
       expect(error).to.be.instanceOf(TypeError);
       expect(error).to.have.property(
         "message",
-        'ColorPalette: the two minimum arguments must be numbers higher than 0.'
+        "ColorPalette: the two minimum arguments must be numbers higher than 0.",
       );
     }
   });
@@ -51,15 +51,26 @@ describe("ColorPalette Class Test", () => {
     cpl.colors.forEach((color, i) => {
       expect(color).to.be.instanceOf(Color);
       expect(color.toHexString()).to.equal(testSample[i]);
-    })
+    });
   });
 
   it("Test init with 14 lightSteps", () => {
     // generated with `new ColorPalette(1, 14)`
     const testSample = [
-      "#330000", "#550000", "#770000", "#990000", "#bb0000",
-      "#dd0000", "#ff0000", "#ff2222", "#ff4444", "#ff6666",
-      "#ff8888", "#ffaaaa", "#ffcccc", "#ffeeee",
+      "#330000",
+      "#550000",
+      "#770000",
+      "#990000",
+      "#bb0000",
+      "#dd0000",
+      "#ff0000",
+      "#ff2222",
+      "#ff4444",
+      "#ff6666",
+      "#ff8888",
+      "#ffaaaa",
+      "#ffcccc",
+      "#ffeeee",
     ];
     const cpl = new ColorPalette(1, 14);
 
@@ -73,16 +84,27 @@ describe("ColorPalette Class Test", () => {
       expect(color).to.be.instanceOf(Color);
       // expect(color.ok).to.be.true;
       expect(color.toHexString()).to.equal(testSample[i]);
-    })
+    });
   });
 
   it("Test init with 15 lightSteps", () => {
     // generated with `new ColorPalette(1, 15)`
     const testSample = [
-      "#110000", "#330000", "#550000", "#770000",
-      "#990000", "#bb0000", "#dd0000", "#ff0000",
-      "#ff2222", "#ff4444", "#ff6666", "#ff8888",
-      "#ffaaaa", "#ffcccc", "#ffeeee",
+      "#110000",
+      "#330000",
+      "#550000",
+      "#770000",
+      "#990000",
+      "#bb0000",
+      "#dd0000",
+      "#ff0000",
+      "#ff2222",
+      "#ff4444",
+      "#ff6666",
+      "#ff8888",
+      "#ffaaaa",
+      "#ffcccc",
+      "#ffeeee",
     ];
     const cpl = new ColorPalette(1, 15);
 
@@ -96,15 +118,22 @@ describe("ColorPalette Class Test", () => {
       expect(color).to.be.instanceOf(Color);
       // expect(color.ok).to.be.true;
       expect(color.toHexString()).to.equal(testSample[i]);
-    })
+    });
   });
 
   it("Test init with 3 valid parameters", () => {
     // generated with `new ColorPalette(270, 1, 10)`
     const testSample = [
-      "#240047", "#3b0075", "#5200a3", "#6900d1",
-      "#7f00ff", "#962eff", "#ad5cff", "#c48aff",
-      "#dbb8ff", "#f2e5ff",
+      "#240047",
+      "#3b0075",
+      "#5200a3",
+      "#6900d1",
+      "#7f00ff",
+      "#962eff",
+      "#ad5cff",
+      "#c48aff",
+      "#dbb8ff",
+      "#f2e5ff",
     ];
     const cpl = new ColorPalette(270, 1, 10);
 
@@ -114,15 +143,22 @@ describe("ColorPalette Class Test", () => {
     expect(cpl.lightSteps).to.equal(10);
     expect(cpl.saturation).to.equal(100);
     expect(cpl.colors.length).to.equal(10);
-    expect(cpl.colors.map(c => c.toHexString())).to.deep.equal(testSample);
+    expect(cpl.colors.map((c) => c.toHexString())).to.deep.equal(testSample);
   });
 
   it("Test init with 4 valid parameters", () => {
     // generated with `new ColorPalette(270, 1, 10)`
     const testSample = [
-      "#240740", "#3b0c6a", "#521093", "#6915bc",
-      "#7f19e6", "#9643ea", "#ad6cef", "#c495f3",
-      "#dbbff8", "#f2e8fc",
+      "#240740",
+      "#3b0c6a",
+      "#521093",
+      "#6915bc",
+      "#7f19e6",
+      "#9643ea",
+      "#ad6cef",
+      "#c495f3",
+      "#dbbff8",
+      "#f2e8fc",
     ];
     const cpl = new ColorPalette(270, 1, 10, 80);
 
@@ -132,6 +168,6 @@ describe("ColorPalette Class Test", () => {
     expect(cpl.lightSteps).to.equal(10);
     expect(cpl.saturation).to.equal(80);
     expect(cpl.colors.length).to.equal(10);
-    expect(cpl.colors.map(c => c.toHexString())).to.deep.equal(testSample);
+    expect(cpl.colors.map((c) => c.toHexString())).to.deep.equal(testSample);
   });
 });

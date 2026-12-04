@@ -1,20 +1,29 @@
 name: ci
+
 on:
   push:
     branches:
       - main
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
       - .github/workflows/ci.yml
   pull_request:
     branches:
       - main
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
       - .github/workflows/ci.yml
 
 jobs:
@@ -25,45 +34,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
-
-      - name: Deno Setup
-        uses: denoland/setup-deno@v2
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          deno-version: v2.x
+          node-version: "24"
+          cache: true
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install
-        run: pnpm install --no-frozen-lockfile
- 
       - name: Install Playwright
-        run: pnpm exec playwright install
+        run: vpx playwright install --with-deps chromium
 
-      - name: Lint
-        run: pnpm lint
+      - name: Check formatting, lint, and types
+        run: vp check
 
-      - name: Build JS
-        run: pnpm build
+      - name: Build package
+        run: vp pack
 
       - name: Build CSS
-        run: pnpm compile-scss
+        run: vpr compile
 
-      - name: Copy Assets
-        run: pnpm copy
+      - name: Copy assets
+        run: vpr copy
 
-      - name: Clean coverage
-        run: pnpm clean-coverage
+      - name: Run tests with coverage
+        run: vp test
 
-      - name: Run tests
-        run: pnpm test
-
-      - name: Upload coverage report on to coveralls.io...
+      - name: Upload coverage report to Coveralls
         uses: coverallsapp/github-action@master
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

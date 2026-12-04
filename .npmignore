@@ -9,6 +9,8 @@ test
 src
 tsconfig.json
 .stylelintrc.json
-vite.config.mts
-vitest.config.mts
-vitest.config-ui.mts
+vite.config.ts
+pnpm-workspace.yaml
+AGENTS.md
+.vite-hooks
+.vscode

@@ -1,17 +1,32 @@
 {
   "name": "@thednp/color-picker",
   "version": "2.0.4",
-  "author": "thednp",
-  "license": "MIT",
   "description": "🎨 Modern Color Picker Component",
+  "keywords": [
+    "color",
+    "color-palette",
+    "color-picker",
+    "colorpicker",
+    "palette",
+    "picker",
+    "typescript"
+  ],
   "homepage": "https://thednp.github.io/color-picker",
-  "type": "module",
+  "bugs": {
+    "url": "https://github.com/thednp/color-picker/issues"
+  },
+  "license": "MIT",
+  "author": "thednp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thednp/color-picker.git"
+  },
+  "style": "./dist/css/color-picker.css",
   "source": "./src/ts/index.ts",
+  "type": "module",
+  "sideEffects": false,
   "main": "./dist/js/color-picker.js",
   "module": "./dist/js/color-picker.mjs",
-  "style": "./dist/css/color-picker.css",
-  "sass": "./src/scss/color-picker.scss",
-  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/js/color-picker.d.ts",
@@ -35,74 +50,57 @@
       "require": "./src/scss/color-picker.rtl.scss"
     }
   },
-  "scripts": {
-    "pre-test": "pnpm clean-coverage",
-    "test": "pnpm pre-test && vitest --config vitest.config.mts",
-    "test-ui": "pnpm pre-test && vitest --config vitest.config-ui.mts --browser=chrome",
-    "badges": "npx -p dependency-version-badge update-badge typescript vitest vite",
-    "clean-coverage": "rm -rf coverage && rm -rf .nyc_output",
-    "prepublishOnly": "pnpm up --latest && pnpm format && pnpm lint && pnpm build && pnpm compile && pnpm badges && pnpm copy",
-    "format": "deno fmt src/ts",
-    "lint": "pnpm lint:ts && pnpm check:ts && pnpm lint:css",
-    "fix:ts": "deno lint src/ts --fix",
-    "lint:ts": "deno lint src/ts",
-    "check:ts": "tsc --noEmit",
-    "fix:css": "stylelint --config .stylelintrc.json --fix scss \"src/scss/*.scss\"",
-    "lint:css": "stylelint --config .stylelintrc.json scss \"src/scss/*.scss\"",
-    "build": "vite build",
-    "dev": "vite --open ./docs/dev.html --port 8577",
-    "copy": "pnpm run --parallel /^copy-/",
-    "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",
-    "copy-js-map": "cp dist/js/color-picker.js.map docs/js/color-picker.js.map",
-    "copy-css": "cp dist/css/color-picker.css docs/css/color-picker.css",
-    "copy-css-rtl": "cp dist/css/color-picker.rtl.css docs/css/color-picker.rtl.css",
-    "compile": "pnpm lint:css && pnpm run --parallel /^compile-/",
-    "compile-scss": "pnpm sass src/scss/color-picker.scss dist/css/color-picker.css --pkg-importer=node --style=expanded --load-path=src/scss",
-    "compile-scss-min": "pnpm sass src/scss/color-picker.scss dist/css/color-picker.min.css --pkg-importer=node --style=compressed --load-path=src/scss",
-    "compile-scss-rtl": "pnpm sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.css --pkg-importer=node --style=expanded --load-path=src/scss",
-    "compile-scss-rtl-min": "pnpm sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.min.css --pkg-importer=node --style=compressed --load-path=src/scss"
-  },
-  "bugs": {
-    "url": "https://github.com/thednp/color-picker/issues"
-  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/thednp/color-picker.git"
+  "scripts": {
+    "pre-test": "vpr clean-coverage",
+    "test": "vpr pre-test && vp test",
+    "test:watch": "vpr pre-test && vp test watch",
+    "test:ui": "vpr pre-test && vp test --ui --browser.headless=false",
+    "badges": "vpx -p dependency-version-badge update-badge typescript",
+    "clean-coverage": "rm -rf coverage .nyc_output",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vpr compile && vpr badges && vpr copy",
+    "format": "vp fmt src test",
+    "lint": "vpr lint:types && vpr lint:ts && vpr lint:css",
+    "fix:ts": "vp lint src test --fix",
+    "lint:ts": "vp lint src test",
+    "lint:types": "tsc --noEmit",
+    "fix:css": "stylelint --config .stylelintrc.json --fix scss \"src/scss/*.scss\"",
+    "lint:css": "stylelint --config .stylelintrc.json scss \"src/scss/*.scss\"",
+    "build": "vp pack",
+    "dev": "vp dev --open ./docs/dev.html --port 8577",
+    "copy": "vpr copy-js && vpr copy-js-map && vpr copy-css && vpr copy-css-rtl",
+    "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",
+    "copy-js-map": "cp dist/js/color-picker.js.map docs/js/color-picker.js.map",
+    "copy-css": "cp dist/css/color-picker.css docs/css/color-picker.css",
+    "copy-css-rtl": "cp dist/css/color-picker.rtl.css docs/css/color-picker.rtl.css",
+    "compile": "vpr lint:css && vpr compile-scss && vpr compile-scss-min && vpr compile-scss-rtl && vpr compile-scss-rtl-min",
+    "compile-scss": "vpx sass src/scss/color-picker.scss dist/css/color-picker.css --pkg-importer=node --style=expanded --load-path=src/scss",
+    "compile-scss-min": "vpx sass src/scss/color-picker.scss dist/css/color-picker.min.css --pkg-importer=node --style=compressed --load-path=src/scss",
+    "compile-scss-rtl": "vpx sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.css --pkg-importer=node --style=expanded --load-path=src/scss",
+    "compile-scss-rtl-min": "vpx sass src/scss/color-picker.rtl.scss dist/css/color-picker.rtl.min.css --pkg-importer=node --style=compressed --load-path=src/scss",
+    "prepare": "vp config"
   },
-  "keywords": [
-    "color",
-    "picker",
-    "color-picker",
-    "colorpicker",
-    "palette",
-    "color-palette",
-    "typescript"
-  ],
   "dependencies": {
     "@thednp/color": "^1.0.14",
-    "@thednp/shorty": "^2.0.11"
+    "@thednp/shorty": "^2.0.14"
   },
   "devDependencies": {
-    "@types/node": "^22.15.23",
-    "@vitest/browser": "^3.1.4",
-    "@vitest/coverage-istanbul": "^3.1.4",
-    "@vitest/ui": "^3.1.4",
-    "playwright": "^1.52.0",
-    "sass": "^1.89.0",
-    "stylelint": "^16.19.1",
-    "stylelint-config-standard": "^38.0.0",
-    "stylelint-config-standard-scss": "^15.0.1",
-    "stylelint-order": "^7.0.0",
-    "stylelint-scss": "^6.12.0",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.5",
-    "vite-plugin-dts": "^4.5.4",
-    "vite-plugin-strip-comments": "^0.0.5",
-    "vitest": "^3.1.4"
+    "@types/node": "^26.6.11",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "catalog:",
+    "@vitest/ui": "catalog:",
+    "playwright": "^1.65.2",
+    "sass": "^1.108.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0",
+    "stylelint-scss": "^7.5.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@8.6.12"
+  "sass": "./src/scss/color-picker.scss"
 }
