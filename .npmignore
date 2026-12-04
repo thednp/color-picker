@@ -14,3 +14,4 @@ pnpm-workspace.yaml
 AGENTS.md
 .vite-hooks
 .vscode
+scripts

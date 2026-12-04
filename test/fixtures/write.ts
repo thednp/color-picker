@@ -22,7 +22,7 @@ const write = <T extends HTMLElement = HTMLElement>(target: T, value: string) =>
       const newValue = text.replace(/Enter/g, "").replace(/Space/g, " ");
       target.setAttribute("value", newValue);
       target.value = newValue;
-      target.offsetWidth;
+      void target.getBoundingClientRect();
       // console.log(newValue)
       // target.dispatchEvent(new KeyboardEvent('input', { bubbles: true }));
       if (text.endsWith("Enter")) {

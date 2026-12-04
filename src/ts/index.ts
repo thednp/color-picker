@@ -261,7 +261,8 @@ export default class ColorPicker {
       throw new TypeError(`ColorPicker target not specified.`);
     }
     if (!isHTMLElement(input)) {
-      throw new TypeError(`ColorPicker target "${target}" cannot be found.`);
+      const targetLabel = typeof target === "string" ? target : target.tagName.toLowerCase();
+      throw new TypeError(`ColorPicker target "${targetLabel}" cannot be found.`);
     }
     this.input = input as HTMLInputElement;
 

@@ -31,7 +31,7 @@ const swipe = <T extends HTMLElement = HTMLElement>(
       isPrimary: true, // Whether this is the primary pointer (true) or not (false)
     });
     target.dispatchEvent(point);
-    target.offsetWidth;
+    void target.getBoundingClientRect();
   });
 };
 

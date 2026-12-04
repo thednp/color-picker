@@ -93,6 +93,18 @@ describe("ColorPicker Class Test", async () => {
     }
   });
 
+  it("initialize with a non HTML element target, throws error", async () => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    wrapper.append(svg);
+
+    try {
+      new ColorPicker(svg);
+    } catch (error) {
+      expect(error).to.be.instanceOf(TypeError);
+      expect(error).to.have.property("message", 'ColorPicker target "svg" cannot be found.');
+    }
+  });
+
   it("initialize with all DATA API", async () => {
     const id = getRandomInt(0, 999);
     const format = FORMAT[getRandomInt(0, 3)];
@@ -809,7 +821,7 @@ describe("ColorPicker Class Test", async () => {
 
     cp.dispose();
     await vi.waitFor(() => {
-      expect(cp.colorPicker).to.not.undefined;
+      expect(cp.colorPicker.isConnected).to.equal(false);
     }, 350);
   });
 
@@ -836,7 +848,7 @@ describe("ColorPicker Class Test", async () => {
       await new Promise((res) => setTimeout(res, 350));
       write(input, webcolor + "Enter");
       await vi.waitFor(() => {
-        expect(cp.isValid).to.be.true;
+        expect(cp.isValid).to.equal(true);
         expect(cp.appearance).to.equal(color);
       }, 350);
 

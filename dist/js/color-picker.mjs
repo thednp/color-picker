@@ -2114,7 +2114,7 @@ const isValidJSON = (str) => {
 	if (!isString(str)) return false;
 	try {
 		JSON.parse(str);
-	} catch (_) {
+	} catch {
 		return false;
 	}
 	return true;
@@ -2547,7 +2547,10 @@ var ColorPicker = class {
 	constructor(target, config) {
 		const input = querySelector(target);
 		if (typeof target === "undefined") throw new TypeError(`ColorPicker target not specified.`);
-		if (!isHTMLElement(input)) throw new TypeError(`ColorPicker target "${target}" cannot be found.`);
+		if (!isHTMLElement(input)) {
+			const targetLabel = typeof target === "string" ? target : target.tagName.toLowerCase();
+			throw new TypeError(`ColorPicker target "${targetLabel}" cannot be found.`);
+		}
 		this.input = input;
 		const parent = closest(input, colorPickerParentSelector);
 		if (!parent) throw new TypeError("ColorPicker requires a specific markup to work.");

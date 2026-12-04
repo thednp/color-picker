@@ -47,7 +47,7 @@ jobs:
         run: vp check
 
       - name: Build package
-        run: vp pack
+        run: vpr build
 
       - name: Build CSS
         run: vpr compile

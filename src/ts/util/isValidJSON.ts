@@ -11,7 +11,7 @@ const isValidJSON = (str: unknown): str is string => {
   if (!isString(str)) return false;
   try {
     JSON.parse(str);
-  } catch (_) {
+  } catch {
     return false;
   }
   return true;

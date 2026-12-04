@@ -23,6 +23,7 @@ and a DATA API for declarative configuration.
 - `test/color-picker.test.ts`: browser suite for the `ColorPicker` class.
 - `test/color-palette.test.ts`: browser suite for the `ColorPalette` class.
 - `test/fixtures/`: markup, locale and interaction helpers used by the tests.
+- `scripts/check-dist.mjs`: verifies that the published bundle files exist.
 - `docs/`: GitHub Pages demo site; the built bundle is copied into `docs/js`.
 - `experiments/`: local scratch files; not library source.
 - `vite.config.ts`: Vite+ build, check, test and staged-file configuration.
@@ -39,6 +40,7 @@ vp check --fix             # Apply safe formatting and lint fixes.
 vp test                    # Run the test suite once.
 vp test watch              # Run tests in watch mode.
 vp pack                    # Build the JS bundles and declarations into dist/js.
+vpr build                  # Build the JS bundles and verify the published files.
 vpr compile                # Compile the Sass sources into dist/css.
 vpr copy                   # Copy the built assets into the docs site.
 vpr lint:css               # Lint the Sass sources with Stylelint.
