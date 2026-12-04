@@ -93,6 +93,8 @@ export default defineConfig({
       deps,
       outputOptions: {
         codeSplitting: false,
+        // The IIFE is minified, no source comment survives.
+        comments: false,
         // tsdown appends the format suffix to IIFE entries, the published
         // bundle keeps the `color-picker.js` file name.
         entryFileNames: "[name].js",
@@ -112,6 +114,9 @@ export default defineConfig({
       deps,
       outputOptions: {
         codeSplitting: false,
+        // Keep the license banner and the JSDoc, drop the annotations,
+        // the coverage directives are grouped with them by rolldown.
+        comments: { legal: true, annotation: false, jsdoc: true },
       },
       platform: "neutral",
       target: "esnext",
@@ -132,6 +137,9 @@ export default defineConfig({
       dts: false,
       outputOptions: {
         codeSplitting: false,
+        // Keep the license banner and the JSDoc, drop the annotations,
+        // the coverage directives are grouped with them by rolldown.
+        comments: { legal: true, annotation: false, jsdoc: true },
       },
       platform: "node",
       target: "esnext",

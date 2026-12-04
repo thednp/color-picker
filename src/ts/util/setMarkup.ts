@@ -68,7 +68,7 @@ const setMarkup = (self: ColorPicker) => {
   parent.append(pickerDropdown);
 
   // set colour key menu template
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (colorKeywords || colorPresets) {
     const presetsDropdown = createElement({
       tagName: "div",
@@ -82,7 +82,7 @@ const setMarkup = (self: ColorPicker) => {
 
     // explicit defaults [reset, initial, inherit, transparent, currentColor]
     // also custom defaults [default: #069, complementary: #930]
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (colorKeywords && colorKeywords.length) {
       presetsDropdown.append(getColorMenu(self, colorKeywords, "color-defaults"));
     }
@@ -123,7 +123,7 @@ const setMarkup = (self: ColorPicker) => {
   }
 
   // solve non-colors after settings save
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (colorKeywords && nonColors.includes(colorValue)) {
     self.value = colorValue;
   }

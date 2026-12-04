@@ -215,7 +215,7 @@ const isNode = (node) => isObject(node) && typeof node.nodeType === "number" && 
 * @returns the query result
 */
 const isElement = (element) => isNode(element) && element.nodeType === 1 || false;
-const componentData = /* @__PURE__ */ new Map();
+const componentData = new Map();
 /**
 * An interface for web components background data.
 *
@@ -225,7 +225,7 @@ const Data = {
 	data: componentData,
 	set: (element, component, instance) => {
 		if (!isElement(element)) return;
-		if (!componentData.has(component)) componentData.set(component, /* @__PURE__ */ new Map());
+		if (!componentData.has(component)) componentData.set(component, new Map());
 		componentData.get(component).set(element, instance);
 	},
 	getAllFor: (component) => {
@@ -555,7 +555,7 @@ const getWindow = (node) => {
 };
 let elementUID = 0;
 let elementMapUID = 0;
-const elementIDMap = /* @__PURE__ */ new Map();
+const elementIDMap = new Map();
 /**
 * Returns a unique identifier for popover, tooltip, scrollspy.
 *
@@ -567,7 +567,7 @@ const getUID = (element, key) => {
 	let result = key ? elementUID : elementMapUID;
 	if (key) {
 		const elID = getUID(element);
-		const elMap = elementIDMap.get(elID) || /* @__PURE__ */ new Map();
+		const elMap = elementIDMap.get(elID) || new Map();
 		if (!elementIDMap.has(elID)) elementIDMap.set(elID, elMap);
 		if (isMap(elMap) && !elMap.has(key)) {
 			elMap.set(key, result);
@@ -2110,7 +2110,6 @@ const colorNames = [
 * @returns the query result
 */
 const isValidJSON = (str) => {
-	/* istanbul ignore next @preserve */
 	if (!isString(str)) return false;
 	try {
 		JSON.parse(str);
@@ -2367,14 +2366,12 @@ const setMarkup = (self) => {
 	pickerDropdown.append(colorControls, colorForm);
 	input.before(pickerBtn);
 	parent.append(pickerDropdown);
-	/* istanbul ignore else @preserve */
 	if (colorKeywords || colorPresets) {
 		const presetsDropdown = createElement({
 			tagName: "div",
 			className: "color-dropdown scrollable menu"
 		});
 		if (colorPresets) presetsDropdown.append(getColorMenu(self, colorPresets, "color-options"));
-		/* istanbul ignore else @preserve */
 		if (colorKeywords && colorKeywords.length) presetsDropdown.append(getColorMenu(self, colorKeywords, "color-defaults"));
 		const presetsBtn = createElement({
 			tagName: "button",
@@ -2400,7 +2397,6 @@ const setMarkup = (self) => {
 		}), presetsIcon);
 		parent.append(presetsBtn, presetsDropdown);
 	}
-	/* istanbul ignore else @preserve */
 	if (colorKeywords && nonColors.includes(colorValue)) self.value = colorValue;
 	setAttribute(input, tabindex, "-1");
 };
@@ -2428,7 +2424,6 @@ const toggleEvents = (self, action) => {
 	const { input, pickerToggle, menuToggle } = self;
 	fn(input, focusinEvent, self.showPicker);
 	fn(pickerToggle, mouseclickEvent, self.togglePicker);
-	/* istanbul ignore else @preserve */
 	if (menuToggle) fn(menuToggle, mouseclickEvent, self.toggleMenu);
 };
 /**
@@ -2444,7 +2439,6 @@ const toggleEventsOnShown = (self, action) => {
 	fn(win, scrollEvent, self.handleScroll);
 	fn(win, resizeEvent, self.update);
 	[input, ...self.inputs].forEach((x) => fn(x, changeEvent, self.changeHandler));
-	/* istanbul ignore else @preserve */
 	if (colorMenu) {
 		fn(colorMenu, mouseclickEvent, self.menuClickHandler);
 		fn(colorMenu, keydownEvent, self.menuKeyHandler);
@@ -2464,7 +2458,6 @@ const firePickerChange = (self) => {
 * Hides a visible dropdown.
 */
 const removePosition = (element) => {
-	/* istanbul ignore else @preserve */
 	if (element) ["bottom", "top"].forEach((x) => removeClass(element, x));
 };
 /**
@@ -2476,9 +2469,7 @@ const showDropdown = (self, dropdown) => {
 	const openDropdown = isPicker ? colorMenu : colorPicker;
 	const activeBtn = isPicker ? menuToggle : pickerToggle;
 	const nextBtn = !isPicker ? menuToggle : pickerToggle;
-	/* istanbul ignore else @preserve */
 	if (!hasClass(parent, "open")) addClass(parent, "open");
-	/* istanbul ignore else @preserve */
 	if (openDropdown) {
 		removeClass(openDropdown, "show");
 		removePosition(openDropdown);
@@ -2492,11 +2483,9 @@ const showDropdown = (self, dropdown) => {
 		self.updateDropdownPosition();
 		self.isOpen = true;
 		setAttribute(self.input, tabindex, "0");
-		/* istanbul ignore else @preserve */
 		if (menuToggle) setAttribute(menuToggle, tabindex, "0");
 	}
 	setAttribute(nextBtn, ariaExpanded, "true");
-	/* istanbul ignore else @preserve */
 	if (activeBtn) setAttribute(activeBtn, ariaExpanded, "false");
 };
 /**
@@ -2568,7 +2557,6 @@ var ColorPicker = class {
 		this.colorPresets = false;
 		const { format, componentLabels, colorLabels, colorKeywords, colorPresets } = normalizeOptions(input, colorPickerDefaults, config || {});
 		let translatedColorLabels = colorNames;
-		/* istanbul ignore else @preserve */
 		if (isArray(colorLabels) && colorLabels.length === 17) translatedColorLabels = colorLabels;
 		else if (isString(colorLabels) && colorLabels.split(",").length === 17) translatedColorLabels = colorLabels.split(",");
 		ObjectAssign(this.colorLabels, ObjectFromEntries(translatedColorLabels.map((c, i) => [colorNames[i], c])));
@@ -2661,7 +2649,6 @@ var ColorPicker = class {
 		const lightness = roundPart(hsl.l * 100);
 		const hsvl = hsv.v * 100;
 		let colorName = "black";
-		/* istanbul ignore else @preserve */
 		if (lightness === 100 && saturation === 0) colorName = colorLabels.white;
 		else if (lightness === 0) colorName = colorLabels.black;
 		else if (saturation === 0) colorName = colorLabels.grey;
@@ -2728,7 +2715,6 @@ var ColorPicker = class {
 	* @this {ColorPicker}
 	*/
 	handleDismiss = ({ code }) => {
-		/* istanbul ignore else @preserve */
 		if (this.isOpen && code === "Escape") this.hide();
 	};
 	/**
@@ -2739,7 +2725,6 @@ var ColorPicker = class {
 	handleScroll = (e) => {
 		const { activeElement } = getDocument(this.input);
 		this.updateDropdownPosition();
-		/* istanbul ignore next @preserve */
 		if (["pointermove", "touchmove"].includes(e.type) && this.dragElement || activeElement && this.controlKnobs.includes(activeElement)) {
 			e.stopPropagation();
 			e.preventDefault();
@@ -2754,7 +2739,7 @@ var ColorPicker = class {
 		const { target, code } = e;
 		const { previousElementSibling, nextElementSibling, parentElement } = target;
 		const isColorOptionsMenu = parentElement && hasClass(parentElement, "color-options");
-		const allSiblings = parentElement ? [...parentElement.children] : /* istanbul ignore next @preserve */ [];
+		const allSiblings = parentElement ? [...parentElement.children] : [];
 		const columnsCount = isColorOptionsMenu && Number(getElementStyle(parentElement, "--grid-fit"));
 		const currentIndex = allSiblings.indexOf(target);
 		const previousElement = currentIndex > -1 && columnsCount && allSiblings[currentIndex - columnsCount];
@@ -2782,13 +2767,12 @@ var ColorPicker = class {
 	menuClickHandler = (e) => {
 		const { target } = e;
 		const { colorMenu } = this;
-		const newOption = (getAttribute(target, "data-value") || /* istanbul ignore next @preserve */ "").trim();
-		/* istanbul ignore next @preserve */
+		const newOption = (getAttribute(target, "data-value") || "").trim();
 		if (!newOption.length) return;
 		const currentActive = querySelector("li.active", colorMenu);
 		let newColor = newOption;
 		newColor = nonColors.includes(newColor) ? "white" : newColor;
-		newColor = newColor === "transparent" ? /* istanbul ignore next @preserve */ "rgba(0,0,0,0)" : newColor;
+		newColor = newColor === "transparent" ? "rgba(0,0,0,0)" : newColor;
 		const { r, g, b, a } = new rr(newColor);
 		ObjectAssign(this.color, {
 			r,
@@ -2797,9 +2781,7 @@ var ColorPicker = class {
 			a
 		});
 		this.update();
-		/* istanbul ignore else @preserve */
 		if (currentActive !== target) {
-			/* istanbul ignore else @preserve */
 			if (currentActive) {
 				removeClass(currentActive, "active");
 				removeAttribute(currentActive, ariaSelected);
@@ -2816,7 +2798,6 @@ var ColorPicker = class {
 	* @param e
 	*/
 	pointerDown = (e) => {
-		/* istanbul ignore next @preserve */
 		if (e.button !== 0) return;
 		const { target, pageX, pageY } = e;
 		const { colorMenu, visuals, controlKnobs } = this;
@@ -2827,7 +2808,6 @@ var ColorPicker = class {
 		const html = getDocumentElement(v1);
 		const offsetX = pageX - html.scrollLeft - visualRect.left;
 		const offsetY = pageY - html.scrollTop - visualRect.top;
-		/* istanbul ignore else @preserve */
 		if (target === v1 || target === c1) {
 			this.dragElement = visual;
 			this.changeControl1(offsetX, offsetY);
@@ -2838,10 +2818,8 @@ var ColorPicker = class {
 			this.dragElement = visual;
 			this.changeAlpha(offsetY);
 		}
-		/* istanbul ignore else @preserve */
 		if (colorMenu) {
 			const currentActive = querySelector("li.active", colorMenu);
-			/* istanbul ignore if @preserve */
 			if (currentActive) {
 				removeClass(currentActive, "active");
 				removeAttribute(currentActive, ariaSelected);
@@ -2901,14 +2879,11 @@ var ColorPicker = class {
 		const { activeElement } = getDocument(c1);
 		const currentKnob = controlKnobs.find((x) => x === activeElement);
 		const yRatio = offsetHeight / 360;
-		/* istanbul ignore else @preserve */
 		if (currentKnob) {
 			let offsetX = 0;
 			let offsetY = 0;
-			/* istanbul ignore else @preserve */
 			if (target === c1) {
 				const xRatio = offsetWidth / 100;
-				/* istanbul ignore else @preserve */
 				if (["ArrowLeft", "ArrowRight"].includes(code)) this.controlPositions.c1x += code === "ArrowRight" ? xRatio : -xRatio;
 				else if (["ArrowUp", "ArrowDown"].includes(code)) this.controlPositions.c1y += code === "ArrowDown" ? yRatio : -yRatio;
 				offsetX = this.controlPositions.c1x;
@@ -2936,7 +2911,6 @@ var ColorPicker = class {
 		const [v1, v2, v3, v4] = format === "rgb" ? inputs.map((i) => parseFloat(i.value) / (i === i4 ? 100 : 1)) : inputs.map((i) => parseFloat(i.value) / (i !== i1 ? 100 : 360));
 		const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
 		const alpha = i4 ? v4 : 1 - controlPositions.c3y / offsetHeight;
-		/* istanbul ignore else @preserve */
 		if (activeElement === input || activeElement && inputs.includes(activeElement)) {
 			if (activeElement === input) {
 				if (isNonColorValue) colorSource = currentValue === "transparent" ? "rgba(0,0,0,0)" : "rgb(0,0,0)";
@@ -3089,7 +3063,6 @@ var ColorPicker = class {
 		const { offsetHeight: elHeight } = input;
 		const windowHeight = getDocumentElement(input).clientHeight;
 		const dropdown = hasClass(colorPicker, "show") ? colorPicker : colorMenu;
-		/* istanbul ignore next @preserve */
 		if (!dropdown) return;
 		const { offsetHeight: dropHeight } = dropdown;
 		const distanceBottom = windowHeight - bottom;
@@ -3192,7 +3165,6 @@ var ColorPicker = class {
 		const alpha = roundPart(color.a * 100);
 		const hue = roundPart(hsl.h * 360);
 		let newColor = color.toString();
-		/* istanbul ignore else @preserve */
 		if (format === "hex") {
 			newColor = this.color.toHexString(true);
 			i1.value = this.hex;
@@ -3263,7 +3235,6 @@ var ColorPicker = class {
 	* @param {boolean=} focusPrevented
 	*/
 	hide(focusPrevented) {
-		/* istanbul ignore next @preserve */
 		if (!this.isOpen) return;
 		const { pickerToggle, menuToggle, colorPicker, colorMenu, parent, input } = this;
 		const openPicker = hasClass(colorPicker, "show");
@@ -3271,13 +3242,11 @@ var ColorPicker = class {
 		const relatedBtn = openPicker ? pickerToggle : menuToggle;
 		const animationDuration = openDropdown && getElementTransitionDuration(openDropdown);
 		this.value = this.color.toString(true);
-		/* istanbul ignore else @preserve */
 		if (openDropdown) {
 			removeClass(openDropdown, "show");
 			setAttribute(relatedBtn, ariaExpanded, "false");
 			setTimeout(() => {
 				removePosition(openDropdown);
-				/* istanbul ignore else @preserve */
 				if (!querySelector(".show", parent)) {
 					removeClass(parent, "open");
 					toggleEventsOnShown(this);

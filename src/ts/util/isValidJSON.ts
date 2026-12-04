@@ -7,7 +7,7 @@ import { isString } from "@thednp/shorty";
  * @returns the query result
  */
 const isValidJSON = (str: unknown): str is string => {
-  /* istanbul ignore next @preserve */
+  /* istanbul ignore next */
   if (!isString(str)) return false;
   try {
     JSON.parse(str);

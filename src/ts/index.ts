@@ -104,7 +104,7 @@ const toggleEvents = (self: ColorPicker, action?: boolean) => {
 
   fn(input, focusinEvent, self.showPicker);
   fn(pickerToggle, mouseclickEvent, self.togglePicker);
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (menuToggle) {
     fn(menuToggle, mouseclickEvent, self.toggleMenu);
   }
@@ -127,7 +127,7 @@ const toggleEventsOnShown = (self: ColorPicker, action?: boolean) => {
 
   [input, ...self.inputs].forEach((x) => fn(x, changeEvent, self.changeHandler));
 
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (colorMenu) {
     fn(colorMenu, mouseclickEvent, self.menuClickHandler);
     fn(colorMenu, keydownEvent, self.menuKeyHandler);
@@ -150,7 +150,7 @@ const firePickerChange = (self: ColorPicker) => {
  * Hides a visible dropdown.
  */
 const removePosition = (element: HTMLElement) => {
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (element) {
     ["bottom", "top"].forEach((x) => removeClass(element, x));
   }
@@ -166,11 +166,11 @@ const showDropdown = (self: ColorPicker, dropdown: HTMLElement) => {
   const activeBtn = isPicker ? menuToggle : pickerToggle;
   const nextBtn = !isPicker ? menuToggle : pickerToggle;
 
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (!hasClass(parent, "open")) {
     addClass(parent, "open");
   }
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (openDropdown) {
     removeClass(openDropdown, "show");
     removePosition(openDropdown);
@@ -186,14 +186,14 @@ const showDropdown = (self: ColorPicker, dropdown: HTMLElement) => {
     self.updateDropdownPosition();
     self.isOpen = true;
     setAttribute(self.input, tabindex, "0");
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (menuToggle) {
       setAttribute(menuToggle, tabindex, "0");
     }
   }
 
   setAttribute(nextBtn, ariaExpanded, "true");
-  /* istanbul ignore else @preserve */
+  /* istanbul ignore else */
   if (activeBtn) {
     setAttribute(activeBtn, ariaExpanded, "false");
   }
@@ -293,7 +293,7 @@ export default class ColorPicker {
     );
 
     let translatedColorLabels = colorNames;
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (isArray(colorLabels) && colorLabels.length === 17) {
       translatedColorLabels = colorLabels;
     } else if (isString(colorLabels) && colorLabels.split(",").length === 17) {
@@ -444,7 +444,7 @@ export default class ColorPicker {
     let colorName = "black";
 
     // determine color appearance
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (lightness === 100 && saturation === 0) {
       colorName = colorLabels.white;
     } else if (lightness === 0) {
@@ -531,7 +531,7 @@ export default class ColorPicker {
    * @this {ColorPicker}
    */
   handleDismiss = ({ code }: KeyboardEvent): void => {
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (this.isOpen && code === keyEscape) {
       this.hide();
     }
@@ -547,7 +547,7 @@ export default class ColorPicker {
 
     this.updateDropdownPosition();
 
-    /* istanbul ignore next @preserve */
+    /* istanbul ignore next */
     if (
       ([pointermoveEvent, touchmoveEvent].includes(e.type) && this.dragElement) ||
       (activeElement && this.controlKnobs.includes(activeElement as HTMLElement))
@@ -566,9 +566,7 @@ export default class ColorPicker {
     const { target, code } = e;
     const { previousElementSibling, nextElementSibling, parentElement } = target;
     const isColorOptionsMenu = parentElement && hasClass(parentElement, "color-options");
-    const allSiblings = parentElement
-      ? [...parentElement.children]
-      : /* istanbul ignore next @preserve */ [];
+    const allSiblings = parentElement ? [...parentElement.children] : /* istanbul ignore next */ [];
     // const columnsCount =
     //   isColorOptionsMenu && getElementStyle(parentElement, 'grid-template-columns').split(' ').length;
     const columnsCount = isColorOptionsMenu && Number(getElementStyle(parentElement, "--grid-fit"));
@@ -613,16 +611,15 @@ export default class ColorPicker {
     const { target } = e;
     const { colorMenu } = this;
     const newOption = (
-      getAttribute(target as HTMLElement, "data-value") || /* istanbul ignore next @preserve */ ""
+      getAttribute(target as HTMLElement, "data-value") || /* istanbul ignore next */ ""
     ).trim();
     // invalidate for targets other than color options
-    /* istanbul ignore next @preserve */
+    /* istanbul ignore next */
     if (!newOption.length) return;
     const currentActive = querySelector("li.active", colorMenu);
     let newColor = newOption;
     newColor = nonColors.includes(newColor) ? "white" : newColor;
-    newColor =
-      newColor === "transparent" ? /* istanbul ignore next @preserve */ "rgba(0,0,0,0)" : newColor;
+    newColor = newColor === "transparent" ? /* istanbul ignore next */ "rgba(0,0,0,0)" : newColor;
 
     const { r, g, b, a } = new Color(newColor);
 
@@ -635,9 +632,9 @@ export default class ColorPicker {
 
     this.update();
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (currentActive !== target) {
-      /* istanbul ignore else @preserve */
+      /* istanbul ignore else */
       if (currentActive) {
         removeClass(currentActive, "active");
         removeAttribute(currentActive, ariaSelected);
@@ -659,7 +656,7 @@ export default class ColorPicker {
    * @param e
    */
   pointerDown = (e: PointerEvent & { target: HTMLElement }) => {
-    /* istanbul ignore next @preserve */
+    /* istanbul ignore next */
     if (e.button !== 0) return;
     const { target, pageX, pageY } = e;
     const { colorMenu, visuals, controlKnobs } = this;
@@ -673,7 +670,7 @@ export default class ColorPicker {
     const offsetX = pageX - html.scrollLeft - visualRect.left;
     const offsetY = pageY - html.scrollTop - visualRect.top;
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (target === v1 || target === c1) {
       this.dragElement = visual;
       this.changeControl1(offsetX, offsetY);
@@ -685,10 +682,10 @@ export default class ColorPicker {
       this.changeAlpha(offsetY);
     }
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (colorMenu) {
       const currentActive = querySelector("li.active", colorMenu);
-      /* istanbul ignore if @preserve */
+      /* istanbul ignore if */
       if (currentActive) {
         removeClass(currentActive, "active");
         removeAttribute(currentActive, ariaSelected);
@@ -769,16 +766,16 @@ export default class ColorPicker {
     const currentKnob = controlKnobs.find((x) => x === activeElement);
     const yRatio = offsetHeight / 360;
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (currentKnob) {
       let offsetX = 0;
       let offsetY = 0;
 
-      /* istanbul ignore else @preserve */
+      /* istanbul ignore else */
       if (target === c1) {
         const xRatio = offsetWidth / 100;
 
-        /* istanbul ignore else @preserve */
+        /* istanbul ignore else */
         if ([keyArrowLeft, keyArrowRight].includes(code)) {
           this.controlPositions.c1x += code === keyArrowRight ? xRatio : -xRatio;
         } else if ([keyArrowUp, keyArrowDown].includes(code)) {
@@ -821,7 +818,7 @@ export default class ColorPicker {
     const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
     const alpha = i4 ? v4 : 1 - controlPositions.c3y / offsetHeight;
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (
       activeElement === input ||
       (activeElement && inputs.includes(activeElement as HTMLInputElement))
@@ -1024,7 +1021,7 @@ export default class ColorPicker {
     const windowHeight = getDocumentElement(input).clientHeight;
     const isPicker = hasClass(colorPicker, "show");
     const dropdown = isPicker ? colorPicker : colorMenu;
-    /* istanbul ignore next @preserve */
+    /* istanbul ignore next */
     if (!dropdown) return;
     const { offsetHeight: dropHeight } = dropdown;
     const distanceBottom = windowHeight - bottom;
@@ -1152,7 +1149,7 @@ export default class ColorPicker {
     const hue = roundPart(hsl.h * 360);
     let newColor = color.toString();
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (format === "hex") {
       newColor = this.color.toHexString(true);
       i1.value = this.hex;
@@ -1242,7 +1239,7 @@ export default class ColorPicker {
    * @param {boolean=} focusPrevented
    */
   hide(focusPrevented?: boolean) {
-    /* istanbul ignore next @preserve */
+    /* istanbul ignore next */
     if (!this.isOpen) return;
     const { pickerToggle, menuToggle, colorPicker, colorMenu, parent, input } = this;
     const openPicker = hasClass(colorPicker, "show");
@@ -1252,13 +1249,13 @@ export default class ColorPicker {
 
     this.value = this.color.toString(true);
 
-    /* istanbul ignore else @preserve */
+    /* istanbul ignore else */
     if (openDropdown) {
       removeClass(openDropdown, "show");
       setAttribute(relatedBtn, ariaExpanded, "false");
       setTimeout(() => {
         removePosition(openDropdown);
-        /* istanbul ignore else @preserve */
+        /* istanbul ignore else */
         if (!querySelector(".show", parent)) {
           removeClass(parent, "open");
           toggleEventsOnShown(this);
