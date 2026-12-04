@@ -4,7 +4,7 @@
 
 `@thednp/color-picker` is a framework agnostic, WAI-ARIA compliant
 **ColorPicker** component written in TypeScript. The default export is the
-`ColorPicker` class in `src/ts/index.ts`; it enhances an `<input type="color">`
+`ColorPicker` class in `src/ts/index.ts`; it enhances an `<input type="text">`
 element with a popup menu, a palette of presets and a generated color palette.
 `ColorPalette` in `src/ts/colorPalette.ts` generates evenly distributed hue,
 lightness and saturation palettes and is re-exported from the package.

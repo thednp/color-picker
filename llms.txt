@@ -1,7 +1,7 @@
 # @thednp/color-picker
 
 > A framework agnostic, WAI-ARIA compliant color picker component written in
-> TypeScript. It enhances an `<input type="color">` element with a popup
+> TypeScript. It enhances an `<input type="text">` element with a popup
 > menu, a palette of presets and a generated color palette. The component
 > supports HEX(a), RGB(a), HSL(a), HWB(a), HSV, LAB, LCH, OKLAB and OKLCH
 > values, the CSS Color 4 Module syntax, keyboard and touch input,
