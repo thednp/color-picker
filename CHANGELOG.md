@@ -1,0 +1,113 @@
+# Changelog
+
+All the notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [3.0.0] - 2026-12-04
+
+The color values are serialized with the CSS Color 4 Module syntax now, the
+output of the `rgb` and the `hsl` formats changed, this is a breaking change.
+
+### Added
+
+- The **HSV**, **LAB**, **LCH**, **OKLAB** and **OKLCH** color formats, the
+  `format` option and the `data-format` attribute accept them.
+- The `lab`, `lch`, `oklab` and `oklch` getters on the `ColorPicker` instance,
+  they return the color components as an object, like the `rgb`, `hsl`, `hwb`
+  and `hsv` getters.
+- A single declarative color format table, `src/ts/util/colorFormats.ts`, it
+  drives the color form, the parsing, the serialization and the ARIA labels of
+  every format.
+- The `CHANGELOG.md` and the `llms.txt` files.
+- The demo showcases the nine color spaces, with linked pickers, live value
+  readouts and copy to clipboard buttons.
+
+### Changed
+
+- The color values are serialized with the **CSS Color 4 Module** syntax,
+  `rgb(255 0 0)`, `hsl(0deg 100% 50%)`, `lab(54.29054 80.80493 69.89096)`,
+  `oklch(0.62796 0.25768 29.23391deg)`. The `hsv` format is the only
+  exception, it is not a CSS color function.
+- The color form components are parsed in their **native CSS units**, the hue
+  is in degrees and the saturation, the lightness and the alpha are in percent.
+- The stylesheets are plain CSS now, the Sass sources and the Sass build are
+  gone. The stylesheets are bundled and lowered by the Lightning CSS pipeline
+  of Vite+.
+- The toolchain moved to Vite+, the Deno and the standalone Vite setups are
+  gone, the tests run in a real Chromium browser.
+- The `@thednp/color` dependency was updated to v2.
+
+### Deprecated
+
+- The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths
+  resolve to the compiled CSS, they will be removed in 4.0.0.
+
+### Removed
+
+- The CSS source maps, the stylesheets are bundled and lowered by the
+  Lightning CSS pipeline of Vite+.
+- The `sass`, the `stylelint-config-standard-scss` and the `stylelint-scss`
+  development dependencies.
+- The `color-picker.scss` and the `color-picker.rtl.scss` sources.
+
+### Fixed
+
+- The HSL and the HWB inputs produced the wrong colors, the hue was divided
+  by 360 and the saturation and the lightness by 100 before the conversion, a
+  hue of 270 produced white instead of purple.
+- The hue control could report 360° for the colors with a 0° hue, the LAB to
+  RGB conversion of the red sample was one of them.
+- The HSL saturation label showed the HSV saturation.
+- The input background was white on white for the HSV format, the HSV value is
+  not a valid CSS color.
+- The published bundles no longer ship the coverage directives.
+
+## [2.0.4] - 2025-05-28
+
+- The dependencies, the workflows and the SCSS sources were updated.
+- The test suite was migrated to Vitest.
+
+## [2.0.3] - 2024-11-23
+
+- The dependencies were updated, the CodeQL workflow was added.
+
+## [2.0.2] - 2024-09-19
+
+- The build configuration and the CI workflow were fixed.
+
+## [2.0.1] - 2024-08-11
+
+- The published bundles were fixed.
+
+## [2.0.0] - 2024-08-11
+
+- The component was rewritten in TypeScript, the web component wrapper was
+  dropped.
+- The `colorNames` and the `colorPickerLabels` are exported as public static
+  members.
+- The ES6, the CommonJS and the IIFE bundles are published, with the type
+  declarations.
+
+## [1.0.1] - 2022-06-15
+
+- The dependencies and the README were updated.
+
+## [1.0.0] - 2022-05-02
+
+- The first stable release of the TypeScript sources.
+
+## [0.0.2] - 2022-04-23
+
+- The alpha releases, the DATA API and the JSDoc typings.
+
+[3.0.0]: https://github.com/thednp/color-picker/compare/v2.0.4...v3.0.0
+[2.0.4]: https://github.com/thednp/color-picker/compare/v2.0.3...v2.0.4
+[2.0.3]: https://github.com/thednp/color-picker/compare/v2.0.2...v2.0.3
+[2.0.2]: https://github.com/thednp/color-picker/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/thednp/color-picker/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/thednp/color-picker/compare/v1.0.1...v2.0.0
+[1.0.1]: https://github.com/thednp/color-picker/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/thednp/color-picker/compare/v0.0.2...v1.0.0
+[0.0.2]: https://github.com/thednp/color-picker/compare/v0.0.1...v0.0.2

@@ -1,0 +1,106 @@
+# @thednp/color-picker
+
+> A framework agnostic, WAI-ARIA compliant color picker component written in
+> TypeScript. It enhances an `<input type="color">` element with a popup
+> menu, a palette of presets and a generated color palette. The component
+> supports HEX(a), RGB(a), HSL(a), HWB(a), HSV, LAB, LCH, OKLAB and OKLCH
+> values, the CSS Color 4 Module syntax, keyboard and touch input,
+> right-to-left languages and a DATA API for the declarative configuration.
+
+The default export is the `ColorPicker` class. The `ColorPalette` class is
+re-exported from the package, it generates the evenly distributed hue,
+lightness and saturation palettes. The color values are parsed and serialized
+with `@thednp/color`, the values are serialized with the CSS Color 4 Module
+syntax, the `hsv` format being the only exception, it is not a CSS color
+function.
+
+## Documentation
+
+- [README](README.md): Installation, browser usage, the color formats and the getters.
+- [Agent guide](AGENTS.md): Architecture, commands, conventions, testing, and contribution boundaries.
+- [Changelog](CHANGELOG.md): Release history using Keep a Changelog structure.
+- [License](LICENSE): MIT license.
+- [Package manifest](package.json): Package exports, scripts, and development dependencies.
+- [Wiki](https://github.com/thednp/color-picker/wiki): The in depth usage guide.
+- [Demo](https://thednp.github.io/color-picker): The hosted demo site.
+- [Vite+ guide](https://viteplus.dev/guide/): Official documentation for the development toolchain.
+
+## Source Map
+
+- [Public API](src/ts/index.ts): The `ColorPicker` class, the static API and the markup logic.
+- [Palette generator](src/ts/colorPalette.ts): The `ColorPalette` class and the palette generation.
+- [Interfaces](src/ts/interface/): The option, the label, the color format and the color value types.
+- [Utilities](src/ts/util/): The DOM helpers, the color format table, the serialization and the labels.
+- [Stylesheets](src/css/): The plain CSS sources, the base and the right-to-left variants.
+- [Tests](test/color-picker.test.ts): The browser suite for the `ColorPicker` class.
+- [Palette tests](test/color-palette.test.ts): The browser suite for the `ColorPalette` class.
+- [Fixtures](test/fixtures/): The markup, the locale and the interaction helpers used by the tests.
+- [Demo script](docs/js/script.js): The shared demo module of the documentation pages.
+- [Build guard](scripts/check-dist.mjs): Verifies that the published bundle files exist.
+
+## Color Formats
+
+| Format  | Color value example                   | Color form components              |
+| ------- | ------------------------------------- | ---------------------------------- |
+| `hex`   | `#f00`                                | a single hexadecimal value         |
+| `rgb`   | `rgb(255 0 0)`                        | red, green, blue, alpha            |
+| `hsl`   | `hsl(0deg 100% 50%)`                  | hue, saturation, lightness, alpha  |
+| `hwb`   | `hwb(0deg 0% 0%)`                     | hue, whiteness, blackness, alpha   |
+| `hsv`   | `hsv(0 100% 100%)`                    | hue, saturation, brightness, alpha |
+| `lab`   | `lab(54.29054 80.80493 69.89096)`     | lightness, a axis, b axis, alpha   |
+| `lch`   | `lch(54.29054 106.83718 40.85766deg)` | lightness, chroma, hue, alpha      |
+| `oklab` | `oklab(0.62796 0.22486 0.12585)`      | lightness, a axis, b axis, alpha   |
+| `oklch` | `oklch(0.62796 0.25768 29.23391deg)`  | lightness, chroma, hue, alpha      |
+
+## Usage
+
+```javascript
+import ColorPicker from "@thednp/color-picker";
+
+const myPicker = new ColorPicker("#myPicker", { format: "hsl" });
+
+myPicker.rgb; // { r: 255, g: 0, b: 0, a: 1 }
+myPicker.hsl; // { h: 0, s: 1, l: 0.5, a: 1 }
+myPicker.oklch; // { l: 0.62796, c: 0.25768, h: 29.23391, alpha: 1 }
+```
+
+The stylesheets are published in `dist/css`, the plain CSS sources are in
+`src/css`.
+
+```html
+<link rel="stylesheet" href="@thednp/color-picker/dist/css/color-picker.css" />
+```
+
+The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths
+resolve to the compiled CSS, they are deprecated and will be removed in 4.0.0.
+
+## Development
+
+- [Vite+ configuration](vite.config.ts): The library build, the stylesheet build, the formatting, the linting, the testing and the staged checks.
+- [TypeScript configuration](tsconfig.json): The strict compiler settings and the `~` source alias.
+- [Stylelint configuration](.stylelintrc.json): The rules of the plain CSS sources.
+- [CI workflow](.github/workflows/ci.yml): Automated validation and coverage reporting.
+- [Publish workflow](.github/workflows/publish.yml): The npm publish on a GitHub release.
+
+Use Vite+ from the repository root:
+
+```sh
+vp install
+vp check
+vp test
+vp pack
+vpr copy
+```
+
+`vp pack` builds the JavaScript bundles and the stylesheets, `vpr copy` copies
+the bundles to the demo pages. Run `vp check` and `vp test` after source or
+test changes. Tests use `vite-plus/test` and run in a real Chromium browser;
+Vitest is provided by Vite+, not installed as a direct dependency. Do not edit
+generated files in `dist/`, `coverage/`, or `node_modules/`.
+
+## Optional
+
+- [GitHub repository](https://github.com/thednp/color-picker): Issues, releases, and project history.
+- [npm package](https://www.npmjs.com/package/@thednp/color-picker): Published package and installation details.
+- [Color](https://github.com/thednp/color): The color parsing, conversion and formatting library.
+- [Shorty](https://github.com/thednp/shorty): The DOM utilities used by the component.

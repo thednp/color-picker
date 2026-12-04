@@ -9,9 +9,9 @@ element with a popup menu, a palette of presets and a generated color palette.
 `ColorPalette` in `src/ts/colorPalette.ts` generates evenly distributed hue,
 lightness and saturation palettes and is re-exported from the package.
 
-The component supports HEX(a), RGB(a), HSL(a) and HWB(a) values, CSS Color 4
-flavours for the last three, keyboard and touch input, right-to-left languages
-and a DATA API for declarative configuration.
+The component supports HEX(a), RGB(a), HSL(a), HWB(a), HSV, LAB, LCH, OKLAB and
+OKLCH values, CSS Color 4 flavours for all of them but HSV, keyboard and touch
+input, right-to-left languages and a DATA API for declarative configuration.
 
 ## Project Map
 
@@ -19,7 +19,7 @@ and a DATA API for declarative configuration.
 - `src/ts/colorPalette.ts`: `ColorPalette` class and palette generation.
 - `src/ts/interface/`: public option, label and color name types.
 - `src/ts/util/`: DOM helpers for the menu, controls, form and markup.
-- `src/scss/`: Sass sources; `color-picker.scss` and `color-picker.rtl.scss`.
+- `src/css/`: plain CSS sources; `color-picker.css` and `color-picker.rtl.css`.
 - `test/color-picker.test.ts`: browser suite for the `ColorPicker` class.
 - `test/color-palette.test.ts`: browser suite for the `ColorPalette` class.
 - `test/fixtures/`: markup, locale and interaction helpers used by the tests.
@@ -39,11 +39,10 @@ vp check                   # Check formatting, lint, and TypeScript types.
 vp check --fix             # Apply safe formatting and lint fixes.
 vp test                    # Run the test suite once.
 vp test watch              # Run tests in watch mode.
-vp pack                    # Build the JS bundles and declarations into dist/js.
-vpr build                  # Build the JS bundles and verify the published files.
-vpr compile                # Compile the Sass sources into dist/css.
+vp pack                    # Build the JS bundles, the declarations and the CSS.
+vpr build                  # Build the bundles and verify the published files.
 vpr copy                   # Copy the built assets into the docs site.
-vpr lint:css               # Lint the Sass sources with Stylelint.
+vpr lint:css               # Lint the CSS sources with Stylelint.
 vp run dev                 # Run the package.json development script.
 vp toolchain               # Inspect active Vite+ tool versions.
 ```
@@ -68,15 +67,18 @@ standalone Vite or `vite-plugin-dts` commands into new work.
   approves a breaking change.
 - The published package surface must keep its file names: `dist/js/color-picker.js`
   (IIFE), `dist/js/color-picker.mjs` (ESM), `dist/js/color-picker.cjs` (CJS),
-  `dist/js/color-picker.d.ts` (types) and the Sass output in `dist/css`.
+  `dist/js/color-picker.d.ts` (types) and the CSS output in `dist/css`.
 - The published bundles inline `@thednp/color` and `@thednp/shorty`; the
   declarations keep referencing those packages so consumer types stay shared.
 - Keep the component accessible: preserve WAI-ARIA attributes, keyboard and
   touch event handling, and focus management.
-- Preserve CSS class names, Sass variables and the RTL build unless a reviewed
-  change or approved API change requires it.
-- Add or update JSDoc for public API changes. Update `README.md` and the
-  `docs/` demo when consumer-facing behavior or usage changes.
+- Preserve CSS class names, custom properties and the RTL build unless a
+  reviewed change or approved API change requires it.
+- The stylesheets are plain CSS, the native nesting is lowered by the Lightning
+  CSS pipeline of Vite+ at build time. Do not reintroduce Sass.
+- Add or update JSDoc for public API changes. Update `README.md`,
+  `CHANGELOG.md`, `llms.txt` and the `docs/` demo when consumer-facing behavior
+  or usage changes.
 
 ## Testing
 
@@ -85,10 +87,10 @@ through the Playwright provider configured in `vite.config.ts`. Add regression
 coverage for every bug fix and tests for every new public behavior. Vitest is
 provided by Vite+, so neither `vitest` nor `@vitest/ui` is a direct dependency.
 
-Run `vp check` and `vp test` for source or test changes. Also run `vp pack` and
-`vpr compile` when changing package entry points, build configuration,
-declarations, public exports or Sass sources. Use `vp check --continue-on-error`
-when collecting multiple independent diagnostics.
+Run `vp check` and `vp test` for source or test changes. Also run `vp pack` when
+changing package entry points, build configuration, declarations, public
+exports or CSS sources. Use `vp check --continue-on-error` when collecting
+multiple independent diagnostics.
 
 ## Boundaries
 

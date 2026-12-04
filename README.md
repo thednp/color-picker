@@ -22,7 +22,7 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Color values are serialized with the CSS Color 4 Module syntax
 - Supports keyboard and touch events
 - Automatic repositioning of the popup dropdown on show / window scroll
-- SCSS sources with minimal style required
+- Plain CSS sources with minimal style required
 - Vitest tested
 - Right To Left Languages Supported
 - light footprint, `16kb` in size when minified and gZipped
@@ -56,6 +56,13 @@ For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 - [ES6+](https://github.com/thednp/color-picker/wiki/ES6) - your usual quick ES6+ guide.
 - [Node.js](https://github.com/thednp/color-picker/wiki/Node.js) - is this a thing?
 
+## Documentation
+
+- [Changelog](CHANGELOG.md) - the release history of the package.
+- [llms.txt](llms.txt) - the agent guide, the source map and the usage notes.
+- [Demo](https://thednp.github.io/color-picker) - the hosted demo site.
+- [Agent guide](AGENTS.md) - the architecture, the commands and the conventions.
+
 ## Browser Usage
 
 Download the [latest package](https://github.com/thednp/color-picker/archive/master.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
@@ -64,6 +71,8 @@ Link the required CSS in your document `<head>` tag
 ```html
 <link href="../assets/css/color-picker.css" rel="stylesheet" />
 ```
+
+The stylesheets are published in the `dist/css` folder, the plain CSS sources are in the `src/css` folder. The right-to-left variant is published as `color-picker.rtl.css`.
 
 Link the required JS in your document `<body>` tag, though it should work in the `<head>` as well
 
@@ -123,7 +132,23 @@ const myPicker = new ColorPicker("#myPicker");
 
 myPicker.rgb; // { r: 255, g: 0, b: 0, a: 1 }
 myPicker.hsl; // { h: 0, s: 1, l: 0.5, a: 1 }
-myPicker.oklch; // { l: 0.62796, c: 0.25768, h: 0.08065, alpha: 1 }
+myPicker.oklch; // { l: 0.62796, c: 0.25768, h: 29.23391, alpha: 1 }
+```
+
+The `rgb`, `hsl`, `hwb` and `hsv` getters return the values in the `[0, 1]` range, the `lab` and the `lch` getters return the lightness in the `[0, 100]` range, the `oklab` and the `oklch` getters return the lightness in the `[0, 1]` range, the hues are always in degrees.
+
+## Stylesheets
+
+The component ships with the plain CSS sources, the compiled stylesheets are published in the `dist/css` folder.
+
+```html
+<link rel="stylesheet" href="@thednp/color-picker/dist/css/color-picker.css" />
+```
+
+The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths resolve to the compiled CSS, they are deprecated and will be removed in 4.0.0.
+
+```html
+<link rel="stylesheet" href="@thednp/color-picker/color-picker.css" />
 ```
 
 ## Initialize INPUT
