@@ -70,7 +70,7 @@
     "test:watch": "vpr pre-test && vp test watch",
     "test:ui": "vpr pre-test && vp test --ui --browser.headless=false",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vpr copy",
+    "prepublishOnly": "vpr format && vpr lint && vpr build && vpr copy",
     "format": "vp fmt src test",
     "lint": "vpr lint:types && vpr lint:ts && vpr lint:css",
     "fix:ts": "vp lint src test --fix",

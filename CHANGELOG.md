@@ -42,6 +42,8 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The documentation was refreshed, the README, the agent guide and the
   `llms.txt` describe the plain CSS sources, the color space getters and the
   `ColorPicker.ColorPalette` static member.
+- The publish pipeline does not update the dependencies anymore, the
+  published bundles are the ones the CI tested.
 
 ### Deprecated
 
