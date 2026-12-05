@@ -1,5 +1,5 @@
 /*!
-* ColorPicker v3.0.0 (https://thednp.github.io/color-picker)
+* ColorPicker v3.0.1 (https://thednp.github.io/color-picker)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
 */

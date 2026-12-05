@@ -1,6 +1,6 @@
 {
   "name": "@thednp/color-picker",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "🎨 Modern Color Picker Component",
   "keywords": [
     "color",
@@ -62,7 +62,7 @@
     "test:watch": "vpr pre-test && vp test watch",
     "test:ui": "vpr pre-test && vp test --ui --browser.headless=false",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "prepublishOnly": "vpr format && vpr lint && vpr build && vpr copy",
+    "prepublishOnly": "vpr format && vpr lint && vpr build && vpr copy && vp check",
     "format": "vp fmt src test",
     "lint": "vpr lint:types && vpr lint:ts && vpr lint:css",
     "fix:ts": "vp lint src test --fix",
@@ -70,8 +70,7 @@
     "lint:types": "tsc --noEmit",
     "fix:css": "stylelint --config .stylelintrc.json --fix \"src/css/*.css\"",
     "lint:css": "stylelint --config .stylelintrc.json \"src/css/*.css\"",
-    "build": "vp pack && vpr check-dist",
-    "check-dist": "vpx scripts/check-dist.mjs",
+    "build": "vp pack",
     "dev": "vp dev --open ./docs/dev.html --port 8577",
     "copy": "vpr copy-js && vpr copy-js-map && vpr copy-css && vpr copy-css-rtl",
     "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",

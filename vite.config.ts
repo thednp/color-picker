@@ -17,16 +17,10 @@ const miniBanner = `/*! ColorPicker v${pkg.version} | ${pkg.author} © ${year} |
 
 const entry = { "color-picker": resolve(__dirname, "src/ts/index.ts") };
 const outDir = "dist/js";
-// The stylesheets are plain CSS, the Lightning CSS pipeline of Vite+ bundles
-// the RTL variant with the base one and lowers the native nesting for the
-// baseline browser targets.
+// The stylesheets are plain CSS, they are published exactly as they are
+// written: no bundling, no minification and no lowering. The first pack config
+// copies them next to the JavaScript bundles.
 const cssOutDir = "dist/css";
-const cssTargets = [
-  { source: "color-picker.css", fileName: "color-picker.css", minify: false },
-  { source: "color-picker.css", fileName: "color-picker.min.css", minify: true },
-  { source: "color-picker.rtl.css", fileName: "color-picker.rtl.css", minify: false },
-  { source: "color-picker.rtl.css", fileName: "color-picker.rtl.min.css", minify: true },
-];
 // The published bundles are self-contained, the runtime dependencies are
 // inlined instead of being left as external imports. The declarations keep
 // referencing the packages, so the types stay shared with the consumers.
@@ -98,6 +92,11 @@ export default defineConfig({
       banner: miniBanner,
       entry,
       outDir,
+      // The pack configs share the output folders, the clean up runs once for
+      // all of them, before the first build.
+      clean: [outDir, cssOutDir],
+      // The stylesheets are copied verbatim, they never enter the bundler.
+      copy: { from: "src/css/*.css", to: cssOutDir },
       deps,
       outputOptions: {
         codeSplitting: false,
@@ -135,21 +134,5 @@ export default defineConfig({
       },
       outExtensions: () => ({ js: ".mjs", dts: ".d.ts" }),
     },
-    ...cssTargets.map(({ source, fileName, minify }, index) => ({
-      // CSS
-      format: "esm" as const,
-      entry: { [source.replace(/\.css$/, "")]: resolve(__dirname, `src/css/${source}`) },
-      outDir: cssOutDir,
-      // the stylesheets share the output directory, the clean up runs once
-      // for all the pack configs, before the first build.
-      clean: index === 0,
-      css: {
-        fileName,
-        splitting: false,
-        minify,
-      },
-      platform: "neutral" as const,
-      target: "baseline-widely-available",
-    })),
   ],
 });
