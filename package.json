@@ -50,14 +50,6 @@
     "./color-picker.rtl.css": {
       "import": "./dist/css/color-picker.rtl.css",
       "require": "./dist/css/color-picker.rtl.css"
-    },
-    "./color-picker.scss": {
-      "import": "./dist/css/color-picker.css",
-      "require": "./dist/css/color-picker.css"
-    },
-    "./color-picker.rtl.scss": {
-      "import": "./dist/css/color-picker.rtl.css",
-      "require": "./dist/css/color-picker.rtl.css"
     }
   },
   "publishConfig": {
@@ -103,6 +95,5 @@
     "stylelint-order": "^9.0.0",
     "typescript": "^7.0.2",
     "vite-plus": "catalog:"
-  },
-  "sass": "./dist/css/color-picker.css"
+  }
 }
