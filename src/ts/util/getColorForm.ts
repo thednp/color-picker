@@ -1,9 +1,9 @@
 import { createElement, ObjectAssign, setAttribute } from "@thednp/shorty";
 
-import vHidden from "./vHidden";
-import colorFormats from "./colorFormats";
-import ColorFormatComponent from "../interface/colorFormatComponent";
-import ColorPicker from "../index";
+import { vHidden } from "./vHidden";
+import { colorFormats } from "./colorFormats";
+import type { ColorFormatComponent } from "../interface/colorFormatComponent";
+import type ColorPicker from "../index";
 
 /** The hexadecimal value component, the only text input of the color form. */
 const hexComponent: ColorFormatComponent = {
@@ -25,7 +25,7 @@ const hexComponent: ColorFormatComponent = {
  * @param self the `ColorPicker` instance
  * @returns a new `<div>` element with color component `<input>`
  */
-const getColorForm = (self: ColorPicker): HTMLElement => {
+export const getColorForm = (self: ColorPicker): HTMLElement => {
   const { format, id, componentLabels } = self;
   const colorForm = createElement({
     tagName: "div",
@@ -72,5 +72,3 @@ const getColorForm = (self: ColorPicker): HTMLElement => {
   });
   return colorForm;
 };
-
-export default getColorForm;

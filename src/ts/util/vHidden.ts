@@ -1,2 +1,1 @@
-const vHidden = "v-hidden";
-export default vHidden;
+export const vHidden = "v-hidden";

@@ -10,19 +10,19 @@ import {
 
 import Color from "@thednp/color";
 
-import getColorForm from "./getColorForm";
-import getColorControls from "./getColorControls";
-import getColorMenu from "./getColorMenu";
-import vHidden from "./vHidden";
+import { getColorForm } from "./getColorForm";
+import { getColorControls } from "./getColorControls";
+import { getColorMenu } from "./getColorMenu";
+import { vHidden } from "./vHidden";
 
-import ColorPicker from "../index";
+import type ColorPicker from "../index";
 
 /**
  * Generate HTML markup and update instance properties.
  *
  * @param self
  */
-const setMarkup = (self: ColorPicker) => {
+export const setMarkup = (self: ColorPicker) => {
   const { input, parent, format, id, componentLabels, colorKeywords, colorPresets } = self;
   const colorValue = getAttribute(input, "value") || "#fff";
   const { nonColors } = Color;
@@ -129,5 +129,3 @@ const setMarkup = (self: ColorPicker) => {
   }
   setAttribute(input, tabindex, "-1");
 };
-
-export default setMarkup;

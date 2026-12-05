@@ -1,7 +1,7 @@
-import ColorPickerLabels from "../interface/colorPickerLabels";
+import type { ColorPickerLabels } from "../interface/colorPickerLabels";
 
 /** The labels presented to the user. */
-const colorPickerLabels: ColorPickerLabels = {
+export const colorPickerLabels: ColorPickerLabels = {
   pickerLabel: "Colour Picker",
   appearanceLabel: "Colour Appearance",
   valueLabel: "Colour Value",
@@ -24,5 +24,3 @@ const colorPickerLabels: ColorPickerLabels = {
   bLabel: "Blue-Yellow Axis",
   brightnessLabel: "Brightness",
 };
-
-export default colorPickerLabels;

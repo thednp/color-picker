@@ -1,4 +1,4 @@
-export default interface PaletteOptions {
+export interface PaletteOptions {
   hue: number;
   hueSteps: number;
   lightSteps: number;

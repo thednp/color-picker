@@ -1,6 +1,6 @@
 import type { ColorFormats } from "@thednp/color";
-import ColorPickerLabels from "./colorPickerLabels";
-import ColorPalette from "../colorPalette";
+import type { ColorPickerLabels } from "./colorPickerLabels";
+import type { ColorPalette } from "../colorPalette";
 
 export declare type ColorPickerOptions = {
   colorLabels: string | string[];

@@ -1,14 +1,14 @@
 import { createElement, setAttribute, setElementStyle } from "@thednp/shorty";
 
 import Color from "@thednp/color";
-import ColorPalette from "../colorPalette";
-import getColorString from "./getColorString";
-import ColorPicker from "../index";
+import { ColorPalette } from "../colorPalette";
+import { getColorString } from "./getColorString";
+import type ColorPicker from "../index";
 
 /**
  * Returns a color-defaults with given values and class.
  */
-const getColorMenu = (
+export const getColorMenu = (
   self: ColorPicker,
   colorsSource: ColorPalette | string[],
   menuClass: string,
@@ -86,5 +86,3 @@ const getColorMenu = (
   });
   return menu;
 };
-
-export default getColorMenu;

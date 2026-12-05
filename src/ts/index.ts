@@ -72,23 +72,23 @@ import type {
   RGBA,
 } from "@thednp/color";
 
-import ColorPalette from "./colorPalette";
-import colorPickerLabels from "./util/colorPickerLabels";
-import colorNames from "./util/colorNames";
-import colorFormats from "./util/colorFormats";
-import getAppearance from "./util/getAppearance";
-import getColorLabel from "./util/getColorLabel";
-import getColorString from "./util/getColorString";
-import getHue from "./util/getHue";
-import isValidJSON from "./util/isValidJSON";
-import roundValue from "./util/roundValue";
-import setMarkup from "./util/setMarkup";
+import { ColorPalette } from "./colorPalette";
+import { colorPickerLabels } from "./util/colorPickerLabels";
+import { colorNames } from "./util/colorNames";
+import { colorFormats } from "./util/colorFormats";
+import { getAppearance } from "./util/getAppearance";
+import { getColorLabel } from "./util/getColorLabel";
+import { getColorString } from "./util/getColorString";
+import { getHue } from "./util/getHue";
+import { isValidJSON } from "./util/isValidJSON";
+import { roundValue } from "./util/roundValue";
+import { setMarkup } from "./util/setMarkup";
 
-import { ColorPickerOptions } from "./interface/colorPickerOptions";
-import ColorPickerLabels from "./interface/colorPickerLabels";
-import type ColorNames from "./interface/ColorNames";
+import type { ColorPickerOptions } from "./interface/colorPickerOptions";
+import type { ColorPickerLabels } from "./interface/colorPickerLabels";
+import type { ColorNames } from "./interface/ColorNames";
 import type { ColorValues } from "./interface/colorValues";
-import { version } from "../../package.json";
+import pkg from "../../package.json" with { type: "JSON" };
 
 // ColorPicker GC
 // ==============
@@ -242,7 +242,7 @@ export default class ColorPicker {
   public static setElementStyle = setElementStyle;
   public static setAttribute = setAttribute;
   public static getBoundingClientRect = getBoundingClientRect;
-  public static version = version;
+  public static version = pkg.version;
   public static colorNames = colorNames;
   public static colorPickerLabels = colorPickerLabels;
 

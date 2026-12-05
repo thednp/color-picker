@@ -1,6 +1,6 @@
 import { createElement } from "@thednp/shorty";
 
-import ColorPicker from "..";
+import type ColorPicker from "..";
 
 /**
  * Returns all color controls for `ColorPicker`.
@@ -8,7 +8,7 @@ import ColorPicker from "..";
  * @param self the `ColorPicker` instance
  * @returns color controls
  */
-const getColorControls = (self: ColorPicker): HTMLElement => {
+export const getColorControls = (self: ColorPicker): HTMLElement => {
   const { format, componentLabels } = self;
   const {
     hueLabel,
@@ -96,5 +96,3 @@ const getColorControls = (self: ColorPicker): HTMLElement => {
 
   return colorControls;
 };
-
-export default getColorControls;

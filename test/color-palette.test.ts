@@ -1,6 +1,6 @@
 import { expect, it, describe } from "vite-plus/test";
 import Color from "@thednp/color";
-import ColorPalette from "~/ts/colorPalette";
+import { ColorPalette } from "~/ts/colorPalette";
 
 describe("ColorPalette Class Test", () => {
   it("Test init with no parameter, use all default values", () => {

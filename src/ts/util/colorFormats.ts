@@ -1,7 +1,7 @@
 import Color from "@thednp/color";
 
-import ColorFormatConfig, { ColorFormatComponents } from "../interface/colorFormatConfig";
-import ColorFormatComponent from "../interface/colorFormatComponent";
+import type { ColorFormatConfig, ColorFormatComponents } from "../interface/colorFormatConfig";
+import type { ColorFormatComponent } from "../interface/colorFormatComponent";
 import type { ColorValueKey } from "../interface/colorValues";
 
 /**
@@ -43,7 +43,7 @@ const withAlpha = (
  * The component values are read in the native units of the color space, so the
  * parsed color source object is passed to `Color` without any normalization.
  */
-const colorFormats: Record<string, ColorFormatConfig> = {
+export const colorFormats: Record<string, ColorFormatConfig> = {
   rgb: {
     sourceFormat: "rgb",
     values: (color: Color) => color.toRgb(),
@@ -404,5 +404,3 @@ const colorFormats: Record<string, ColorFormatConfig> = {
     ]),
   },
 };
-
-export default colorFormats;

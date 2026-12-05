@@ -1,4 +1,4 @@
-export default interface ColorPickerLabels {
+export interface ColorPickerLabels {
   pickerLabel: string;
   appearanceLabel: string;
   valueLabel: string;

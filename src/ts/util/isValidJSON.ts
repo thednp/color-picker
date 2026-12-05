@@ -6,7 +6,7 @@ import { isString } from "@thednp/shorty";
  * @param str the string input
  * @returns the query result
  */
-const isValidJSON = (str: unknown): str is string => {
+export const isValidJSON = (str: unknown): str is string => {
   /* istanbul ignore next */
   if (!isString(str)) return false;
   try {
@@ -16,5 +16,3 @@ const isValidJSON = (str: unknown): str is string => {
   }
   return true;
 };
-
-export default isValidJSON;

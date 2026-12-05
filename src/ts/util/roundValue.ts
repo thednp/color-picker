@@ -7,7 +7,5 @@ import Color from "@thednp/color";
  * @param precision the number of decimals, zero rounds to an integer
  * @returns the rounded value
  */
-const roundValue = (value: number, precision: number): number =>
+export const roundValue = (value: number, precision: number): number =>
   precision ? Number(value.toFixed(precision)) : Color.roundPart(value);
-
-export default roundValue;

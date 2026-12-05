@@ -1,5 +1,5 @@
 /** A list of 17 color names used for WAI-ARIA compliance. */
-const colorNames: string[] = [
+export const colorNames: string[] = [
   "white",
   "black",
   "grey",
@@ -18,4 +18,3 @@ const colorNames: string[] = [
   "magenta",
   "pink",
 ];
-export default colorNames;

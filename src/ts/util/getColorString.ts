@@ -11,7 +11,7 @@ import type { ColorFormats } from "@thednp/color";
  * @param format the color format
  * @returns the serialized color value
  */
-const getColorString = (color: Color, format: ColorFormats): string => {
+export const getColorString = (color: Color, format: ColorFormats): string => {
   switch (format) {
     case "hex":
       return color.toHexString(true);
@@ -41,5 +41,3 @@ const getColorString = (color: Color, format: ColorFormats): string => {
       return color.toRgbCSS4String();
   }
 };
-
-export default getColorString;

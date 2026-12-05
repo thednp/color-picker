@@ -1,8 +1,8 @@
 import Color from "@thednp/color";
 import type { ColorFormats, HSLA, HSVA } from "@thednp/color";
 
-import type ColorNames from "../interface/ColorNames";
-import getHue from "./getHue";
+import type { ColorNames } from "../interface/ColorNames";
+import { getHue } from "./getHue";
 
 const { roundPart } = Color;
 
@@ -19,7 +19,7 @@ const { roundPart } = Color;
  * @param format the current colour format
  * @returns the colour appearance
  */
-const getAppearance = (
+export const getAppearance = (
   colorLabels: ColorNames,
   hsv: HSVA,
   hsl: HSLA,
@@ -67,5 +67,3 @@ const getAppearance = (
   }
   return colorName;
 };
-
-export default getAppearance;

@@ -1,6 +1,6 @@
-import type ColorFormatConfig from "../interface/colorFormatConfig";
+import type { ColorFormatConfig } from "../interface/colorFormatConfig";
 import type { ColorValues } from "../interface/colorValues";
-import roundValue from "./roundValue";
+import { roundValue } from "./roundValue";
 
 /**
  * Returns the colour label of a color in the given color format.
@@ -13,7 +13,7 @@ import roundValue from "./roundValue";
  * @param values the color component values
  * @returns the colour label
  */
-const getColorLabel = (
+export const getColorLabel = (
   format: string,
   config: ColorFormatConfig | undefined,
   values: ColorValues | undefined,
@@ -30,5 +30,3 @@ const getColorLabel = (
 
   return `${format.toUpperCase()}: ${parts.join(", ")}`;
 };
-
-export default getColorLabel;

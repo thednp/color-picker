@@ -1,6 +1,6 @@
 import type { ColorValueKey } from "./colorValues";
 
-export default interface ColorFormatComponent {
+export interface ColorFormatComponent {
   /** DOM key, used for the input class name and element id. */
   key: string;
   /** Key of the component in the parsed color source object. */

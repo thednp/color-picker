@@ -8,7 +8,7 @@ import Color from "@thednp/color";
  * new ColorPalette(0, 12, 10, 80);
  * // => { hue: 0, hueSteps: 12, lightSteps: 10, saturation: 80, colors: Array<Color> }
  */
-export default class ColorPalette {
+export class ColorPalette {
   public static Color = Color;
   hue: number;
   hueSteps: number;

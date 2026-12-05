@@ -1,4 +1,4 @@
-export default interface ColorNames {
+export interface ColorNames {
   white: string;
   black: string;
   grey: string;

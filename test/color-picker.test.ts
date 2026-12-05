@@ -1,8 +1,8 @@
 import { expect, it, describe, beforeEach, vi } from "vite-plus/test";
 import Color from "@thednp/color";
-import ColorPalette from "../src/ts/colorPalette";
+import { ColorPalette } from "../src/ts/colorPalette";
 import ColorPicker from "../src/ts/index";
-import getColorString from "../src/ts/util/getColorString";
+import { getColorString } from "../src/ts/util/getColorString";
 import getRandomInt from "./fixtures/getRandomInt";
 import FORMAT from "./fixtures/format";
 import getMarkup from "./fixtures/getMarkup";
