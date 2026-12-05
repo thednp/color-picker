@@ -242,15 +242,15 @@
         aria-label="Right To Left Languages Testing">
         RTL
       </button>
-      <div class="row examples">
-        <div class="col">
+      <div class="spaces-grid examples">
+        <div class="space-card">
           <label for="picker31">Accent Colour</label>
           <div class="color-picker">
             <input type="text" name="picker31" id="picker31" class="color-preview btn-appearance" autocomplete="off"
               spellcheck="false" placeholder="Définir la couleur au format HSL" value="red" data-format="rgb"
               data-color-presets='{"hue": 0, "hueSteps": 12, "lightSteps": 10, "saturation": 85}' />
           </div>
-          <ul class="mb-5">
+          <ul>
             <li>manually initialized via JavaScript;</li>
             <li><code>componentLabels</code> option is default;</li>
             <li><code>colorLabels</code> option is default;</li>
@@ -264,7 +264,7 @@
             <li><code>colorKeywords</code> option is set via JavaScript API;</li>
           </ul>
         </div>
-        <div class="col">
+        <div class="space-card">
           <label for="picker0">Primary Color</label>
           <div class="color-picker">
             <input type="text" data-function="color-picker"
@@ -272,7 +272,7 @@
               name="picker0" id="picker0" value="rgb(29 78 216 / 90%)" autocomplete="off" spellcheck="false"
               placeholder="Set colour RGB format" />
           </div>
-          <ul class="mb-5">
+          <ul>
             <li>manually initialized with the default selector;</li>
             <li>when changed, creates a colour tetrad with the others in the line;</li>
             <li><code>format</code> option is default (<code>rgb</code>);</li>
@@ -284,13 +284,13 @@
             </li>
           </ul>
         </div>
-        <div class="col">
+        <div class="space-card">
           <label for="picker1">Secondary Color</label>
           <div class="color-picker light">
             <input type="text" data-format="hex" class="color-preview btn-appearance" name="picker1" id="picker1"
               value="#be185de6" autocomplete="off" spellcheck="false" placeholder="Set color HEXADECIMAL format" />
           </div>
-          <ul class="mb-5">
+          <ul>
             <li>manually initialized via JavaScript;</li>
             <li><code>data-format="hex"</code> attribute is used;</li>
             <li><code>componentLabels</code> option is default;</li>
@@ -303,14 +303,14 @@
             <li><code>colorKeywords</code> option is set to use some non-color values.</li>
           </ul>
         </div>
-        <div class="col" lang="ro-RO">
+        <div class="space-card" lang="ro-RO">
           <label for="picker2">Culoare Terțiară</label>
           <div class="color-picker">
             <input type="text" class="color-preview btn-appearance" name="picker2" id="picker2"
               value="hwb(17deg 5% 24% 90%)" autocomplete="off" spellcheck="false"
               placeholder="Alege o culoare în format HWB" />
           </div>
-          <ul class="mb-5">
+          <ul>
             <li>manually initialized via JavaScript;</li>
             <li><code>format</code> option is set via JavaScript to <code>hwb</code>;</li>
             <li><code>componentLabels</code> option is set via JavaScript;</li>
@@ -322,14 +322,14 @@
             <li><code>colorKeywords</code> option is set via JavaScript;</li>
           </ul>
         </div>
-        <div class="col">
+        <div class="space-card">
           <label for="picker3">Accent Colour</label>
           <div class="color-picker">
             <input type="text" name="picker3" id="picker3" class="color-preview btn-appearance" autocomplete="off"
               spellcheck="false" placeholder="Définir la couleur au format HSL" value="hsl(86deg 78% 27% / 90%)"
               data-format="hsl" />
           </div>
-          <ul class="mb-5">
+          <ul>
             <li>manually initialized via JavaScript;</li>
             <li><code>componentLabels</code> option is default;</li>
             <li><code>colorLabels</code> option is default;</li>
