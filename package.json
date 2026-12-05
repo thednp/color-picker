@@ -40,7 +40,6 @@
   "exports": {
     ".": {
       "types": "./dist/js/color-picker.d.ts",
-      "require": "./dist/js/color-picker.cjs",
       "import": "./dist/js/color-picker.mjs"
     },
     "./color-picker.css": {

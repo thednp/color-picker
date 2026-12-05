@@ -10,7 +10,6 @@ import { existsSync } from "node:fs";
 const required = [
   "dist/js/color-picker.js",
   "dist/js/color-picker.mjs",
-  "dist/js/color-picker.cjs",
   "dist/js/color-picker.d.ts",
   "dist/css/color-picker.css",
   "dist/css/color-picker.min.css",

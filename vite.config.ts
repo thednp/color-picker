@@ -135,25 +135,6 @@ export default defineConfig({
       },
       outExtensions: () => ({ js: ".mjs", dts: ".d.ts" }),
     },
-    {
-      // CJS
-      format: "cjs",
-      banner,
-      entry,
-      outDir,
-      deps,
-      dts: false,
-      outputOptions: {
-        codeSplitting: false,
-        // Keep the license banner and the JSDoc, drop the annotations,
-        // the coverage directives are grouped with them by rolldown.
-        comments: { legal: true, annotation: false, jsdoc: true },
-      },
-      platform: "node",
-      target: "esnext",
-      sourcemap: true,
-      outExtensions: () => ({ js: ".cjs" }),
-    },
     ...cssTargets.map(({ source, fileName, minify }, index) => ({
       // CSS
       format: "esm" as const,
