@@ -582,6 +582,82 @@ describe("ColorPicker Class Test", async () => {
     }, 550);
   });
 
+  it("refreshes the cached drag position on scroll", async () => {
+    const id = getRandomInt(0, 999);
+    const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];
+    const { container } = getMarkup(id, format);
+    Object.assign(container.style, { margin: "750px 0" });
+    wrapper.append(container);
+    await vi.waitFor(() => container.querySelector("input") !== null, 200);
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    if (!input) return;
+
+    const win = input.ownerDocument.defaultView!;
+    const cp = new ColorPicker(input);
+
+    cp.showPicker();
+    await vi.waitFor(() => {
+      expect(cp.colorPicker.className).to.contain("show");
+    }, 350);
+
+    // the cached position of the dragged control is private
+    const getDragPosition = () =>
+      (cp as unknown as { dragPosition?: { left: number; top: number } }).dragPosition;
+
+    const v0rect = cp.visuals[0].getBoundingClientRect();
+    cp.visuals[0].dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        cancelable: true,
+        clientX: v0rect.left + v0rect.width / 2,
+        clientY: v0rect.top + v0rect.height / 2,
+      }),
+    );
+    await vi.waitFor(() => {
+      expect(getDragPosition()).to.not.equal(undefined);
+    }, 350);
+
+    const positionBeforeScroll = { ...getDragPosition()! };
+
+    // the page scrolls during the drag, the cached position must follow
+    win.scrollTo({ left: 0, top: 200, behavior: "instant" });
+    win.dispatchEvent(new Event("scroll"));
+    await vi.waitFor(() => {
+      expect(getDragPosition()!.top).to.not.equal(positionBeforeScroll.top);
+    }, 350);
+
+    // the drag follows the pointer with the refreshed position
+    const currentRect = cp.visuals[0].getBoundingClientRect();
+    document.dispatchEvent(
+      new PointerEvent("pointermove", {
+        bubbles: true,
+        cancelable: true,
+        clientX: currentRect.left + currentRect.width,
+        clientY: currentRect.top + currentRect.height,
+      }),
+    );
+    await vi.waitFor(() => {
+      expect(cp.rgb).to.not.deep.equal({ r: 255, g: 0, b: 0, a: 1 });
+    }, 350);
+
+    // without the cached position the element position is read
+    const colorBefore = { ...cp.rgb };
+    (cp as unknown as { dragPosition?: { left: number; top: number } }).dragPosition = undefined;
+    document.dispatchEvent(
+      new PointerEvent("pointermove", {
+        bubbles: true,
+        cancelable: true,
+        clientX: currentRect.left,
+        clientY: currentRect.top,
+      }),
+    );
+    await vi.waitFor(() => {
+      expect(cp.rgb).to.not.deep.equal(colorBefore);
+    }, 350);
+
+    win.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  });
+
   it("can do mouse & keyboard events on controls", async () => {
     const id = getRandomInt(0, 999);
     const format = FORMAT[getRandomInt(0, FORMAT.length - 1)];

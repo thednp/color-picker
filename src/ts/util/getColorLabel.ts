@@ -1,20 +1,25 @@
-import Color from "@thednp/color";
-
-import colorFormats from "./colorFormats";
+import type ColorFormatConfig from "../interface/colorFormatConfig";
+import type { ColorValues } from "../interface/colorValues";
 import roundValue from "./roundValue";
 
 /**
  * Returns the colour label of a color in the given color format.
  *
- * @param color the color to label
+ * The component values are passed in, they are computed by the caller and
+ * shared with the colour form inputs.
+ *
  * @param format the color format
+ * @param config the color format configuration
+ * @param values the color component values
  * @returns the colour label
  */
-const getColorLabel = (color: Color, format: string): string => {
-  const config = colorFormats[format];
-  if (!config) return "";
+const getColorLabel = (
+  format: string,
+  config: ColorFormatConfig | undefined,
+  values: ColorValues | undefined,
+): string => {
+  if (!config || !values) return "";
 
-  const values = config.values(color);
   const parts = config.components
     .filter((c) => c.key !== "alpha")
     .map((c) => {

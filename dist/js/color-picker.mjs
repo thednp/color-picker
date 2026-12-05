@@ -693,7 +693,7 @@ const nonColors$1 = [
 * @param v - Numeric value.
 * @returns Nearest integer, with `.5` rounded up.
 */
-const roundPart$1 = (v) => {
+const roundPart$2 = (v) => {
 	const floor = Math.floor(v);
 	return v - floor < .5 ? floor : Math.round(v);
 };
@@ -1691,7 +1691,7 @@ const convertHexToDecimal = (h) => {
 * @returns Two-digit hexadecimal channel value.
 */
 const convertDecimalToHex = (d) => {
-	return roundPart$1(d * 255).toString(16);
+	return roundPart$2(d * 255).toString(16);
 };
 /**
 * Converts an RGB colour value to HSL.
@@ -2048,9 +2048,9 @@ const hsvToRgb = (H, S, V) => {
 */
 const rgbToHex = (r, g, b, allow3Char) => {
 	const hex = [
-		pad2(roundPart$1(r).toString(16)),
-		pad2(roundPart$1(g).toString(16)),
-		pad2(roundPart$1(b).toString(16))
+		pad2(roundPart$2(r).toString(16)),
+		pad2(roundPart$2(g).toString(16)),
+		pad2(roundPart$2(b).toString(16))
 	];
 	if (allow3Char && hex[0].charAt(0) === hex[0].charAt(1) && hex[1].charAt(0) === hex[1].charAt(1) && hex[2].charAt(0) === hex[2].charAt(1)) return hex[0].charAt(0) + hex[1].charAt(0) + hex[2].charAt(0);
 	return hex.join("");
@@ -2067,9 +2067,9 @@ const rgbToHex = (r, g, b, allow3Char) => {
 */
 const rgbaToHex = (r, g, b, a, allow4Char) => {
 	const hex = [
-		pad2(roundPart$1(r).toString(16)),
-		pad2(roundPart$1(g).toString(16)),
-		pad2(roundPart$1(b).toString(16)),
+		pad2(roundPart$2(r).toString(16)),
+		pad2(roundPart$2(g).toString(16)),
+		pad2(roundPart$2(b).toString(16)),
 		pad2(convertDecimalToHex(a))
 	];
 	if (allow4Char && hex[0].charAt(0) === hex[0].charAt(1) && hex[1].charAt(0) === hex[1].charAt(1) && hex[2].charAt(0) === hex[2].charAt(1) && hex[3].charAt(0) === hex[3].charAt(1)) return hex[0].charAt(0) + hex[1].charAt(0) + hex[2].charAt(0) + hex[3].charAt(0);
@@ -2794,7 +2794,7 @@ var Color = class Color {
 	static parseIntFromHex = parseIntFromHex;
 	static stringInputToObject = stringInputToObject;
 	static inputToRGB = inputToRGB;
-	static roundPart = roundPart$1;
+	static roundPart = roundPart$2;
 	static webColors = webColors;
 	static nonColors = nonColors$1;
 	static version = version$1;
@@ -2900,10 +2900,10 @@ var Color = class Color {
 	toRgb() {
 		const { r, g, b, a } = this;
 		return {
-			r: roundPart$1(r * 255 * 100) / 100,
-			g: roundPart$1(g * 255 * 100) / 100,
-			b: roundPart$1(b * 255 * 100) / 100,
-			a: roundPart$1(a * 100) / 100
+			r: roundPart$2(r * 255 * 100) / 100,
+			g: roundPart$2(g * 255 * 100) / 100,
+			b: roundPart$2(b * 255 * 100) / 100,
+			a: roundPart$2(a * 100) / 100
 		};
 	}
 	/**
@@ -2918,9 +2918,9 @@ var Color = class Color {
 	*/
 	toRgbString() {
 		const { r, g, b, a } = this.toRgb();
-		const R = roundPart$1(r);
-		const G = roundPart$1(g);
-		const B = roundPart$1(b);
+		const R = roundPart$2(r);
+		const G = roundPart$2(g);
+		const B = roundPart$2(b);
 		return a === 1 ? `rgb(${R}, ${G}, ${B})` : `rgba(${R}, ${G}, ${B}, ${a})`;
 	}
 	/**
@@ -2932,7 +2932,7 @@ var Color = class Color {
 	*/
 	toRgbCSS4String() {
 		const { r, g, b, a } = this.toRgb();
-		return `rgb(${roundPart$1(r)} ${roundPart$1(g)} ${roundPart$1(b)}${a === 1 ? "" : ` / ${roundPart$1(a * 100)}%`})`;
+		return `rgb(${roundPart$2(r)} ${roundPart$2(g)} ${roundPart$2(b)}${a === 1 ? "" : ` / ${roundPart$2(a * 100)}%`})`;
 	}
 	/**
 	* Returns the hexadecimal value of the colour. When the parameter is *true*
@@ -2943,10 +2943,10 @@ var Color = class Color {
 	*/
 	toHex(allow3Char) {
 		const { r, g, b, a } = this;
-		const R = roundPart$1(r * 255);
-		const G = roundPart$1(g * 255);
-		const B = roundPart$1(b * 255);
-		const A = roundPart$1(a * 100) / 100;
+		const R = roundPart$2(r * 255);
+		const G = roundPart$2(g * 255);
+		const B = roundPart$2(b * 255);
+		const A = roundPart$2(a * 100) / 100;
 		return A === 1 ? rgbToHex(R, G, B, allow3Char) : rgbaToHex(R, G, B, A, allow3Char);
 	}
 	/**
@@ -2967,10 +2967,10 @@ var Color = class Color {
 	*/
 	toHex8(allow4Char) {
 		const { r, g, b, a } = this;
-		const R = roundPart$1(r * 255);
-		const G = roundPart$1(g * 255);
-		const B = roundPart$1(b * 255);
-		const A = roundPart$1(a * 100) / 100;
+		const R = roundPart$2(r * 255);
+		const G = roundPart$2(g * 255);
+		const B = roundPart$2(b * 255);
+		const A = roundPart$2(a * 100) / 100;
 		return A === 1 ? rgbToHex(R, G, B, allow4Char) : rgbaToHex(R, G, B, A, allow4Char);
 	}
 	/**
@@ -3012,10 +3012,10 @@ var Color = class Color {
 	*/
 	toHslString() {
 		let { h, s, l, a } = this.toHsl();
-		h = roundPart$1(h * 360);
-		s = roundPart$1(s * 100);
-		l = roundPart$1(l * 100);
-		a = roundPart$1(a * 100) / 100;
+		h = roundPart$2(h * 360);
+		s = roundPart$2(s * 100);
+		l = roundPart$2(l * 100);
+		a = roundPart$2(a * 100) / 100;
 		return a === 1 ? `hsl(${h}, ${s}%, ${l}%)` : `hsla(${h}, ${s}%, ${l}%, ${a})`;
 	}
 	/**
@@ -3027,11 +3027,11 @@ var Color = class Color {
 	*/
 	toHslCSS4String() {
 		let { h, s, l, a } = this.toHsl();
-		h = roundPart$1(h * 360);
-		s = roundPart$1(s * 100);
-		l = roundPart$1(l * 100);
-		a = roundPart$1(a * 100);
-		const A = a < 100 ? ` / ${roundPart$1(a)}%` : "";
+		h = roundPart$2(h * 360);
+		s = roundPart$2(s * 100);
+		l = roundPart$2(l * 100);
+		a = roundPart$2(a * 100);
+		const A = a < 100 ? ` / ${roundPart$2(a)}%` : "";
 		return `hsl(${h}deg ${s}% ${l}%${A})`;
 	}
 	/**
@@ -3050,11 +3050,11 @@ var Color = class Color {
 	*/
 	toHwbString() {
 		let { h, w, b, a } = this.toHwb();
-		h = roundPart$1(h * 360);
-		w = roundPart$1(w * 100);
-		b = roundPart$1(b * 100);
-		a = roundPart$1(a * 100);
-		const A = a < 100 ? ` / ${roundPart$1(a)}%` : "";
+		h = roundPart$2(h * 360);
+		w = roundPart$2(w * 100);
+		b = roundPart$2(b * 100);
+		a = roundPart$2(a * 100);
+		const A = a < 100 ? ` / ${roundPart$2(a)}%` : "";
 		return `hwb(${h}deg ${w}% ${b}%${A})`;
 	}
 	/**
@@ -3097,7 +3097,7 @@ var Color = class Color {
 	toOklabString() {
 		const { l, a, b } = this.toOklab();
 		const alpha = this.a;
-		const A = alpha === 1 ? "" : ` / ${roundPart$1(alpha * 100)}%`;
+		const A = alpha === 1 ? "" : ` / ${roundPart$2(alpha * 100)}%`;
 		return `oklab(${roundTo(l)} ${roundTo(a)} ${roundTo(b)}${A})`;
 	}
 	/**
@@ -3110,7 +3110,7 @@ var Color = class Color {
 	toOklchString() {
 		const { l, c, h } = this.toOklch();
 		const alpha = this.a;
-		const A = alpha === 1 ? "" : ` / ${roundPart$1(alpha * 100)}%`;
+		const A = alpha === 1 ? "" : ` / ${roundPart$2(alpha * 100)}%`;
 		return `oklch(${roundTo(l)} ${roundTo(c)} ${roundTo(h)}deg${A})`;
 	}
 	/**
@@ -3801,18 +3801,75 @@ const colorFormats = {
 * @returns the rounded value
 */
 const roundValue = (value, precision) => precision ? Number(value.toFixed(precision)) : Color.roundPart(value);
+// src/ts/util/getHue.ts
+/**
+* Returns a normalized hue in degrees, in the `[0, 360)` range.
+*
+* The color space conversions may return a hue of `360` for the colors with a
+* `0` degrees hue, the value is wrapped around to keep it in range.
+*
+* @param h the normalized hue, in the `[0, 1]` range
+* @returns the hue in degrees
+*/
+const getHue = (h) => {
+	const degrees = roundValue(h * 360, 5);
+	return degrees >= 360 ? 0 : degrees;
+};
+// src/ts/util/getAppearance.ts
+const { roundPart: roundPart$1 } = Color;
+/**
+* Returns the colour appearance, usually the closest colour name for the given
+* colour components.
+*
+* The HSV and the HSL components are passed in, the colour conversions are
+* expensive and the components are needed by the caller anyway.
+*
+* @param colorLabels the translated colour names
+* @param hsv the HSV components of the colour
+* @param hsl the HSL components of the colour
+* @param format the current colour format
+* @returns the colour appearance
+*/
+const getAppearance = (colorLabels, hsv, hsl, format) => {
+	const hue = roundPart$1(getHue(hsl.h));
+	const saturationSource = format === "hsl" ? hsl.s : hsv.s;
+	const saturation = roundPart$1(saturationSource * 100);
+	const lightness = roundPart$1(hsl.l * 100);
+	const hsvl = hsv.v * 100;
+	let colorName = "black";
+	if (lightness === 100 && saturation === 0) colorName = colorLabels.white;
+	else if (lightness === 0) colorName = colorLabels.black;
+	else if (saturation === 0) colorName = colorLabels.grey;
+	else if (hue < 15 || hue >= 345) colorName = colorLabels.red;
+	else if (hue >= 15 && hue < 45) colorName = hsvl > 80 && saturation > 80 ? colorLabels.orange : colorLabels.brown;
+	else if (hue >= 45 && hue < 75) {
+		const isGold = hue > 46 && hue < 54 && hsvl < 80 && saturation > 90;
+		const isOlive = hue >= 54 && hue < 75 && hsvl < 80;
+		colorName = isGold ? colorLabels.gold : colorLabels.yellow;
+		colorName = isOlive ? colorLabels.olive : colorName;
+	} else if (hue >= 75 && hue < 155) colorName = hsvl < 68 ? colorLabels.green : colorLabels.lime;
+	else if (hue >= 155 && hue < 175) colorName = colorLabels.teal;
+	else if (hue >= 175 && hue < 195) colorName = colorLabels.cyan;
+	else if (hue >= 195 && hue < 255) colorName = colorLabels.blue;
+	else if (hue >= 255 && hue < 270) colorName = colorLabels.violet;
+	else if (hue >= 270 && hue < 295) colorName = colorLabels.magenta;
+	else if (hue >= 295 && hue < 345) colorName = colorLabels.pink;
+	return colorName;
+};
 // src/ts/util/getColorLabel.ts
 /**
 * Returns the colour label of a color in the given color format.
 *
-* @param color the color to label
+* The component values are passed in, they are computed by the caller and
+* shared with the colour form inputs.
+*
 * @param format the color format
+* @param config the color format configuration
+* @param values the color component values
 * @returns the colour label
 */
-const getColorLabel = (color, format) => {
-	const config = colorFormats[format];
-	if (!config) return "";
-	const values = config.values(color);
+const getColorLabel = (format, config, values) => {
+	if (!config || !values) return "";
 	const parts = config.components.filter((c) => c.key !== "alpha").map((c) => {
 		return `${roundValue((values[c.source] ?? 0) * c.display, c.precision)}${c.unit || ""}`;
 	});
@@ -3844,20 +3901,6 @@ const getColorString = (color, format) => {
 		case "oklch": return color.toOklchString();
 		default: return color.toRgbCSS4String();
 	}
-};
-// src/ts/util/getHue.ts
-/**
-* Returns a normalized hue in degrees, in the `[0, 360)` range.
-*
-* The color space conversions may return a hue of `360` for the colors with a
-* `0` degrees hue, the value is wrapped around to keep it in range.
-*
-* @param h the normalized hue, in the `[0, 1]` range
-* @returns the hue in degrees
-*/
-const getHue = (h) => {
-	const degrees = roundValue(h * 360, 5);
-	return degrees >= 360 ? 0 : degrees;
 };
 // src/ts/util/isValidJSON.ts
 /**
@@ -4156,6 +4199,12 @@ const colorPickerDefaults = {
 	colorKeywords: false
 };
 const { roundPart, nonColors } = Color;
+const whiteGradient = "linear-gradient(rgb(255,255,255) 0%, rgb(255,255,255) 100%)";
+const hueGradient = `linear-gradient(
+      rgb(255,0,0) 0%, rgb(255,255,0) 16.67%,
+      rgb(0,255,0) 33.33%, rgb(0,255,255) 50%,
+      rgb(0,0,255) 66.67%, rgb(255,0,255) 83.33%,
+      rgb(255,0,0) 100%)`;
 const getColorPickerInstance = (element) => getInstance(element, colorPickerString);
 const initColorPicker = (element) => new ColorPicker(element);
 /**
@@ -4268,6 +4317,25 @@ var ColorPicker = class {
 	inputs;
 	controlKnobs;
 	visuals;
+	/**
+	* The cached size of the visual controls.
+	*
+	* The size is read on show, on resize and on drag start, the hot paths use
+	* the cached values, reading them forces a synchronous layout.
+	*/
+	visualSize = {
+		width: 0,
+		height: 0
+	};
+	/** The last applied backgrounds of the visual controls. */
+	visualBackgrounds = [];
+	/**
+	* The cached position of the dragged control.
+	*
+	* The position is read on drag start and refreshed on scroll, reading it on
+	* every pointer move forces a synchronous layout.
+	*/
+	dragPosition;
 	/**
 	* Returns a new `ColorPicker` instance. The target of this constructor
 	* must be an `HTMLInputElement`.
@@ -4400,62 +4468,39 @@ var ColorPicker = class {
 	}
 	/** Returns the colour appearance, usually the closest colour name for the current value. */
 	get appearance() {
-		const { colorLabels, hsl, hsv, format } = this;
-		const hue = roundPart(getHue(hsl.h));
-		const saturationSource = format === "hsl" ? hsl.s : hsv.s;
-		const saturation = roundPart(saturationSource * 100);
-		const lightness = roundPart(hsl.l * 100);
-		const hsvl = hsv.v * 100;
-		let colorName = "black";
-		if (lightness === 100 && saturation === 0) colorName = colorLabels.white;
-		else if (lightness === 0) colorName = colorLabels.black;
-		else if (saturation === 0) colorName = colorLabels.grey;
-		else if (hue < 15 || hue >= 345) colorName = colorLabels.red;
-		else if (hue >= 15 && hue < 45) colorName = hsvl > 80 && saturation > 80 ? colorLabels.orange : colorLabels.brown;
-		else if (hue >= 45 && hue < 75) {
-			const isGold = hue > 46 && hue < 54 && hsvl < 80 && saturation > 90;
-			const isOlive = hue >= 54 && hue < 75 && hsvl < 80;
-			colorName = isGold ? colorLabels.gold : colorLabels.yellow;
-			colorName = isOlive ? colorLabels.olive : colorName;
-		} else if (hue >= 75 && hue < 155) colorName = hsvl < 68 ? colorLabels.green : colorLabels.lime;
-		else if (hue >= 155 && hue < 175) colorName = colorLabels.teal;
-		else if (hue >= 175 && hue < 195) colorName = colorLabels.cyan;
-		else if (hue >= 195 && hue < 255) colorName = colorLabels.blue;
-		else if (hue >= 255 && hue < 270) colorName = colorLabels.violet;
-		else if (hue >= 270 && hue < 295) colorName = colorLabels.magenta;
-		else if (hue >= 295 && hue < 345) colorName = colorLabels.pink;
-		return colorName;
+		return getAppearance(this.colorLabels, this.hsv, this.hsl, this.format);
 	}
 	/** Updates `ColorPicker` visuals. */
 	updateVisuals() {
-		const { controlPositions, visuals } = this;
+		const { controlPositions, visuals, visualSize, visualBackgrounds } = this;
 		const [v1, v2, v3] = visuals;
-		const { offsetHeight } = v1;
+		const { height: offsetHeight } = visualSize;
 		const hue = controlPositions.c2y / offsetHeight;
-		const { r, g, b } = new Color({
+		const alpha = 1 - controlPositions.c3y / offsetHeight;
+		const roundA = roundPart(alpha * 100) / 100;
+		const hueColor = new Color({
 			h: hue * 360,
 			s: 100,
 			l: 50
-		}).toRgb();
-		const whiteGrad = "linear-gradient(rgb(255,255,255) 0%, rgb(255,255,255) 100%)";
-		const alpha = 1 - controlPositions.c3y / offsetHeight;
-		const roundA = roundPart(alpha * 100) / 100;
-		const fill = new Color({
-			h: hue * 360,
-			s: 100,
-			l: 50,
-			a: alpha
-		}).toRgbString();
-		const hueGradient = `linear-gradient(
-      rgb(255,0,0) 0%, rgb(255,255,0) 16.67%,
-      rgb(0,255,0) 33.33%, rgb(0,255,255) 50%,
-      rgb(0,0,255) 66.67%, rgb(255,0,255) 83.33%,
-      rgb(255,0,0) 100%)`;
-		setElementStyle(v1, { background: `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,${roundA}) 100%),
-      linear-gradient(to right, rgba(255,255,255,${roundA}) 0%, ${fill} 100%),
-      ${whiteGrad}` });
-		setElementStyle(v2, { background: hueGradient });
-		setElementStyle(v3, { background: `linear-gradient(rgba(${r},${g},${b},1) 0%,rgba(${r},${g},${b},0) 100%)` });
+		});
+		const { r, g, b } = hueColor.toRgb();
+		hueColor.setAlpha(alpha);
+		const fillBackground = `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,${roundA}) 100%),
+      linear-gradient(to right, rgba(255,255,255,${roundA}) 0%, ${hueColor.toRgbString()} 100%),
+      ${whiteGradient}`;
+		const alphaBackground = `linear-gradient(rgba(${r},${g},${b},1) 0%,rgba(${r},${g},${b},0) 100%)`;
+		if (visualBackgrounds[0] !== fillBackground) {
+			setElementStyle(v1, { background: fillBackground });
+			visualBackgrounds[0] = fillBackground;
+		}
+		if (visualBackgrounds[1] !== hueGradient) {
+			setElementStyle(v2, { background: hueGradient });
+			visualBackgrounds[1] = hueGradient;
+		}
+		if (visualBackgrounds[2] !== alphaBackground) {
+			setElementStyle(v3, { background: alphaBackground });
+			visualBackgrounds[2] = alphaBackground;
+		}
 	}
 	/**
 	* The `ColorPicker` *focusout* event listener when open.
@@ -4483,6 +4528,13 @@ var ColorPicker = class {
 	handleScroll = (e) => {
 		const { activeElement } = getDocument(this.input);
 		this.updateDropdownPosition();
+		if (this.dragElement) {
+			const rect = getBoundingClientRect(this.dragElement);
+			this.dragPosition = {
+				left: rect.left,
+				top: rect.top
+			};
+		}
 		if (["pointermove", "touchmove"].includes(e.type) && this.dragElement || activeElement && this.controlKnobs.includes(activeElement)) {
 			e.stopPropagation();
 			e.preventDefault();
@@ -4557,15 +4609,19 @@ var ColorPicker = class {
 	*/
 	pointerDown = (e) => {
 		if (e.button !== 0) return;
-		const { target, pageX, pageY } = e;
+		const { target, clientX, clientY } = e;
 		const { colorMenu, visuals, controlKnobs } = this;
 		const [v1, v2, v3] = visuals;
 		const [c1, c2, c3] = controlKnobs;
+		this.updateVisualSize();
 		const visual = controlKnobs.includes(target) ? target.previousElementSibling : target;
 		const visualRect = getBoundingClientRect(visual);
-		const html = getDocumentElement(v1);
-		const offsetX = pageX - html.scrollLeft - visualRect.left;
-		const offsetY = pageY - html.scrollTop - visualRect.top;
+		this.dragPosition = {
+			left: visualRect.left,
+			top: visualRect.top
+		};
+		const offsetX = clientX - visualRect.left;
+		const offsetY = clientY - visualRect.top;
 		if (target === v1 || target === c1) {
 			this.dragElement = visual;
 			this.changeControl1(offsetX, offsetY);
@@ -4598,6 +4654,7 @@ var ColorPicker = class {
 		const selection = doc.getSelection();
 		if (!this.dragElement && (!selection || !selection.toString().length) && !parent.contains(target)) this.hide(currentOpen);
 		this.dragElement = void 0;
+		this.dragPosition = void 0;
 	};
 	/**
 	* The `ColorPicker` *touchmove* / *mousemove* events listener for control knobs.
@@ -4607,12 +4664,11 @@ var ColorPicker = class {
 	pointerMove = (e) => {
 		const { dragElement, visuals } = this;
 		const [v1, v2, v3] = visuals;
-		const { pageX, pageY } = e;
+		const { clientX, clientY } = e;
 		if (!dragElement) return;
-		const controlRect = getBoundingClientRect(dragElement);
-		const win = getDocumentElement(v1);
-		const offsetX = pageX - win.scrollLeft - controlRect.left;
-		const offsetY = pageY - win.scrollTop - controlRect.top;
+		const controlRect = this.dragPosition ?? getBoundingClientRect(dragElement);
+		const offsetX = clientX - controlRect.left;
+		const offsetY = clientY - controlRect.top;
 		if (dragElement === v1) this.changeControl1(offsetX, offsetY);
 		if (dragElement === v2) this.changeControl2(offsetY);
 		if (dragElement === v3) this.changeAlpha(offsetY);
@@ -4631,8 +4687,9 @@ var ColorPicker = class {
 			"ArrowRight"
 		].includes(code)) return;
 		e.preventDefault();
-		const { controlKnobs, visuals } = this;
-		const { offsetWidth, offsetHeight } = visuals[0];
+		const { controlKnobs } = this;
+		this.updateVisualSize();
+		const { width: offsetWidth, height: offsetHeight } = this.visualSize;
 		const [c1, c2, c3] = controlKnobs;
 		const { activeElement } = getDocument(c1);
 		const currentKnob = controlKnobs.find((x) => x === activeElement);
@@ -4688,10 +4745,7 @@ var ColorPicker = class {
 				a
 			});
 			this.setControlPositions();
-			this.updateAppearance();
-			this.updateInputs();
-			this.updateControls();
-			this.updateVisuals();
+			this.updateColor();
 			if (activeElement === input && isNonColorValue) this.value = currentValue;
 		}
 	};
@@ -4705,8 +4759,8 @@ var ColorPicker = class {
 	*/
 	changeControl1(X, Y) {
 		let [offsetX, offsetY] = [0, 0];
-		const { controlPositions, visuals } = this;
-		const { offsetHeight, offsetWidth } = visuals[0];
+		const { controlPositions, visualSize } = this;
+		const { width: offsetWidth, height: offsetHeight } = visualSize;
 		if (X > offsetWidth) offsetX = offsetWidth;
 		else if (X >= 0) offsetX = X;
 		if (Y > offsetHeight) offsetY = offsetHeight;
@@ -4729,10 +4783,7 @@ var ColorPicker = class {
 		});
 		this.controlPositions.c1x = offsetX;
 		this.controlPositions.c1y = offsetY;
-		this.updateAppearance();
-		this.updateInputs();
-		this.updateControls();
-		this.updateVisuals();
+		this.updateColor();
 	}
 	/**
 	* Updates `ColorPicker` second control:
@@ -4742,8 +4793,8 @@ var ColorPicker = class {
 	* @param Y the Y offset
 	*/
 	changeControl2(Y) {
-		const { controlPositions, visuals } = this;
-		const { offsetHeight, offsetWidth } = visuals[0];
+		const { controlPositions, visualSize } = this;
+		const { width: offsetWidth, height: offsetHeight } = visualSize;
 		let offsetY = 0;
 		if (Y > offsetHeight) offsetY = offsetHeight;
 		else if (Y >= 0) offsetY = Y;
@@ -4764,10 +4815,7 @@ var ColorPicker = class {
 			a
 		});
 		this.controlPositions.c2y = offsetY;
-		this.updateAppearance();
-		this.updateInputs();
-		this.updateControls();
-		this.updateVisuals();
+		this.updateColor();
 	}
 	/**
 	* Updates `ColorPicker` last control,
@@ -4776,18 +4824,15 @@ var ColorPicker = class {
 	* @param Y
 	*/
 	changeAlpha(Y) {
-		const { visuals } = this;
-		const { offsetHeight } = visuals[0];
+		const { visualSize } = this;
+		const { height: offsetHeight } = visualSize;
 		let offsetY = 0;
 		if (Y > offsetHeight) offsetY = offsetHeight;
 		else if (Y >= 0) offsetY = Y;
 		const alpha = 1 - offsetY / offsetHeight;
 		this.color.setAlpha(alpha);
 		this.controlPositions.c3y = offsetY;
-		this.updateAppearance();
-		this.updateInputs();
-		this.updateControls();
-		this.updateVisuals();
+		this.updateColor();
 	}
 	/**
 	* Updates `ColorPicker` control positions on:
@@ -4796,11 +4841,8 @@ var ColorPicker = class {
 	*/
 	update = () => {
 		this.updateDropdownPosition();
-		this.updateAppearance();
 		this.setControlPositions();
-		this.updateInputs(true);
-		this.updateControls();
-		this.updateVisuals();
+		this.updateColor(true);
 	};
 	/** Updates the open dropdown position on *scroll* event. */
 	updateDropdownPosition() {
@@ -4823,10 +4865,23 @@ var ColorPicker = class {
 			addClass(dropdown, "bottom");
 		}
 	}
+	/**
+	* Refreshes the cached size of the visual controls.
+	*
+	* The size is read on show, on resize, on drag start and on keyboard input,
+	* reading it in the hot paths forces a synchronous layout.
+	*/
+	updateVisualSize() {
+		const { visuals, visualSize } = this;
+		const { offsetWidth, offsetHeight } = visuals[0];
+		visualSize.width = offsetWidth;
+		visualSize.height = offsetHeight;
+	}
 	/** Updates control knobs' positions. */
 	setControlPositions() {
-		const { visuals, color } = this;
-		const { offsetHeight, offsetWidth } = visuals[0];
+		const { color } = this;
+		this.updateVisualSize();
+		const { width: offsetWidth, height: offsetHeight } = this.visualSize;
 		const alpha = color.a;
 		const { h, s: saturation, v: lightness } = color.toHsv();
 		const hue = getHue(h) / 360;
@@ -4835,17 +4890,38 @@ var ColorPicker = class {
 		this.controlPositions.c2y = hue * offsetHeight;
 		this.controlPositions.c3y = (1 - alpha) * offsetHeight;
 	}
+	/**
+	* Updates the component after a colour or a control position change.
+	*
+	* The colour format values are computed once and shared by the appearance
+	* label and the colour form inputs, the conversions are expensive.
+	*
+	* @param {boolean=} isPrevented when `true`, the component original event is prevented
+	*/
+	updateColor(isPrevented) {
+		const { color, format } = this;
+		const config = colorFormats[format];
+		const values = config ? config.values(color) : void 0;
+		this.updateAppearance(values);
+		this.updateInputs(isPrevented, values);
+		this.updateControls();
+		this.updateVisuals();
+	}
 	/** Update the visual appearance label and control knob labels. */
-	updateAppearance() {
-		const { componentLabels, color, parent, hsv, hex, format, controlKnobs } = this;
+	updateAppearance(values) {
+		const { componentLabels, color, parent, format, controlKnobs } = this;
 		const { appearanceLabel, hexLabel, valueLabel } = componentLabels;
 		const [knob1, knob2, knob3] = controlKnobs;
-		const hue = roundPart(getHue(hsv.h));
+		const hsv = this.hsv;
+		const hsl = this.hsl;
+		const hex = this.hex;
 		const alpha = color.a;
+		const hue = roundPart(getHue(hsv.h));
 		const saturation = roundPart(hsv.s * 100);
 		const lightness = roundPart(hsv.v * 100);
-		const colorName = this.appearance;
-		const colorLabel = format === "hex" ? `${hexLabel} ${hex.split("").join(" ")}` : getColorLabel(color, format) || `${hexLabel} ${hex.split("").join(" ")}`;
+		const colorName = getAppearance(this.colorLabels, hsv, hsl, format);
+		const config = colorFormats[format];
+		const colorLabel = format === "hex" ? `${hexLabel} ${hex.split("").join(" ")}` : getColorLabel(format, config, values) || `${hexLabel} ${hex.split("").join(" ")}`;
 		if (format === "hwb") {
 			const { hwb } = this;
 			const whiteness = roundPart(hwb.w * 100);
@@ -4894,19 +4970,20 @@ var ColorPicker = class {
 	* Updates all color form inputs.
 	*
 	* @param isPrevented when `true`, the component original event is prevented
+	* @param values the color format values, computed by the caller
 	*/
-	updateInputs(isPrevented) {
+	updateInputs(isPrevented, values) {
 		const { value: oldColor, format, inputs, color } = this;
 		const [i1] = inputs;
 		const config = colorFormats[format];
 		const newColor = getColorString(color, format);
 		if (format === "hex") i1.value = this.hex;
 		else if (config) {
-			const values = config.values(color);
+			const source = values ?? config.values(color);
 			config.components.forEach((c, index) => {
 				const componentInput = inputs[index];
 				if (!componentInput) return;
-				componentInput.value = `${roundValue((values[c.source] ?? 0) * c.display, c.precision)}`;
+				componentInput.value = `${roundValue((source[c.source] ?? 0) * c.display, c.precision)}`;
 			});
 		}
 		this.value = newColor;

@@ -74,6 +74,25 @@ interface ColorNames {
   pink: string;
   [key: string]: string;
 }
+/**
+ * The component values of a color, keyed by the component source key.
+ *
+ * The keys overlap between color spaces, the values are always read from the
+ * accessor of the format in use.
+ */
+type ColorValues = {
+  r?: number;
+  g?: number;
+  b?: number;
+  h?: number;
+  s?: number;
+  l?: number;
+  v?: number;
+  w?: number;
+  c?: number;
+  a?: number;
+  alpha?: number;
+};
 declare const getColorPickerInstance: (element: Element) => ColorPicker | null;
 declare const initColorPicker: (element: Element) => ColorPicker;
 /**
@@ -119,6 +138,22 @@ export default class ColorPicker {
   inputs: HTMLInputElement[];
   controlKnobs: HTMLElement[];
   visuals: HTMLElement[];
+  /**
+   * The cached size of the visual controls.
+   *
+   * The size is read on show, on resize and on drag start, the hot paths use
+   * the cached values, reading them forces a synchronous layout.
+   */
+  private visualSize;
+  /** The last applied backgrounds of the visual controls. */
+  private visualBackgrounds;
+  /**
+   * The cached position of the dragged control.
+   *
+   * The position is read on drag start and refreshed on scroll, reading it on
+   * every pointer move forces a synchronous layout.
+   */
+  private dragPosition;
   /**
    * Returns a new `ColorPicker` instance. The target of this constructor
    * must be an `HTMLInputElement`.
@@ -269,18 +304,35 @@ export default class ColorPicker {
   update: () => void;
   /** Updates the open dropdown position on *scroll* event. */
   updateDropdownPosition(): void;
+  /**
+   * Refreshes the cached size of the visual controls.
+   *
+   * The size is read on show, on resize, on drag start and on keyboard input,
+   * reading it in the hot paths forces a synchronous layout.
+   */
+  updateVisualSize(): void;
   /** Updates control knobs' positions. */
   setControlPositions(): void;
+  /**
+   * Updates the component after a colour or a control position change.
+   *
+   * The colour format values are computed once and shared by the appearance
+   * label and the colour form inputs, the conversions are expensive.
+   *
+   * @param {boolean=} isPrevented when `true`, the component original event is prevented
+   */
+  updateColor(isPrevented?: boolean): void;
   /** Update the visual appearance label and control knob labels. */
-  updateAppearance(): void;
+  updateAppearance(values?: ColorValues): void;
   /** Updates the control knobs actual positions. */
   updateControls(): void;
   /**
    * Updates all color form inputs.
    *
    * @param isPrevented when `true`, the component original event is prevented
+   * @param values the color format values, computed by the caller
    */
-  updateInputs(isPrevented?: boolean): void;
+  updateInputs(isPrevented?: boolean, values?: ColorValues): void;
   /**
    * Toggle the `ColorPicker` dropdown visibility.
    *

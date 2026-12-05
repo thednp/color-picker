@@ -23,6 +23,9 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The `CHANGELOG.md` and the `llms.txt` files.
 - The demo showcases the nine color spaces, with linked pickers, live value
   readouts and copy to clipboard buttons.
+- The `updateColor()` method updates the component after a colour change, it
+  computes the colour format values once and shares them with the appearance
+  label and the colour form.
 
 ### Changed
 
@@ -44,6 +47,14 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
   `ColorPicker.ColorPalette` static member.
 - The publish pipeline does not update the dependencies anymore, the
   published bundles are the ones the CI tested.
+- The drag interaction is about **80% faster**, the forced synchronous layouts
+  are gone from the pointer move path. The size of the visual controls is
+  cached and refreshed on show, on resize and on drag start, the position of
+  the dragged control is cached and refreshed on drag start and on scroll, and
+  the visual styles are only written when they change.
+- The colour format values are computed once per update, the conversions are
+  shared by the appearance label, the colour form and the serialised value,
+  and the HSV and the HSL components are converted once per update too.
 
 ### Deprecated
 

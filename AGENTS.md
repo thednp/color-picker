@@ -78,6 +78,11 @@ standalone Vite or `vite-plugin-dts` commands into new work.
   reviewed change or approved API change requires it.
 - The stylesheets are plain CSS, the native nesting is lowered by the Lightning
   CSS pipeline of Vite+ at build time. Do not reintroduce Sass.
+- The pointer move path must not read the layout, the `offsetWidth`, the
+  `offsetHeight`, the `getBoundingClientRect` and the scroll offsets force a
+  synchronous layout. The size of the visual controls is cached and refreshed
+  on show, on resize and on drag start, the position of the dragged control is
+  cached and refreshed on drag start and on scroll.
 - Add or update JSDoc for public API changes. Update `README.md`,
   `CHANGELOG.md`, `llms.txt` and the `docs/` demo when consumer-facing behavior
   or usage changes.
