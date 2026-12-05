@@ -26,6 +26,12 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The `updateColor()` method updates the component after a colour change, it
   computes the colour format values once and shares them with the appearance
   label and the colour form.
+- The `wiki/` folder, the documentation pages live in the repository now, the
+  GitHub wiki is gone. The pages are the quickstart, the API guide, the
+  browser usage, the module notes and the development guide, they are
+  published with the package.
+- The `ColorPalette` class is documented in the usage guide, its constructor
+  arguments, its properties and its usage as the `colorPresets` option.
 
 ### Changed
 
@@ -55,6 +61,12 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The colour format values are computed once per update, the conversions are
   shared by the appearance label, the colour form and the serialised value,
   and the HSV and the HSL components are converted once per update too.
+- The sources use named exports, every module of the `src/ts` folder exports
+  its bindings by name, only the entry point keeps the default export. The
+  published package surface is unchanged, `import ColorPicker from
+  "@thednp/color-picker"` is still the way to go.
+- The `README.md`, the `llms.txt` and the `AGENTS.md` files link the wiki
+  pages of the repository, the GitHub wiki links are gone.
 
 ### Deprecated
 
@@ -68,6 +80,9 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The `sass`, the `stylelint-config-standard-scss` and the `stylelint-scss`
   development dependencies.
 - The `color-picker.scss` and the `color-picker.rtl.scss` sources.
+- The CommonJS bundle and the `require` export condition, the component
+  enhances the DOM and it is browser only. The published files are the IIFE
+  bundle, the ESM bundle, the type declarations and the stylesheets.
 
 ### Fixed
 

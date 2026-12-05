@@ -23,36 +23,36 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Plain CSS sources with minimal style required
 - Vitest tested
 - Right To Left Languages Supported
-- light footprint, `22kb` for the minified and gZipped IIFE bundle, `31kb` for the ESM and the CommonJS bundles, `2kb` for the minified stylesheet
+- light footprint, `22kb` for the minified and gZipped IIFE bundle, `31kb` for the ESM bundle, `2kb` for the minified stylesheet
 
 ## Install
-
-```bash
-pnpm install @thednp/color-picker
-```
-
-```bash
-yarn add @thednp/color-picker
-```
 
 ```bash
 npm install @thednp/color-picker
 ```
 
 ```bash
-deno add npm:@thednp/color-picker@latest
+pnpm add @thednp/color-picker
+```
+
+```bash
+bun add @thednp/color-picker
+```
+
+```bash
+vp add @thednp/color-picker
 ```
 
 ## Wiki
 
 For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 
-- [Home](https://github.com/thednp/color-picker/wiki) - the **ColorPicker** wiki home.
-- [NPM](https://github.com/thednp/color-picker/wiki/NPM) - quick installation guide.
-- [CDN Link](https://github.com/thednp/color-picker/wiki/CDN) - quick implementation guide.
-- [Usage](https://github.com/thednp/color-picker/wiki/Usage) - an in-depth browser usage.
-- [ES6+](https://github.com/thednp/color-picker/wiki/ES6) - your usual quick ES6+ guide.
-- [Node.js](https://github.com/thednp/color-picker/wiki/Node.js) - is this a thing?
+- [Home](wiki/README.md) - the **ColorPicker** wiki home.
+- [Quickstart](wiki/QUICKSTART.md) - the installation and the CDN guide.
+- [Usage](wiki/USAGE.md) - the API guide, the options, the getters and the methods.
+- [Browser Usage](wiki/BROWSER.md) - the markup, the assets and the DATA API.
+- [Modules](wiki/MODULES.md) - the ES module imports and the tree shaking notes.
+- [Development](wiki/DEVELOPMENT.md) - the local setup, the tests and the build.
 
 ## Documentation
 
@@ -63,7 +63,7 @@ For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 
 ## Browser Usage
 
-Download the [latest package](https://github.com/thednp/color-picker/archive/main.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
+Download the [latest package](https://github.com/thednp/color-picker/archive/refs/heads/main.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
 Link the required CSS in your document `<head>` tag
 
 ```html
@@ -103,7 +103,7 @@ To use the DATA-API, you can provide for instance the `data-format="hex"`, and o
 </div>
 ```
 
-The `data-function="color-picker"` attribute is useful for mass initialization, [check this usage section of the wiki](https://github.com/thednp/color-picker/wiki/Usage#initialize-multiple-targets).
+The `data-function="color-picker"` attribute is useful for mass initialization, [check the browser usage guide](wiki/BROWSER.md#initialize-multiple-targets).
 
 ## Color Formats
 
@@ -133,7 +133,7 @@ myPicker.hsl; // { h: 0, s: 1, l: 0.5, a: 1 }
 myPicker.oklch; // { l: 0.62796, c: 0.25768, h: 29.23391, alpha: 1 }
 ```
 
-The `rgb`, `hsl`, `hwb` and `hsv` getters return the values in the `[0, 1]` range, the `lab` and the `lch` getters return the lightness in the `[0, 100]` range, the `oklab` and the `oklch` getters return the lightness in the `[0, 1]` range, the hues are always in degrees.
+The `rgb` getter returns the red, green and blue channels in the `[0, 255]` range, the `hsl`, `hwb` and `hsv` getters return the hue, the saturation and the value in the `[0, 1]` range, the `lab` and the `lch` getters return the lightness in the `[0, 100]` range, the `oklab` and the `oklch` getters return the lightness in the `[0, 1]` range. The hue of the `hsl`, the `hwb` and the `hsv` getters is a fraction of a turn, the hue of the `lch` and the `oklch` getters is in degrees.
 
 ## Stylesheets
 

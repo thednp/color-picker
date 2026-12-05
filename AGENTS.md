@@ -21,6 +21,8 @@ input, right-to-left languages and a DATA API for declarative configuration.
 - `src/ts/interface/`: public option, label and color name types.
 - `src/ts/util/`: DOM helpers for the menu, controls, form and markup.
 - `src/css/`: plain CSS sources; `color-picker.css` and `color-picker.rtl.css`.
+- `wiki/`: the documentation pages; the quickstart, the API guide, the browser
+  usage, the module notes and the development guide.
 - `test/color-picker.test.ts`: browser suite for the `ColorPicker` class.
 - `test/color-palette.test.ts`: browser suite for the `ColorPalette` class.
 - `test/fixtures/`: markup, locale and interaction helpers used by the tests.
@@ -64,12 +66,17 @@ standalone Vite or `vite-plugin-dts` commands into new work.
 - Keep relative source imports consistent with existing files. Tests may use the
   `~` alias for `src`.
 - Keep DOM helpers small and focused in `src/ts/util/`, not in the public class.
+- Every module in `src/ts` exports its bindings by name; only
+  `src/ts/index.ts` keeps a default export, it is the published package
+  surface. Import the entry point as a type with `import type ColorPicker from
+  ".."` in the utilities, the type only imports keep the module graph acyclic.
 - Preserve the public `ColorPicker` and `ColorPalette` constructors, exports,
   method signatures and DATA API behavior unless a specification explicitly
   approves a breaking change.
 - The published package surface must keep its file names: `dist/js/color-picker.js`
-  (IIFE), `dist/js/color-picker.mjs` (ESM), `dist/js/color-picker.cjs` (CJS),
-  `dist/js/color-picker.d.ts` (types) and the CSS output in `dist/css`.
+  (IIFE), `dist/js/color-picker.mjs` (ESM), `dist/js/color-picker.d.ts` (types)
+  and the CSS output in `dist/css`. There is no CommonJS build, the component
+  enhances the DOM and it is browser only.
 - The published bundles inline `@thednp/color` and `@thednp/shorty`; the
   declarations keep referencing those packages so consumer types stay shared.
 - Keep the component accessible: preserve WAI-ARIA attributes, keyboard and
@@ -84,8 +91,8 @@ standalone Vite or `vite-plugin-dts` commands into new work.
   on show, on resize and on drag start, the position of the dragged control is
   cached and refreshed on drag start and on scroll.
 - Add or update JSDoc for public API changes. Update `README.md`,
-  `CHANGELOG.md`, `llms.txt` and the `docs/` demo when consumer-facing behavior
-  or usage changes.
+  `CHANGELOG.md`, `llms.txt`, the `wiki/` pages and the `docs/` demo when
+  consumer-facing behavior or usage changes.
 
 ## Testing
 

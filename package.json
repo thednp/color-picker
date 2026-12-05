@@ -25,6 +25,7 @@
   "source": "./src/ts/index.ts",
   "files": [
     "dist",
+    "wiki",
     "LICENSE",
     "README.md",
     "AGENTS.md",

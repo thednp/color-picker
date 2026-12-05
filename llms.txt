@@ -16,12 +16,17 @@ is not a CSS color function.
 
 ## Documentation
 
+- [Wiki](wiki/README.md): The in depth usage guide, the wiki home.
+- [Quickstart](wiki/QUICKSTART.md): Installation, CDN links and the package exports.
+- [Usage](wiki/USAGE.md): The API guide, the options, the getters, the methods and the `ColorPalette` class.
+- [Browser Usage](wiki/BROWSER.md): The markup, the assets, the DATA API and the events.
+- [Modules](wiki/MODULES.md): The ES module imports and the tree shaking notes.
+- [Development](wiki/DEVELOPMENT.md): The local setup, the tests and the build.
 - [README](README.md): Installation, browser usage, the color formats and the getters.
 - [Agent guide](AGENTS.md): Architecture, commands, conventions, testing, and contribution boundaries.
 - [Changelog](CHANGELOG.md): Release history using Keep a Changelog structure.
 - [License](LICENSE): MIT license.
 - [Package manifest](package.json): Package exports, scripts, and development dependencies.
-- [Wiki](https://github.com/thednp/color-picker/wiki): The in depth usage guide.
 - [Demo](https://thednp.github.io/color-picker): The hosted demo site.
 - [Vite+ guide](https://viteplus.dev/guide/): Official documentation for the development toolchain.
 
@@ -32,6 +37,7 @@ is not a CSS color function.
 - [Interfaces](src/ts/interface/): The option, the label, the color format and the color value types.
 - [Utilities](src/ts/util/): The DOM helpers, the color format table, the serialization and the labels.
 - [Stylesheets](src/css/): The plain CSS sources, the base and the right-to-left variants.
+- [Wiki](wiki/): The documentation pages, the quickstart, the API guide and the browser usage.
 - [Tests](test/color-picker.test.ts): The browser suite for the `ColorPicker` class.
 - [Palette tests](test/color-palette.test.ts): The browser suite for the `ColorPalette` class.
 - [Fixtures](test/fixtures/): The markup, the locale and the interaction helpers used by the tests.
