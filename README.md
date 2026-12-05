@@ -143,7 +143,7 @@ The compiled stylesheets are published in the `dist/css` folder, the plain CSS s
 <link rel="stylesheet" href="@thednp/color-picker/dist/css/color-picker.css" />
 ```
 
-The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths resolve to the compiled CSS, they are deprecated and will be removed in 4.0.0.
+The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to the compiled stylesheets.
 
 ```html
 <link rel="stylesheet" href="@thednp/color-picker/color-picker.css" />

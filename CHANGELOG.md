@@ -68,11 +68,6 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The `README.md`, the `llms.txt` and the `AGENTS.md` files link the wiki
   pages of the repository, the GitHub wiki links are gone.
 
-### Deprecated
-
-- The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths
-  resolve to the compiled CSS, they will be removed in 4.0.0.
-
 ### Removed
 
 - The CSS source maps, the stylesheets are bundled and lowered by the
@@ -80,6 +75,8 @@ output of the `rgb` and the `hsl` formats changed, this is a breaking change.
 - The `sass`, the `stylelint-config-standard-scss` and the `stylelint-scss`
   development dependencies.
 - The `color-picker.scss` and the `color-picker.rtl.scss` sources.
+- The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths, the
+  package exposes the plain CSS paths only.
 - The CommonJS bundle and the `require` export condition, the component
   enhances the DOM and it is browser only. The published files are the IIFE
   bundle, the ESM bundle, the type declarations and the stylesheets.

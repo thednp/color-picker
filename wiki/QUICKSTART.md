@@ -89,5 +89,5 @@ const myPicker = new ColorPicker("#myPicker");
 | `@thednp/color-picker/color-picker.css`     | `dist/css/color-picker.css`     |
 | `@thednp/color-picker/color-picker.rtl.css` | `dist/css/color-picker.rtl.css` |
 
-The `./color-picker.scss` and the `./color-picker.rtl.scss` export paths resolve
-to the compiled CSS, they are deprecated and will be removed in 4.0.0.
+The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to
+the compiled stylesheets.
