@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   imports the base stylesheet with `@import`.
 - The build guard script is gone, `vp pack` builds the published files and the
   `build` script of the `package.json` runs it directly.
+- The `@thednp/color` dependency was updated to v2.0.2 and the `@thednp/shorty`
+  dependency to v2.1.1.
+- The ESM bundle and the declarations no longer carry the license banner, the
+  IIFE bundle keeps its one line banner.
 
 ## [3.0.0] - 2026-12-05
 

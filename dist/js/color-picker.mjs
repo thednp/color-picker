@@ -1,14 +1,4 @@
-/*!
-* ColorPicker v3.0.1 (https://thednp.github.io/color-picker)
-* Copyright 2022-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
-*/
-// node_modules/.pnpm/@thednp+shorty@2.1.0/node_modules/@thednp/shorty/dist/index.mjs
-/*!
-* @thednp/shorty ESM v2.1.0 (https://github.com/thednp/shorty)
-* Copyright 2026 © thednp
-* Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
-*/
+// node_modules/.pnpm/@thednp+shorty@2.1.2/node_modules/@thednp/shorty/dist/index.mjs
 /**
 * A global namespace for aria-description.
 */
@@ -325,7 +315,7 @@ const createElementNS = (ns, param) => {
 */
 const isElement = (element) => isNode(element) && element.nodeType === 1;
 /** Internal store for component instances, grouped by component name. */
-const componentData = new Map();
+const componentData = /* @__PURE__ */ new Map();
 /**
 * A store for web component instances.
 *
@@ -344,7 +334,7 @@ const Data = {
 		if (!isElement(element)) return;
 		let instanceMap = componentData.get(component);
 		if (!instanceMap) {
-			instanceMap = new Map();
+			instanceMap = /* @__PURE__ */ new Map();
 			componentData.set(component, instanceMap);
 		}
 		instanceMap.set(element, instance);
@@ -392,7 +382,7 @@ const Data = {
 */
 const dispatchEvent = (element, event) => element.dispatchEvent(event);
 /** Cache of normalized CSS property names. */
-const propertyCache = new Map();
+const propertyCache = /* @__PURE__ */ new Map();
 /**
 * Normalizes a CSS property name to its computed style key.
 *
@@ -528,9 +518,6 @@ const setElementStyle = (element, styles) => {
 * @returns the query result
 */
 const isMap = (obj) => isObject(obj) && obj.constructor.name === "Map";
-// @license test  comment
-/* @license comment */
-/* test @license comment */
 /**
 * Shortcut for `String.toUpperCase()`.
 *
@@ -599,7 +586,7 @@ const getWindow = (node) => {
 };
 let elementUID = 0;
 let elementMapUID = 0;
-const elementIDMap = new Map();
+const elementIDMap = /* @__PURE__ */ new Map();
 /**
 * Returns a unique identifier for popover, tooltip, scrollspy.
 *
@@ -611,7 +598,7 @@ const getUID = (element, key) => {
 	let result = key ? elementUID : elementMapUID;
 	if (key) {
 		const elID = getUID(element);
-		const elMap = elementIDMap.get(elID) || new Map();
+		const elMap = elementIDMap.get(elID) || /* @__PURE__ */ new Map();
 		if (!elementIDMap.has(elID)) elementIDMap.set(elID, elMap);
 		if (isMap(elMap) && !elMap.has(key)) {
 			elMap.set(key, result);
@@ -671,12 +658,7 @@ const querySelector = (selector, parent) => {
 	if (isElement(selector)) return selector;
 	return (isNode(parent) ? parent : getDocument()).querySelector(selector);
 };
-// node_modules/.pnpm/@thednp+color@2.0.1/node_modules/@thednp/color/dist/index.mjs
-/*!
-* Color ESM v2.0.1 (http://github.com/thednp/color)
-* Copyright 2022-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
-*/
+// node_modules/.pnpm/@thednp+color@2.0.2/node_modules/@thednp/color/dist/index.mjs
 /**
 * A list of explicit default non-color values.
 */
@@ -1461,20 +1443,18 @@ const START_MATCH = "(?:[\\s|\\(\\s|\\s\\(\\s]+)?";
 const END_MATCH = "(?:[\\s|\\)\\s]+)?";
 /** Legacy comma, pipe, or whitespace separator. */
 const SEP = "(?:[,|\\s]+)";
+/** Optional legacy separator, including a CSS4 alpha slash. */
+const SEP2 = "(?:[,|\\/\\s]*)?";
 /** Parentheses and commas are optional; whitespace may replace separators. */
-const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})(?:[,|\\/\\s]*)?(${CSS_UNIT})?${END_MATCH}`;
-/** CSS Color 4 number-or-percentage pattern. */
-const CSS_COLOR_NUMBER = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)%?`;
-/** CSS Color 4 number-or-angle pattern. */
-const CSS_COLOR_ANGLE = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:${ANGLES})?`;
-/** Three whitespace-separated components with optional CSS Color 4 alpha. */
-const OKLAB_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
-/** OKLCH arguments; the hue accepts an angle unit. */
-const OKLCH_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_ANGLE})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
-/** Three whitespace-separated CIE Lab components with optional alpha. */
-const LAB_ARGUMENTS = OKLAB_ARGUMENTS;
-/** CIE LCH arguments; the hue accepts an angle unit. */
-const LCH_ARGUMENTS = OKLCH_ARGUMENTS;
+const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** Permissive CIE Lab / OKLab arguments; parens, commas, and alpha separator are optional. */
+const LAB_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** Permissive CIE LCH / OKLCH arguments; the hue accepts an angle unit. */
+const LCH_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_ANGLE})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** OKLab arguments share the permissive Lab pattern. */
+const OKLAB_ARGUMENTS = LAB_ARGUMENTS;
+/** OKLCH arguments share the permissive LCH pattern. */
+const OKLCH_ARGUMENTS = LCH_ARGUMENTS;
 /** Named regular expressions used by the public parser and color utilities. */
 const matchers = {
 	/** Generic CSS unit matcher. */
@@ -1507,14 +1487,14 @@ const matchers = {
 	hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
 	/** Eight-digit hexadecimal matcher. */
 	hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
-	/** CSS Color 4 CIE Lab matcher. */
-	lab: new RegExp(`^lab\\(${LAB_ARGUMENTS}\\)`),
-	/** CSS Color 4 CIE LCH matcher. */
-	lch: new RegExp(`^lch\\(${LCH_ARGUMENTS}\\)`),
-	/** CSS Color 4 OKLab matcher. */
-	oklab: new RegExp(`oklab\\(${OKLAB_ARGUMENTS}\\)`),
-	/** CSS Color 4 OKLCH matcher. */
-	oklch: new RegExp(`oklch\\(${OKLCH_ARGUMENTS}\\)`)
+	/** Permissive CSS Color 4 CIE Lab matcher. */
+	lab: new RegExp(`^lab${LAB_ARGUMENTS}`),
+	/** Permissive CSS Color 4 CIE LCH matcher. */
+	lch: new RegExp(`^lch${LCH_ARGUMENTS}`),
+	/** Permissive CSS Color 4 OKLab matcher. */
+	oklab: new RegExp(`^oklab${OKLAB_ARGUMENTS}`),
+	/** Permissive CSS Color 4 OKLCH matcher. */
+	oklch: new RegExp(`^oklch${OKLCH_ARGUMENTS}`)
 };
 /**
 * Checks whether text is a supported CSS non-color keyword.
@@ -2757,7 +2737,7 @@ const roundTo = (value, decimals = 5) => {
 	const factor = 10 ** decimals;
 	return Math.round((value + Number.EPSILON) * factor) / factor;
 };
-var version$1 = "2.0.1";
+var version$1 = "2.0.2";
 /**
 * A mutable color value with parsing, conversion, formatting, and manipulation
 * methods.
@@ -3837,6 +3817,7 @@ const getAppearance = (colorLabels, hsv, hsl, format) => {
 	const lightness = roundPart$1(hsl.l * 100);
 	const hsvl = hsv.v * 100;
 	let colorName = "black";
+	/* istanbul ignore else */
 	if (lightness === 100 && saturation === 0) colorName = colorLabels.white;
 	else if (lightness === 0) colorName = colorLabels.black;
 	else if (saturation === 0) colorName = colorLabels.grey;
@@ -3910,6 +3891,7 @@ const getColorString = (color, format) => {
 * @returns the query result
 */
 const isValidJSON = (str) => {
+	/* istanbul ignore next */
 	if (!isString(str)) return false;
 	try {
 		JSON.parse(str);
@@ -4151,12 +4133,14 @@ const setMarkup = (self) => {
 	pickerDropdown.append(colorControls, colorForm);
 	input.before(pickerBtn);
 	parent.append(pickerDropdown);
+	/* istanbul ignore else */
 	if (colorKeywords || colorPresets) {
 		const presetsDropdown = createElement({
 			tagName: "div",
 			className: "color-dropdown scrollable menu"
 		});
 		if (colorPresets) presetsDropdown.append(getColorMenu(self, colorPresets, "color-options"));
+		/* istanbul ignore else */
 		if (colorKeywords && colorKeywords.length) presetsDropdown.append(getColorMenu(self, colorKeywords, "color-defaults"));
 		const presetsBtn = createElement({
 			tagName: "button",
@@ -4182,6 +4166,7 @@ const setMarkup = (self) => {
 		}), presetsIcon);
 		parent.append(presetsBtn, presetsDropdown);
 	}
+	/* istanbul ignore else */
 	if (colorKeywords && nonColors.includes(colorValue)) self.value = colorValue;
 	setAttribute(input, tabindex, "-1");
 };
@@ -4215,6 +4200,7 @@ const toggleEvents = (self, action) => {
 	const { input, pickerToggle, menuToggle } = self;
 	fn(input, focusinEvent, self.showPicker);
 	fn(pickerToggle, mouseclickEvent, self.togglePicker);
+	/* istanbul ignore else */
 	if (menuToggle) fn(menuToggle, mouseclickEvent, self.toggleMenu);
 };
 /**
@@ -4230,6 +4216,7 @@ const toggleEventsOnShown = (self, action) => {
 	fn(win, scrollEvent, self.handleScroll);
 	fn(win, resizeEvent, self.update);
 	[input, ...self.inputs].forEach((x) => fn(x, changeEvent, self.changeHandler));
+	/* istanbul ignore else */
 	if (colorMenu) {
 		fn(colorMenu, mouseclickEvent, self.menuClickHandler);
 		fn(colorMenu, keydownEvent, self.menuKeyHandler);
@@ -4249,6 +4236,7 @@ const firePickerChange = (self) => {
 * Hides a visible dropdown.
 */
 const removePosition = (element) => {
+	/* istanbul ignore else */
 	if (element) ["bottom", "top"].forEach((x) => removeClass(element, x));
 };
 /**
@@ -4260,7 +4248,9 @@ const showDropdown = (self, dropdown) => {
 	const openDropdown = isPicker ? colorMenu : colorPicker;
 	const activeBtn = isPicker ? menuToggle : pickerToggle;
 	const nextBtn = !isPicker ? menuToggle : pickerToggle;
+	/* istanbul ignore else */
 	if (!hasClass(parent, "open")) addClass(parent, "open");
+	/* istanbul ignore else */
 	if (openDropdown) {
 		removeClass(openDropdown, "show");
 		removePosition(openDropdown);
@@ -4274,9 +4264,11 @@ const showDropdown = (self, dropdown) => {
 		self.updateDropdownPosition();
 		self.isOpen = true;
 		setAttribute(self.input, tabindex, "0");
+		/* istanbul ignore else */
 		if (menuToggle) setAttribute(menuToggle, tabindex, "0");
 	}
 	setAttribute(nextBtn, ariaExpanded, "true");
+	/* istanbul ignore else */
 	if (activeBtn) setAttribute(activeBtn, ariaExpanded, "false");
 };
 /**
@@ -4367,6 +4359,7 @@ var ColorPicker = class {
 		this.colorPresets = false;
 		const { format, componentLabels, colorLabels, colorKeywords, colorPresets } = normalizeOptions(input, colorPickerDefaults, config || {});
 		let translatedColorLabels = colorNames;
+		/* istanbul ignore else */
 		if (isArray(colorLabels) && colorLabels.length === 17) translatedColorLabels = colorLabels;
 		else if (isString(colorLabels) && colorLabels.split(",").length === 17) translatedColorLabels = colorLabels.split(",");
 		ObjectAssign(this.colorLabels, ObjectFromEntries(translatedColorLabels.map((c, i) => [colorNames[i], c])));
@@ -4489,14 +4482,17 @@ var ColorPicker = class {
       linear-gradient(to right, rgba(255,255,255,${roundA}) 0%, ${hueColor.toRgbString()} 100%),
       ${whiteGradient}`;
 		const alphaBackground = `linear-gradient(rgba(${r},${g},${b},1) 0%,rgba(${r},${g},${b},0) 100%)`;
+		/* istanbul ignore else */
 		if (visualBackgrounds[0] !== fillBackground) {
 			setElementStyle(v1, { background: fillBackground });
 			visualBackgrounds[0] = fillBackground;
 		}
+		/* istanbul ignore else */
 		if (visualBackgrounds[1] !== hueGradient) {
 			setElementStyle(v2, { background: hueGradient });
 			visualBackgrounds[1] = hueGradient;
 		}
+		/* istanbul ignore else */
 		if (visualBackgrounds[2] !== alphaBackground) {
 			setElementStyle(v3, { background: alphaBackground });
 			visualBackgrounds[2] = alphaBackground;
@@ -4518,6 +4514,7 @@ var ColorPicker = class {
 	* @this {ColorPicker}
 	*/
 	handleDismiss = ({ code }) => {
+		/* istanbul ignore else */
 		if (this.isOpen && code === "Escape") this.hide();
 	};
 	/**
@@ -4535,6 +4532,7 @@ var ColorPicker = class {
 				top: rect.top
 			};
 		}
+		/* istanbul ignore next */
 		if (["pointermove", "touchmove"].includes(e.type) && this.dragElement || activeElement && this.controlKnobs.includes(activeElement)) {
 			e.stopPropagation();
 			e.preventDefault();
@@ -4549,7 +4547,7 @@ var ColorPicker = class {
 		const { target, code } = e;
 		const { previousElementSibling, nextElementSibling, parentElement } = target;
 		const isColorOptionsMenu = parentElement && hasClass(parentElement, "color-options");
-		const allSiblings = parentElement ? [...parentElement.children] : [];
+		const allSiblings = parentElement ? [...parentElement.children] : /* istanbul ignore next */ [];
 		const columnsCount = isColorOptionsMenu && Number(getElementStyle(parentElement, "--grid-fit"));
 		const currentIndex = allSiblings.indexOf(target);
 		const previousElement = currentIndex > -1 && columnsCount && allSiblings[currentIndex - columnsCount];
@@ -4577,12 +4575,13 @@ var ColorPicker = class {
 	menuClickHandler = (e) => {
 		const { target } = e;
 		const { colorMenu } = this;
-		const newOption = (getAttribute(target, "data-value") || "").trim();
+		const newOption = (getAttribute(target, "data-value") || /* istanbul ignore next */ "").trim();
+		/* istanbul ignore next */
 		if (!newOption.length) return;
 		const currentActive = querySelector("li.active", colorMenu);
 		let newColor = newOption;
 		newColor = nonColors.includes(newColor) ? "white" : newColor;
-		newColor = newColor === "transparent" ? "rgba(0,0,0,0)" : newColor;
+		newColor = newColor === "transparent" ? /* istanbul ignore next */ "rgba(0,0,0,0)" : newColor;
 		const { r, g, b, a } = new Color(newColor);
 		ObjectAssign(this.color, {
 			r,
@@ -4591,7 +4590,9 @@ var ColorPicker = class {
 			a
 		});
 		this.update();
+		/* istanbul ignore else */
 		if (currentActive !== target) {
+			/* istanbul ignore else */
 			if (currentActive) {
 				removeClass(currentActive, "active");
 				removeAttribute(currentActive, ariaSelected);
@@ -4608,6 +4609,7 @@ var ColorPicker = class {
 	* @param e
 	*/
 	pointerDown = (e) => {
+		/* istanbul ignore next */
 		if (e.button !== 0) return;
 		const { target, clientX, clientY } = e;
 		const { colorMenu, visuals, controlKnobs } = this;
@@ -4622,6 +4624,7 @@ var ColorPicker = class {
 		};
 		const offsetX = clientX - visualRect.left;
 		const offsetY = clientY - visualRect.top;
+		/* istanbul ignore else */
 		if (target === v1 || target === c1) {
 			this.dragElement = visual;
 			this.changeControl1(offsetX, offsetY);
@@ -4632,8 +4635,10 @@ var ColorPicker = class {
 			this.dragElement = visual;
 			this.changeAlpha(offsetY);
 		}
+		/* istanbul ignore else */
 		if (colorMenu) {
 			const currentActive = querySelector("li.active", colorMenu);
+			/* istanbul ignore if */
 			if (currentActive) {
 				removeClass(currentActive, "active");
 				removeAttribute(currentActive, ariaSelected);
@@ -4694,11 +4699,14 @@ var ColorPicker = class {
 		const { activeElement } = getDocument(c1);
 		const currentKnob = controlKnobs.find((x) => x === activeElement);
 		const yRatio = offsetHeight / 360;
+		/* istanbul ignore else */
 		if (currentKnob) {
 			let offsetX = 0;
 			let offsetY = 0;
+			/* istanbul ignore else */
 			if (target === c1) {
 				const xRatio = offsetWidth / 100;
+				/* istanbul ignore else */
 				if (["ArrowLeft", "ArrowRight"].includes(code)) this.controlPositions.c1x += code === "ArrowRight" ? xRatio : -xRatio;
 				else if (["ArrowUp", "ArrowDown"].includes(code)) this.controlPositions.c1y += code === "ArrowDown" ? yRatio : -yRatio;
 				offsetX = this.controlPositions.c1x;
@@ -4724,6 +4732,7 @@ var ColorPicker = class {
 		const [i1] = inputs;
 		const config = colorFormats[format];
 		const isNonColorValue = this.hasNonColor && nonColors.includes(currentValue);
+		/* istanbul ignore else */
 		if (activeElement === input || activeElement && inputs.includes(activeElement)) {
 			if (activeElement === input) {
 				if (isNonColorValue) colorSource = currentValue === "transparent" ? "rgba(0,0,0,0)" : "rgb(0,0,0)";
@@ -4733,6 +4742,7 @@ var ColorPicker = class {
 				const source = { format: config.sourceFormat };
 				config.components.forEach((c, index) => {
 					const componentInput = inputs[index];
+					/* istanbul ignore next */
 					source[c.source] = componentInput ? parseFloat(componentInput.value) / c.parse : 0;
 				});
 				colorSource = source;
@@ -4851,6 +4861,7 @@ var ColorPicker = class {
 		const { offsetHeight: elHeight } = input;
 		const windowHeight = getDocumentElement(input).clientHeight;
 		const dropdown = hasClass(colorPicker, "show") ? colorPicker : colorMenu;
+		/* istanbul ignore next */
 		if (!dropdown) return;
 		const { offsetHeight: dropHeight } = dropdown;
 		const distanceBottom = windowHeight - bottom;
@@ -4977,6 +4988,7 @@ var ColorPicker = class {
 		const [i1] = inputs;
 		const config = colorFormats[format];
 		const newColor = getColorString(color, format);
+		/* istanbul ignore else */
 		if (format === "hex") i1.value = this.hex;
 		else if (config) {
 			const source = values ?? config.values(color);
@@ -5023,6 +5035,7 @@ var ColorPicker = class {
 	* @param {boolean=} focusPrevented
 	*/
 	hide(focusPrevented) {
+		/* istanbul ignore next */
 		if (!this.isOpen) return;
 		const { pickerToggle, menuToggle, colorPicker, colorMenu, parent, input } = this;
 		const openPicker = hasClass(colorPicker, "show");
@@ -5030,11 +5043,13 @@ var ColorPicker = class {
 		const relatedBtn = openPicker ? pickerToggle : menuToggle;
 		const animationDuration = openDropdown && getElementTransitionDuration(openDropdown);
 		this.value = getColorString(this.color, this.format);
+		/* istanbul ignore else */
 		if (openDropdown) {
 			removeClass(openDropdown, "show");
 			setAttribute(relatedBtn, ariaExpanded, "false");
 			setTimeout(() => {
 				removePosition(openDropdown);
+				/* istanbul ignore else */
 				if (!querySelector(".show", parent)) {
 					removeClass(parent, "open");
 					toggleEventsOnShown(this);

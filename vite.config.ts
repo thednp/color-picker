@@ -6,13 +6,6 @@ import pkg from "./package.json" with { type: "JSON" };
 const NAME = "ColorPicker";
 
 const year = new Date().getFullYear();
-const publishYear = 2022;
-const years = year > publishYear ? `${publishYear}-${year}` : `${year}`;
-const banner = `/*!
-* ColorPicker v${pkg.version} (${pkg.homepage})
-* Copyright ${years} © ${pkg.author}
-* Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
-*/`;
 const miniBanner = `/*! ColorPicker v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 const entry = { "color-picker": resolve(__dirname, "src/ts/index.ts") };
@@ -115,7 +108,6 @@ export default defineConfig({
     {
       // ESM
       format: "esm",
-      banner,
       entry,
       outDir,
       deps,
@@ -123,7 +115,7 @@ export default defineConfig({
         codeSplitting: false,
         // Keep the license banner and the JSDoc, drop the annotations,
         // the coverage directives are grouped with them by rolldown.
-        comments: { legal: true, annotation: false, jsdoc: true },
+        comments: { legal: true, annotation: true, jsdoc: true },
       },
       platform: "neutral",
       target: "esnext",

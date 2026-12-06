@@ -62,7 +62,7 @@
     "test:watch": "vpr pre-test && vp test watch",
     "test:ui": "vpr pre-test && vp test --ui --browser.headless=false",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "prepublishOnly": "vpr format && vpr lint && vpr build && vpr copy && vp check",
+    "prepublishOnly": "vpr format && vpr lint && vpr build && vpr copy && vp check --fix",
     "format": "vp fmt src test",
     "lint": "vpr lint:types && vpr lint:ts && vpr lint:css",
     "fix:ts": "vp lint src test --fix",
@@ -80,8 +80,8 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@thednp/color": "^2.0.1",
-    "@thednp/shorty": "^2.1.0"
+    "@thednp/color": "^2.0.2",
+    "@thednp/shorty": "^2.1.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

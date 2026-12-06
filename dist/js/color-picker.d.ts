@@ -1,8 +1,3 @@
-/*!
-* ColorPicker v3.0.1 (https://thednp.github.io/color-picker)
-* Copyright 2022-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/color-picker/blob/main/LICENSE)
-*/
 import Color, { ColorFormats, HSLA, HSVA, HWBA, LCHA, LabA, OKLCHA, OKLabA, RGBA } from "@thednp/color";
 /**
  * Returns a color palette with a given set of parameters.
