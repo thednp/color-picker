@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { type PackUserConfig } from "vite-plus/pack";
 import { configDefaults, defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 import pkg from "./package.json" with { type: "JSON" };
@@ -17,9 +18,9 @@ const cssOutDir = "dist/css";
 // The published bundles are self-contained, the runtime dependencies are
 // inlined instead of being left as external imports. The declarations keep
 // referencing the packages, so the types stay shared with the consumers.
-const deps = {
+const deps: PackUserConfig["deps"] = {
   alwaysBundle: ["@thednp/color", "@thednp/shorty"],
-  onlyBundle: false as const,
+  onlyBundle: false,
   dts: {
     neverBundle: ["@thednp/color", "@thednp/shorty"],
   },

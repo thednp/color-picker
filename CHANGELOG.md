@@ -5,7 +5,7 @@ All the notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.0.1] - 2026-12-05
+## [3.0.1] - 2026-12-07
 
 - The stylesheets are copied into `dist/css` exactly as they are written, they
   no longer go through the Lightning CSS pipeline of Vite+: no bundling, no
@@ -17,9 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The build guard script is gone, `vp pack` builds the published files and the
   `build` script of the `package.json` runs it directly.
 - The `@thednp/color` dependency was updated to v2.0.2 and the `@thednp/shorty`
-  dependency to v2.1.1.
+  dependency to v2.1.2.
 - The ESM bundle and the declarations no longer carry the license banner, the
   IIFE bundle keeps its one line banner.
+- The documentation follows the stylesheet changes, the CDN links point at the
+  plain stylesheets and the install guide mentions the package managers.
 
 ## [3.0.0] - 2026-12-05
 

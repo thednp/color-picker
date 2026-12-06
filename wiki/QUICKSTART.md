@@ -2,7 +2,7 @@
 
 ### Install
 
-You can install **ColorPicker** from NPM.
+You can install **ColorPicker** from NPM with your favorite package manager.
 
 ```bash
 npm install @thednp/color-picker
