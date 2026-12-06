@@ -23,7 +23,7 @@ The feature rich **ColorPicker** component for the modern web, sourced with Type
 - Plain CSS sources with minimal style required
 - Vitest tested
 - Right To Left Languages Supported
-- light footprint, `22kb` for the minified and gZipped IIFE bundle, `31kb` for the ESM bundle, `2kb` for the minified stylesheet
+- light footprint, `22kb` for the minified and gZipped IIFE bundle, `31kb` for the ESM bundle, `2.4kb` for the gZipped stylesheet
 
 ## Install
 
@@ -63,7 +63,7 @@ For an in depth guide on all things **ColorPicker**, check out the wiki pages:
 
 ## Browser Usage
 
-Download the [latest package](https://github.com/thednp/color-picker/archive/refs/heads/main.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` or their minified variations to your app `assets` folders as follows.
+Download the [latest package](https://github.com/thednp/color-picker/archive/refs/heads/main.zip). unpack and inspect the contents. You need to copy the `color-picker.js` and `color-picker.css` to your app `assets` folders as follows.
 Link the required CSS in your document `<head>` tag
 
 ```html
@@ -137,13 +137,13 @@ The `rgb` getter returns the red, green and blue channels in the `[0, 255]` rang
 
 ## Stylesheets
 
-The compiled stylesheets are published in the `dist/css` folder, the plain CSS sources are in the `src/css` folder of the repository.
+The stylesheets are published in the `dist/css` folder, the plain CSS sources are in the `src/css` folder of the repository, they are copied to `dist/css` as they are written, with no compilation and no minification.
 
 ```html
 <link rel="stylesheet" href="@thednp/color-picker/dist/css/color-picker.css" />
 ```
 
-The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to the compiled stylesheets.
+The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to the stylesheets.
 
 ```html
 <link rel="stylesheet" href="@thednp/color-picker/color-picker.css" />

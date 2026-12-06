@@ -4,8 +4,7 @@
 
 Download the [latest package](https://github.com/thednp/color-picker/archive/refs/heads/main.zip),
 unpack and inspect the contents. You need to copy the `color-picker.js` and the
-`color-picker.css` or their minified variations to your app `assets` folders as
-follows.
+`color-picker.css` to your app `assets` folders as follows.
 
 Link the required CSS in your document `<head>` tag
 
@@ -14,8 +13,10 @@ Link the required CSS in your document `<head>` tag
 ```
 
 The stylesheets are published in the `dist/css` folder, the plain CSS sources
-are in the `src/css` folder. The right-to-left variant is published as
-`color-picker.rtl.css`.
+are in the `src/css` folder, they are copied to `dist/css` as they are written,
+with no compilation and no minification. The right-to-left variant is published
+as `color-picker.rtl.css`, it imports the base stylesheet with
+`@import url("./color-picker.css")`.
 
 Link the required JS in your document `<body>` tag, though it should work in the `<head>` as well
 

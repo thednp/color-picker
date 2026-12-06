@@ -5,6 +5,18 @@ All the notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-05
+
+- The stylesheets are copied into `dist/css` exactly as they are written, they
+  no longer go through the Lightning CSS pipeline of Vite+: no bundling, no
+  minification and no lowering of the native nesting. The first pack config of
+  the `vite.config.ts` copies them with its `copy` option.
+- The `color-picker.min.css` and the `color-picker.rtl.min.css` files are gone,
+  the stylesheets are published as they are written, the right-to-left variant
+  imports the base stylesheet with `@import`.
+- The build guard script is gone, `vp pack` builds the published files and the
+  `build` script of the `package.json` runs it directly.
+
 ## [3.0.0] - 2026-12-05
 
 The color values are serialized with the CSS Color 4 Module syntax now, the

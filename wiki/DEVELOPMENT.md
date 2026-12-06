@@ -55,7 +55,9 @@ The build outputs the published files:
 - `dist/js/color-picker.js`, the minified IIFE bundle with the `ColorPicker` global;
 - `dist/js/color-picker.mjs`, the ESM bundle;
 - `dist/js/color-picker.d.ts`, the type declarations;
-- `dist/css/color-picker.css` and its minified and right-to-left variants.
+- `dist/css/color-picker.css` and its right-to-left variant, copied verbatim
+  from the `src/css` folder, the first pack config of the `vite.config.ts`
+  copies them with its `copy` option.
 
 The `dist` folder is committed to the repository, it must always match a fresh
 build. Never edit the generated files by hand.

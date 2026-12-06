@@ -26,7 +26,6 @@ input, right-to-left languages and a DATA API for declarative configuration.
 - `test/color-picker.test.ts`: browser suite for the `ColorPicker` class.
 - `test/color-palette.test.ts`: browser suite for the `ColorPalette` class.
 - `test/fixtures/`: markup, locale and interaction helpers used by the tests.
-- `scripts/check-dist.mjs`: verifies that the published bundle files exist.
 - `docs/`: GitHub Pages demo site; the built bundle and the stylesheets are
   copied into `docs/js` and `docs/css`.
 - `experiments/`: local scratch files; not library source.
@@ -43,8 +42,8 @@ vp check                   # Check formatting, lint, and TypeScript types.
 vp check --fix             # Apply safe formatting and lint fixes.
 vp test                    # Run the test suite once.
 vp test watch              # Run tests in watch mode.
-vp pack                    # Build the JS bundles, the declarations and the CSS.
-vpr build                  # Build the bundles and verify the published files.
+vp pack                    # Build the JS bundles and the declarations, copy the CSS.
+vpr build                  # Build the published files.
 vpr copy                   # Copy the built assets into the docs site.
 vpr lint:css               # Lint the CSS sources with Stylelint.
 vp run dev                 # Run the package.json development script.
@@ -83,8 +82,9 @@ standalone Vite or `vite-plugin-dts` commands into new work.
   touch event handling, and focus management.
 - Preserve CSS class names, custom properties and the RTL build unless a
   reviewed change or approved API change requires it.
-- The stylesheets are plain CSS, the native nesting is lowered by the Lightning
-  CSS pipeline of Vite+ at build time. Do not reintroduce Sass.
+- The stylesheets are plain CSS, they are copied into `dist/css` exactly as
+  they are written, they do not go through the bundler: no bundling, no
+  minification and no lowering of the native nesting. Do not reintroduce Sass.
 - The pointer move path must not read the layout, the `offsetWidth`, the
   `offsetHeight`, the `getBoundingClientRect` and the scroll offsets force a
   synchronous layout. The size of the visual controls is cached and refreshed

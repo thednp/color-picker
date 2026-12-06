@@ -32,7 +32,7 @@ Add the style to your site/app `<head>`:
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.min.css"
+  href="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.css"
 />
 ```
 
@@ -41,7 +41,7 @@ Right To Left Languages?
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.rtl.min.css"
+  href="https://cdn.jsdelivr.net/npm/@thednp/color-picker/dist/css/color-picker.rtl.css"
 />
 ```
 
@@ -90,4 +90,4 @@ const myPicker = new ColorPicker("#myPicker");
 | `@thednp/color-picker/color-picker.rtl.css` | `dist/css/color-picker.rtl.css` |
 
 The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to
-the compiled stylesheets.
+the stylesheets.

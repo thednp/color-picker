@@ -42,7 +42,6 @@ is not a CSS color function.
 - [Palette tests](test/color-palette.test.ts): The browser suite for the `ColorPalette` class.
 - [Fixtures](test/fixtures/): The markup, the locale and the interaction helpers used by the tests.
 - [Demo script](docs/js/script.js): The shared demo module of the documentation pages.
-- [Build guard](scripts/check-dist.mjs): Verifies that the published bundle files exist.
 
 ## Color Formats
 
@@ -78,7 +77,7 @@ The stylesheets are published in `dist/css`, the plain CSS sources are in
 ```
 
 The `./color-picker.css` and the `./color-picker.rtl.css` export paths resolve to
-the compiled stylesheets.
+the stylesheets.
 
 ## Development
 
