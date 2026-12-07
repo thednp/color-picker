@@ -1,4 +1,24 @@
 import Color, { ColorFormats, HSLA, HSVA, HWBA, LCHA, LabA, OKLCHA, OKLabA, RGBA } from "@thednp/color";
+interface ColorPickerLabels {
+  pickerLabel: string;
+  appearanceLabel: string;
+  valueLabel: string;
+  toggleLabel: string;
+  presetsLabel: string;
+  defaultsLabel: string;
+  formatLabel: string;
+  alphaLabel: string;
+  hexLabel: string;
+  hueLabel: string;
+  whitenessLabel: string;
+  blacknessLabel: string;
+  saturationLabel: string;
+  lightnessLabel: string;
+  redLabel: string;
+  greenLabel: string;
+  blueLabel: string;
+  [key: string]: string;
+}
 /**
  * Returns a color palette with a given set of parameters.
  *
@@ -21,26 +41,6 @@ declare class ColorPalette {
    * * `args.saturation` Saturation [0, 100]
    */
   constructor(...args: [number?, number?, number?, number?]);
-}
-interface ColorPickerLabels {
-  pickerLabel: string;
-  appearanceLabel: string;
-  valueLabel: string;
-  toggleLabel: string;
-  presetsLabel: string;
-  defaultsLabel: string;
-  formatLabel: string;
-  alphaLabel: string;
-  hexLabel: string;
-  hueLabel: string;
-  whitenessLabel: string;
-  blacknessLabel: string;
-  saturationLabel: string;
-  lightnessLabel: string;
-  redLabel: string;
-  greenLabel: string;
-  blueLabel: string;
-  [key: string]: string;
 }
 declare type ColorPickerOptions = {
   colorLabels: string | string[];

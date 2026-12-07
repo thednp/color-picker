@@ -24,6 +24,9 @@
   --dropdown-transition: transform 0.33s ease, opacity 0.33s ease;
   --btn-transition: box-shadow 0.33s ease, border 0.33s ease;
   --options-transition: height 0.33s ease;
+  --general-radius: 0.5rem;
+  --button-radius: var(--general-radius);
+  --dropdown-radius: var(--general-radius);
   --dropdown-bg: var(--black-75);
   --dropdown-color: var(--white-75);
   --dropdown-shadow: 0 6px 12px var(--black-33);
@@ -75,7 +78,7 @@
   padding: 0.5rem;
   color: var(--dropdown-color);
   background: var(--dropdown-bg);
-  border-radius: 0.5rem;
+  border-radius: var(--dropdown-radius);
   box-shadow: var(--dropdown-shadow);
   opacity: 0;
   transition: var(--dropdown-transition);
@@ -131,13 +134,14 @@
   font-size: 1rem;
   line-height: 1.5;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: var(--button-radius);
   outline: none;
   appearance: none;
   transition: var(--btn-transition);
 }
 
 .btn-appearance:focus,
+.btn-appearance:focus-within,
 .btn-appearance:hover {
   box-shadow: 0 0 0 3px var(--black-15);
 }
@@ -145,7 +149,8 @@
 /* color-preview */
 .color-preview {
   box-shadow: 0 0 0 1px rgb(120 120 120 / 33%) inset;
-  direction: ltr; /* color value can never be rtl */
+  direction: ltr;
+  /* color value can never be rtl */
 }
 
 .txt-dark .color-preview {
@@ -203,7 +208,7 @@
   padding: 0 0.25rem;
   cursor: pointer;
   border: 0;
-  border-radius: 0 0.25rem 0.25rem 0;
+  border-radius: 0 var(--button-radius) var(--button-radius) 0;
 }
 
 .txt-light .menu-toggle {
@@ -262,7 +267,8 @@
   flex-flow: column wrap;
   margin: 0;
   list-style: none;
-  padding-inline: 0; /* Firefox */
+  padding-inline: 0;
+  /* Firefox */
 }
 
 .color-dropdown.menu .color-defaults,
@@ -294,11 +300,16 @@
 
 /* color-options grid */
 .color-options {
-  --grid-item-size: 2rem; /* grid item width / height */
-  --grid-fit: 5; /* grid columns */
-  --grid-gap: 0.25rem; /* grid vertical / horizontal spacing */
-  --grid-height: auto; /* default height */
-  --grid-hover-height: auto; /* height on hover */
+  --grid-item-size: 2rem;
+  /* grid item width / height */
+  --grid-fit: 5;
+  /* grid columns */
+  --grid-gap: 0.25rem;
+  /* grid vertical / horizontal spacing */
+  --grid-height: auto;
+  /* default height */
+  --grid-hover-height: auto;
+  /* height on hover */
 
   display: grid;
   padding: 0;
@@ -311,7 +322,8 @@
 
 .color-options.scrollable {
   height: var(--grid-height);
-  margin: 0 -0.5rem 0 0; /* 0.5rem is the scrollbar width */
+  margin: 0 -0.5rem 0 0;
+  /* 0.5rem is the scrollbar width */
   overflow-y: scroll;
   transition: var(--options-transition);
 }
@@ -370,7 +382,8 @@
     height: 4px;
     margin: -2px 0 0 -2px;
     content: "";
-    border-radius: 4px;
+    /* border-radius: 4px; */
+    border-radius: var(--button-radius);
   }
 }
 
@@ -541,4 +554,42 @@
   overflow: hidden !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+.color-dropdown {
+  --scrollbar-thumb: #9ca3af;
+  --scrollbar-track: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  .color-dropdown {
+    --scrollbar-thumb: #6b7280;
+  }
+}
+
+/* Firefox */
+.color-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* WebKit */
+.color-dropdown ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.color-dropdown ::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.color-dropdown ::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.color-dropdown::-webkit-scrollbar-thumb:hover {
+  background-color: #fff;
 }

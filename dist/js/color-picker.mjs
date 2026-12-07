@@ -4137,7 +4137,7 @@ const setMarkup = (self) => {
 	if (colorKeywords || colorPresets) {
 		const presetsDropdown = createElement({
 			tagName: "div",
-			className: "color-dropdown scrollable menu"
+			className: "color-dropdown menu"
 		});
 		if (colorPresets) presetsDropdown.append(getColorMenu(self, colorPresets, "color-options"));
 		/* istanbul ignore else */

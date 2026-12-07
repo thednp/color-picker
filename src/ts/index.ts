@@ -58,7 +58,10 @@ import {
 
 // ColorPicker Util
 // ================
-import Color from "@thednp/color";
+import type { ColorPickerOptions } from "./interface/colorPickerOptions";
+import type { ColorPickerLabels } from "./interface/colorPickerLabels";
+import type { ColorNames } from "./interface/ColorNames";
+import type { ColorValues } from "./interface/colorValues";
 import type {
   ColorFormats,
   ColorInputTypes,
@@ -71,6 +74,7 @@ import type {
   OKLCHA,
   RGBA,
 } from "@thednp/color";
+import Color from "@thednp/color";
 
 import { ColorPalette } from "./colorPalette";
 import { colorPickerLabels } from "./util/colorPickerLabels";
@@ -84,10 +88,6 @@ import { isValidJSON } from "./util/isValidJSON";
 import { roundValue } from "./util/roundValue";
 import { setMarkup } from "./util/setMarkup";
 
-import type { ColorPickerOptions } from "./interface/colorPickerOptions";
-import type { ColorPickerLabels } from "./interface/colorPickerLabels";
-import type { ColorNames } from "./interface/ColorNames";
-import type { ColorValues } from "./interface/colorValues";
 import pkg from "../../package.json" with { type: "JSON" };
 
 // ColorPicker GC

@@ -71,7 +71,7 @@
     "fix:css": "stylelint --config .stylelintrc.json --fix \"src/css/*.css\"",
     "lint:css": "stylelint --config .stylelintrc.json \"src/css/*.css\"",
     "build": "vp pack",
-    "dev": "vp dev --open ./docs/dev.html --port 8577",
+    "dev": "vp dev --open docs/dev.html --port 8577",
     "copy": "vpr copy-js && vpr copy-js-map && vpr copy-css && vpr copy-css-rtl",
     "copy-js": "cp dist/js/color-picker.js docs/js/color-picker.js",
     "copy-js-map": "cp dist/js/color-picker.js.map docs/js/color-picker.js.map",

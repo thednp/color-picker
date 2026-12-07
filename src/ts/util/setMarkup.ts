@@ -72,7 +72,7 @@ export const setMarkup = (self: ColorPicker) => {
   if (colorKeywords || colorPresets) {
     const presetsDropdown = createElement({
       tagName: "div",
-      className: "color-dropdown scrollable menu",
+      className: "color-dropdown menu",
     }) as HTMLElement;
 
     // color presets

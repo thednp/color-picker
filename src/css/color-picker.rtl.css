@@ -8,7 +8,7 @@
   .menu-toggle {
     right: auto;
     left: 0;
-    border-radius: 0.25rem 0 0 0.25rem;
+    border-radius: var(--button-radius) 0 0 var(--button-radius);
   }
 
   .color-dropdown.picker {

@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The stylesheets have a light theme, the `.color-picker.light` class overrides
   the dropdown, knob, input and option colors. The Solid ColorPicker component
   publishes these stylesheets and uses the class for its `theme` option.
+- The border radii are customizable, the `--general-radius`, `--button-radius`
+  and `--dropdown-radius` custom properties replace the hardcoded values.
+- The dropdowns have custom scrollbars, the Firefox and the WebKit variants are
+  styled with the `--scrollbar-thumb` and the `--scrollbar-track` custom
+  properties.
+- The appearance buttons have a focus ring while they contain the focus, the
+  `:focus-within` selector joins the `:focus` and the `:hover` ones.
+- The menu dropdown no longer carries the `scrollable` class, the presets list
+  handles its own scrolling.
 
 ## [3.0.1] - 2026-12-07
 
