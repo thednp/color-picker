@@ -70,6 +70,9 @@
 
 /* color-dropdown */
 .color-dropdown {
+  --scrollbar-thumb: #9ca3af;
+  --scrollbar-track: transparent;
+
   position: absolute;
   z-index: 50;
   display: none;
@@ -82,6 +85,10 @@
   box-shadow: var(--dropdown-shadow);
   opacity: 0;
   transition: var(--dropdown-transition);
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 .color-dropdown.picker {
@@ -150,6 +157,7 @@
 .color-preview {
   box-shadow: 0 0 0 1px rgb(120 120 120 / 33%) inset;
   direction: ltr;
+
   /* color value can never be rtl */
 }
 
@@ -268,6 +276,7 @@
   margin: 0;
   list-style: none;
   padding-inline: 0;
+
   /* Firefox */
 }
 
@@ -301,14 +310,19 @@
 /* color-options grid */
 .color-options {
   --grid-item-size: 2rem;
+
   /* grid item width / height */
   --grid-fit: 5;
+
   /* grid columns */
   --grid-gap: 0.25rem;
+
   /* grid vertical / horizontal spacing */
   --grid-height: auto;
+
   /* default height */
   --grid-hover-height: auto;
+
   /* height on hover */
 
   display: grid;
@@ -323,6 +337,7 @@
 .color-options.scrollable {
   height: var(--grid-height);
   margin: 0 -0.5rem 0 0;
+
   /* 0.5rem is the scrollbar width */
   overflow-y: scroll;
   transition: var(--options-transition);
@@ -382,6 +397,7 @@
     height: 4px;
     margin: -2px 0 0 -2px;
     content: "";
+
     /* border-radius: 4px; */
     border-radius: var(--button-radius);
   }
@@ -556,21 +572,10 @@
   border: 0 !important;
 }
 
-.color-dropdown {
-  --scrollbar-thumb: #9ca3af;
-  --scrollbar-track: transparent;
-}
-
 @media (prefers-color-scheme: dark) {
   .color-dropdown {
     --scrollbar-thumb: #6b7280;
   }
-}
-
-/* Firefox */
-.color-dropdown {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 /* WebKit */
@@ -585,9 +590,9 @@
 
 .color-dropdown ::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb);
-  border-radius: 99px;
-  border: 2px solid transparent;
   background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: 99px;
 }
 
 .color-dropdown::-webkit-scrollbar-thumb:hover {
