@@ -4171,7 +4171,7 @@ const setMarkup = (self) => {
 	setAttribute(input, tabindex, "-1");
 };
 // package.json
-var version = "3.0.1";
+var version = "3.0.2";
 // src/ts/index.ts
 const colorPickerString = "color-picker";
 const colorPickerSelector = `[data-function="${colorPickerString}"]`;
