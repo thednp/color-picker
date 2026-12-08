@@ -40,7 +40,7 @@ export const setMarkup = (self: ColorPicker) => {
     id: `picker-btn-${id}`,
     tagName: "button",
     type: "button",
-    className: "picker-toggle btn-appearance",
+    className: "picker-toggle btn-appearance cp-plain cp-w-full",
     ariaExpanded: "false",
     ariaHasPopup: "true",
   }) as HTMLButtonElement;
@@ -90,7 +90,7 @@ export const setMarkup = (self: ColorPicker) => {
     const presetsBtn = createElement<HTMLButtonElement>({
       tagName: "button",
       type: "button",
-      className: "menu-toggle btn-appearance",
+      className: "menu-toggle btn-appearance cp-plain",
       tabIndex: -1,
       ariaExpanded: "false",
       ariaHasPopup: "true",

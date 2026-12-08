@@ -75,13 +75,13 @@ export const getColorControls = (self: ColorPicker): HTMLElement => {
     control.append(
       createElement({
         tagName: "div",
-        className: `visual-control visual-control${i}`,
+        className: `visual-control visual-control${i} cp-touch`,
       }) as HTMLElement,
     );
 
     const knob = createElement({
       tagName: "div",
-      className: `${c} knob`,
+      className: `${c} knob cp-touch`,
       ariaLive: "polite",
       ariaLabel: l,
       role: "slider",

@@ -85,6 +85,14 @@ standalone Vite or `vite-plugin-dts` commands into new work.
 - The stylesheets are plain CSS, they are copied into `dist/css` exactly as
   they are written, they do not go through the bundler: no bundling, no
   minification and no lowering of the native nesting. Do not reintroduce Sass.
+- The stylesheet has a small `cp-` utility layer, the markup utilities add it
+  to the generated elements. The utilities come first in the stylesheet, so
+  the state rules can override them, and the user facing classes, such as
+  `btn-appearance`, keep all their declarations.
+- The transitions live in a single
+  `@media (prefers-reduced-motion: no-preference)` block, the motion is an
+  enhancement, the `--dropdown-transition`, the `--btn-transition` and the
+  `--options-transition` custom properties still theme them.
 - The pointer move path must not read the layout, the `offsetWidth`, the
   `offsetHeight`, the `getBoundingClientRect` and the scroll offsets force a
   synchronous layout. The size of the visual controls is cached and refreshed

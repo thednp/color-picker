@@ -5,6 +5,33 @@ All the notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-08
+
+- The stylesheet gained a small utility layer, the component adds the
+  `cp-plain`, `cp-list`, `cp-touch` and `cp-w-full` classes to its own generated
+  elements. The utility classes come first in the stylesheet, so the state rules
+  of the component always override them, and the user facing classes keep all
+  their declarations.
+- The transitions of the dropdown, the appearance buttons and the scrollable
+  options list are inside a
+  `@media (prefers-reduced-motion: no-preference)` block now, the motion only
+  runs for visitors who did not ask for reduced motion. The
+  `--dropdown-transition`, the `--btn-transition` and the `--options-transition`
+  custom properties still theme them.
+- The dark theme follows the `@media (prefers-color-scheme: dark)` media query
+  now, the stylesheet carries the light theme by default. The
+  `.color-picker.light` class of 3.0.2 is gone, the custom properties still
+  override both themes. **This is a breaking change** for the users of the
+  class, they can drop it and let the media query do the work.
+- The dropdown scrollbars have a single consistent implementation, the
+  `--scrollbar-thumb`, the `--scrollbar-track` and the `--scrollbar-thumb-hover`
+  custom properties replace the `--dropdown-scrollbar-bg` and the
+  `--dropdown-scrollbar-bg-hover` ones, they are defined for both themes.
+- The demo has a header with the logo, the RTL switch, the npm link and a color
+  scheme switcher that previews both themes, a basic usage section with code
+  samples and a live example, and the regular input section is renamed to
+  Initialization Options.
+
 ## [3.0.2] - 2026-12-07
 
 - The stylesheets have a light theme, the `.color-picker.light` class overrides

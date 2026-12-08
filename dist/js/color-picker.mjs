@@ -4015,11 +4015,11 @@ const getColorControls = (self) => {
 		});
 		control.append(createElement({
 			tagName: "div",
-			className: `visual-control visual-control${i}`
+			className: `visual-control visual-control${i} cp-touch`
 		}));
 		const knob = createElement({
 			tagName: "div",
-			className: `${c} knob`,
+			className: `${c} knob cp-touch`,
 			ariaLive: "polite",
 			ariaLabel: l,
 			role: "slider",
@@ -4053,7 +4053,7 @@ const getColorMenu = (self, colorsSource, menuClass) => {
 	rowCountHover = isMultiLine && colorsCount > fit * 4 ? 5 : rowCountHover;
 	const rowCount = rowCountHover - (colorsCount <= fit * 3 ? 1 : 2);
 	const isScrollable = isMultiLine && colorsCount > rowCount * fit;
-	let finalClass = menuClass;
+	let finalClass = `${menuClass} cp-list`;
 	finalClass += isScrollable ? " scrollable" : "";
 	finalClass += isMultiLine ? " multiline" : "";
 	const gap = isMultiLine ? "1px" : "0.25rem";
@@ -4084,7 +4084,7 @@ const getColorMenu = (self, colorsSource, menuClass) => {
 		const isActive = getColorString(color, format) === getColorString(self.color, format);
 		const option = createElement({
 			tagName: "li",
-			className: `color-option${isActive ? " active" : ""}`,
+			className: `color-option cp-plain${isActive ? " active" : ""}`,
 			innerText: `${label || value}`,
 			tabIndex: 0,
 			role: "option",
@@ -4113,7 +4113,7 @@ const setMarkup = (self) => {
 		id: `picker-btn-${id}`,
 		tagName: "button",
 		type: "button",
-		className: "picker-toggle btn-appearance",
+		className: "picker-toggle btn-appearance cp-plain cp-w-full",
 		ariaExpanded: "false",
 		ariaHasPopup: "true"
 	});
@@ -4145,7 +4145,7 @@ const setMarkup = (self) => {
 		const presetsBtn = createElement({
 			tagName: "button",
 			type: "button",
-			className: "menu-toggle btn-appearance",
+			className: "menu-toggle btn-appearance cp-plain",
 			tabIndex: -1,
 			ariaExpanded: "false",
 			ariaHasPopup: "true"
@@ -4171,7 +4171,7 @@ const setMarkup = (self) => {
 	setAttribute(input, tabindex, "-1");
 };
 // package.json
-var version = "3.0.2";
+var version = "3.1.0";
 // src/ts/index.ts
 const colorPickerString = "color-picker";
 const colorPickerSelector = `[data-function="${colorPickerString}"]`;

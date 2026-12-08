@@ -29,7 +29,7 @@ export const getColorMenu = (
   rowCountHover = isMultiLine && colorsCount > fit * 4 ? 5 : rowCountHover;
   const rowCount = rowCountHover - (colorsCount <= fit * 3 ? 1 : 2);
   const isScrollable = isMultiLine && colorsCount > rowCount * fit;
-  let finalClass = menuClass;
+  let finalClass = `${menuClass} cp-list`;
   finalClass += isScrollable ? " scrollable" : "";
   finalClass += isMultiLine ? " multiline" : "";
   const gap = isMultiLine ? "1px" : "0.25rem";
@@ -70,7 +70,7 @@ export const getColorMenu = (
 
     const option = createElement({
       tagName: "li",
-      className: `color-option${active}`,
+      className: `color-option cp-plain${active}`,
       innerText: `${label || value}`,
       tabIndex: 0,
       role: "option",

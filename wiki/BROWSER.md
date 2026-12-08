@@ -27,6 +27,31 @@ Link the required JS in your document `<body>` tag, though it should work in the
 The IIFE bundle exposes the `ColorPicker` global, the ESM bundle is the
 `color-picker.mjs` file and it is the default export.
 
+### Utility classes
+
+The component adds a few single purpose utility classes to its own generated
+elements, next to the semantic ones. The utilities come first in the
+stylesheet, so the state rules of the component always override them.
+
+| Utility     | Declarations                                                     |
+| ----------- | ---------------------------------------------------------------- |
+| `cp-plain`  | the `cursor`, `background`, `border` and `outline` button resets |
+| `cp-list`   | the `margin`, `padding` and `list-style` list reset              |
+| `cp-touch`  | `touch-action: none` and `user-select: none`                     |
+| `cp-w-full` | `width: 100%`                                                    |
+
+The classes you write by hand, such as `btn-appearance`, keep all their
+declarations, they never rely on a utility.
+
+### Reduced motion
+
+The component transitions the dropdown, the appearance buttons and the
+scrollable options list. The transitions live inside a
+`@media (prefers-reduced-motion: no-preference)` block, they only run for
+visitors who did not ask for reduced motion. The duration and the easing stay
+themeable through the `--dropdown-transition`, `--btn-transition` and
+`--options-transition` custom properties.
+
 ### Markup
 
 **ColorPicker** enhances an `<input type="text">` element, the target must be
