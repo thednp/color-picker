@@ -74,14 +74,6 @@ const spacePickers = SPACES.map((format) => {
   return { format, input, instance: input ? ColorPicker.getInstance(input) : null };
 }).filter((space) => space.instance);
 
-/** Updates the value readouts of all the color space cards. */
-const updateSpaceValues = () => {
-  spacePickers.forEach(({ format, instance }) => {
-    const readout = query(`[data-space-value="${format}"]`);
-    if (readout) readout.textContent = instance.value;
-  });
-};
-
 /** Shares the color of the source picker with all the other color spaces. */
 const syncSpaces = (source) => {
   spacePickers.forEach(({ instance }) => {
@@ -89,7 +81,6 @@ const syncSpaces = (source) => {
     instance.color = source.color.clone();
     instance.update();
   });
-  updateSpaceValues();
 };
 
 // copy the color values to the clipboard
@@ -171,8 +162,6 @@ queryAll("input")
       updateFavicon(color);
     });
   });
-
-updateSpaceValues();
 
 // Right To Left switch
 // ====================

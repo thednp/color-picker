@@ -75,158 +75,131 @@
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-hex">HEX</label>
-          <span class="space-card__name">Hexadecimal</span>
+          <button class="copy-btn" type="button" data-space-copy="hex" aria-label="Copy the HEX color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-hex" class="color-preview btn-appearance" data-function="color-picker"
             data-format="hex" data-space-input="hex" value="#f00" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="hex">#f00</code>
-          <button class="copy-btn" type="button" data-space-copy="hex" aria-label="Copy the HEX color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Hexadecimal</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-rgb">RGB</label>
-          <span class="space-card__name">Red · Green · Blue</span>
+          <button class="copy-btn" type="button" data-space-copy="rgb" aria-label="Copy the RGB color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-rgb" class="color-preview btn-appearance" data-function="color-picker"
             data-format="rgb" data-space-input="rgb" value="rgb(255 0 0)" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="rgb">rgb(255 0 0)</code>
-          <button class="copy-btn" type="button" data-space-copy="rgb" aria-label="Copy the RGB color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Red · Green · Blue</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-hsl">HSL</label>
-          <span class="space-card__name">Hue · Saturation · Lightness</span>
+          <button class="copy-btn" type="button" data-space-copy="hsl" aria-label="Copy the HSL color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-hsl" class="color-preview btn-appearance" data-function="color-picker"
             data-format="hsl" data-space-input="hsl" value="hsl(0deg 100% 50%)" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="hsl">hsl(0deg 100% 50%)</code>
-          <button class="copy-btn" type="button" data-space-copy="hsl" aria-label="Copy the HSL color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Hue · Saturation · Lightness</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-hwb">HWB</label>
-          <span class="space-card__name">Hue · Whiteness · Blackness</span>
+          <button class="copy-btn" type="button" data-space-copy="hwb" aria-label="Copy the HWB color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-hwb" class="color-preview btn-appearance" data-function="color-picker"
             data-format="hwb" data-space-input="hwb" value="hwb(0deg 0% 0%)" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="hwb">hwb(0deg 0% 0%)</code>
-          <button class="copy-btn" type="button" data-space-copy="hwb" aria-label="Copy the HWB color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Hue · Whiteness · Blackness</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-hsv">HSV</label>
-          <span class="space-card__name">Hue · Saturation · Value</span>
+          <button class="copy-btn" type="button" data-space-copy="hsv" aria-label="Copy the HSV color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-hsv" class="color-preview btn-appearance" data-function="color-picker"
             data-format="hsv" data-space-input="hsv" value="hsv(0 100% 100%)" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="hsv">hsv(0 100% 100%)</code>
-          <button class="copy-btn" type="button" data-space-copy="hsv" aria-label="Copy the HSV color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Hue · Saturation · Value</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-lab">LAB</label>
-          <span class="space-card__name">Lightness · a axis · b axis</span>
+          <button class="copy-btn" type="button" data-space-copy="lab" aria-label="Copy the LAB color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-lab" class="color-preview btn-appearance" data-function="color-picker"
             data-format="lab" data-space-input="lab" value="lab(54.29054 80.80493 69.89096)" autocomplete="off"
             spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="lab">lab(54.29054 80.80493 69.89096)</code>
-          <button class="copy-btn" type="button" data-space-copy="lab" aria-label="Copy the LAB color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Lightness · a axis · b axis</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-lch">LCH</label>
-          <span class="space-card__name">Lightness · Chroma · Hue</span>
+          <button class="copy-btn" type="button" data-space-copy="lch" aria-label="Copy the LCH color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-lch" class="color-preview btn-appearance" data-function="color-picker"
             data-format="lch" data-space-input="lch" value="lch(54.29054 106.83718 40.85766deg)" autocomplete="off"
             spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="lch">lch(54.29054 106.83718 40.85766deg)</code>
-          <button class="copy-btn" type="button" data-space-copy="lch" aria-label="Copy the LCH color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Lightness · Chroma · Hue</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-oklab">OKLAB</label>
-          <span class="space-card__name">Lightness · a axis · b axis</span>
+          <button class="copy-btn" type="button" data-space-copy="oklab" aria-label="Copy the OKLAB color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-oklab" class="color-preview btn-appearance" data-function="color-picker"
             data-format="oklab" data-space-input="oklab" value="oklab(0.62796 0.22486 0.12585)" autocomplete="off"
             spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="oklab">oklab(0.62796 0.22486 0.12585)</code>
-          <button class="copy-btn" type="button" data-space-copy="oklab" aria-label="Copy the OKLAB color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Lightness · a axis · b axis</span>
       </div>
 
       <div class="space-card">
         <div class="space-card__head">
           <label class="space-card__tag" for="space-oklch">OKLCH</label>
-          <span class="space-card__name">Lightness · Chroma · Hue</span>
+          <button class="copy-btn" type="button" data-space-copy="oklch" aria-label="Copy the OKLCH color value">
+            Copy
+          </button>
         </div>
         <div class="color-picker">
           <input type="text" id="space-oklch" class="color-preview btn-appearance" data-function="color-picker"
             data-format="oklch" data-space-input="oklch" value="oklch(0.62796 0.25768 29.23391deg)" autocomplete="off"
             spellcheck="false" />
         </div>
-        <div class="space-card__value">
-          <code data-space-value="oklch">oklch(0.62796 0.25768 29.23391deg)</code>
-          <button class="copy-btn" type="button" data-space-copy="oklch" aria-label="Copy the OKLCH color value">
-            Copy
-          </button>
-        </div>
+        <span class="space-card__name">Lightness · Chroma · Hue</span>
       </div>
     </div>
 
