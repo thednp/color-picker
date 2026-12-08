@@ -15,6 +15,11 @@ const queryAll = (selector) => [...document.querySelectorAll(selector)];
 /** The color spaces showcased by the demo. */
 const SPACES = ["hex", "rgb", "hsl", "hwb", "hsv", "lab", "lch", "oklab", "oklch"];
 
+// Basic usage
+// ===========
+const usagePicker = query("#usagePicker");
+const usageInstance = new ColorPicker(usagePicker);
+
 // Regular input examples
 // =====================
 const picker31 = query("#picker31");
@@ -177,4 +182,37 @@ rtlSwitch.addEventListener("click", (e) => {
   rtlSwitch.innerText = isRTL ? "RTL" : "LTR";
   styles.setAttribute("href", href1);
   html.setAttribute("dir", isRTL ? "" : "rtl");
+});
+
+// Color scheme switch
+// ===================
+// The component follows the `prefers-color-scheme` media query, setting the
+// `color-scheme` property on the root flips the used scheme for the document.
+const schemeSwitch = query("#schemeSwitch");
+
+/** Renders the switch label for the given scheme. */
+const setSchemeLabel = (dark) => {
+  schemeSwitch.innerText = dark ? "Light" : "Dark";
+  schemeSwitch.setAttribute("aria-pressed", String(dark));
+};
+
+setSchemeLabel(matchMedia("(prefers-color-scheme: dark)").matches);
+
+// the component theme follows the `prefers-color-scheme` media query, which
+// cannot be flipped at runtime, so the switcher toggles override classes on
+// the root, they outrank the media query for both the page and the pickers
+let isDarkScheme = matchMedia("(prefers-color-scheme: dark)").matches;
+
+const setDemoScheme = (dark) => {
+  html.classList.toggle("demo-dark", dark);
+  html.classList.toggle("demo-light", !dark);
+  setSchemeLabel(dark);
+};
+
+setDemoScheme(isDarkScheme);
+
+schemeSwitch.addEventListener("click", (e) => {
+  e.preventDefault();
+  isDarkScheme = !isDarkScheme;
+  setDemoScheme(isDarkScheme);
 });

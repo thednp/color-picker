@@ -40,10 +40,16 @@
 </head>
 
 <body>
-  <header>
-    <h1>
-      <a target="_blank" href="https://github.com/thednp/color-picker" title="ColorPicker on Github">ColorPicker</a>
-    </h1>
+  <header class="site-header">
+    <a class="logo" target="_blank" href="https://github.com/thednp/color-picker" title="ColorPicker on Github">ColorPicker</a>
+    <nav class="header-tools" aria-label="Demo tools">
+      <button class="header-btn" id="rtlSwitch" type="button" title="Switch language direction"
+        aria-label="Right To Left Languages Testing">RTL</button>
+      <a class="header-btn" target="_blank" href="https://www.npmjs.com/package/@thednp/color-picker"
+        title="ColorPicker on NPM">npm</a>
+      <button class="header-btn" id="schemeSwitch" type="button" title="Switch color scheme"
+        aria-label="Switch color scheme" aria-pressed="false">Dark</button>
+    </nav>
   </header>
 
   <main>
@@ -61,6 +67,55 @@
         <li>TypeScript</li>
         <li>~16 kB gzipped</li>
       </ul>
+    </section>
+
+    <section class="usage-section">
+      <div class="section-head">
+        <h2>Basic usage</h2>
+        <p>
+          Wrap an <code><input type="text"></code> element in a
+          <code>.color-picker</code> container, then initialize it with the
+          JavaScript API, or let the DATA API pick it up from the markup.
+        </p>
+      </div>
+      <div class="usage-grid">
+        <div class="usage-card">
+          <h3>Markup</h3>
+          <pre><code>&lt;div class="color-picker"&gt;
+  &lt;input
+    type="text"
+    id="myPicker"
+    class="color-preview btn-appearance"
+    value="#069"
+  /&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="usage-card">
+          <h3>JavaScript</h3>
+          <pre><code>import ColorPicker from "@thednp/color-picker";
+
+const myPicker = new ColorPicker("#myPicker");</code></pre>
+        </div>
+        <div class="usage-card">
+          <h3>DATA API</h3>
+          <pre><code>&lt;input
+  type="text"
+  class="color-preview"
+  data-function="color-picker"
+  data-format="hex"
+/&gt;</code></pre>
+        </div>
+      </div>
+      <div class="usage-live">
+        <div class="section-head">
+          <h3>Live example</h3>
+          <p>A picker initialized with a single line of code, no options.</p>
+        </div>
+        <div class="color-picker">
+          <input type="text" id="usagePicker" class="color-preview btn-appearance" value="#069" autocomplete="off"
+            spellcheck="false" placeholder="Pick a color" />
+        </div>
+      </div>
     </section>
 
     <section class="section-head">
@@ -205,16 +260,12 @@
 
     <section class="examples-section">
       <div class="section-head">
-        <h2>Regular input</h2>
+        <h2>Initialization Options</h2>
         <p>
           The same component, enhanced on any <code>&lt;input type="text"&gt;</code> element,
           initialized through the JavaScript API or through the DATA API.
         </p>
       </div>
-      <button class="btn-appearance switch" id="rtlSwitch" title="Switch language direction"
-        aria-label="Right To Left Languages Testing">
-        RTL
-      </button>
       <div class="spaces-grid examples">
         <div class="space-card">
           <label for="picker31">Accent Colour</label>

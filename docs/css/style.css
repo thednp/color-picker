@@ -67,7 +67,6 @@ footer {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--btn-bg-color);
 }
 
@@ -166,6 +165,9 @@ footer {
   overflow-wrap: anywhere;
   font-size: 0.78rem;
   color: #555;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .copy-btn {
@@ -289,44 +291,103 @@ a {
   color: var(--btn-bg-color);
 }
 
-.switch {
-  position: absolute;
-  top: 0;
-  right: 0;
+/* header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(0 0 0 / 10%);
 }
 
-.switch,
-.add {
-  width: auto !important;
-  height: auto !important;
-  color: var(--btn-color, #eee);
+.logo {
+  font-family: "Smooch Sans", Arial, sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--heading-color, #333);
+  text-decoration: none;
+}
+
+.logo:hover,
+.logo:focus {
+  color: var(--btn-bg-color);
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-btn {
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--btn-bg-color);
   text-decoration: none;
   cursor: pointer;
-  background-color: var(--btn-bg-color, #777);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
 }
 
-.add:hover,
-.add:focus,
-.switch:hover,
-.switch:focus {
-  color: #eee;
-  background: #333;
+.header-btn:hover,
+.header-btn:focus-visible {
+  color: #fff;
+  background: var(--btn-bg-color);
+  outline: none;
 }
 
-[dir="rtl"] .switch {
-  right: auto;
-  left: 0;
+/* basic usage */
+.usage-section {
+  margin-bottom: 4rem;
 }
 
-@media (min-width: 768px) {
-  .switch {
-    right: 0;
-  }
+.usage-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+}
 
-  [dir="rtl"] .switch {
-    right: auto;
-    left: 0;
-  }
+.usage-card {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 0.75rem;
+}
+
+.usage-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.usage-live {
+  padding: 1rem 1.25rem 1.25rem;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 0.75rem;
+}
+
+pre {
+  padding: 0.75rem 1rem;
+  margin: 0;
+  overflow: auto;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #4b4b58;
+  background: #f6f6f8;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 0.5rem;
+}
+
+pre code {
+  font-size: inherit;
+  color: inherit;
 }
 
 /* examples */
@@ -341,4 +402,110 @@ a {
 .examples .space-card>ul>li {
   margin-bottom: 0.2rem;
   line-height: 1.5;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.font-normal {
+  font-weight: normal;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+/* the demo page follows the same color scheme as the component, the header
+   switcher flips these classes and overrides both the page and the pickers,
+   they outrank the stylesheet media query */
+html.demo-dark {
+  color-scheme: dark;
+}
+
+html.demo-light {
+  color-scheme: light;
+}
+
+html.demo-dark body {
+  --color: #c6c6cf;
+  --heading-color: #f0f0f4;
+  --body-bg: #16161c;
+  --btn-bg-color: #a78bfa;
+}
+
+html.demo-dark .site-header,
+html.demo-dark footer {
+  border-color: rgb(255 255 255 / 12%);
+}
+
+html.demo-dark .space-card,
+html.demo-dark .usage-card,
+html.demo-dark .usage-live,
+html.demo-dark .badges li {
+  background: #1e1e26;
+  border-color: rgb(255 255 255 / 12%);
+}
+
+html.demo-dark .space-card__name,
+html.demo-dark .badges li {
+  color: #9a9aa6;
+}
+
+html.demo-dark pre {
+  color: #c9c9d4;
+  background: #121218;
+  border-color: rgb(255 255 255 / 10%);
+}
+
+/* the component theme follows `prefers-color-scheme` itself, these classes
+   outrank the media query so the switcher can preview the other theme */
+html.demo-dark .color-picker {
+  --dropdown-bg: var(--black-75);
+  --dropdown-color: var(--white-75);
+  --dropdown-shadow: 0 6px 12px var(--white-33);
+  --scrollbar-thumb: #6b7280;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb-hover: #9ca3af;
+  --knob-bg: #000;
+  --knob-border: var(--white-90);
+  --knob-shadow-hover: 0 0 0 6px var(--white-50);
+  --knob-shadow-active: 0 0 0 6px var(--white-90);
+  --input-border: var(--white-15);
+  --input-border-hover: var(--white-33);
+  --input-bg-hover: var(--black-15);
+  --option-color-hover: var(--black-75);
+  --option-bg-hover: var(--white-50);
+  --option-color-active: var(--black-75);
+  --option-bg-active: var(--white-90);
+  --visual-shadow: 0 0 0 1px var(--white-15) inset;
+}
+
+html.demo-light .color-picker {
+  --dropdown-bg: var(--white-90);
+  --dropdown-color: var(--black-75);
+  --dropdown-shadow: 0 6px 12px var(--black-33);
+  --scrollbar-thumb: #9ca3af;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb-hover: #6b7280;
+  --knob-bg: #fff;
+  --knob-border: var(--black-90);
+  --knob-shadow-hover: 0 0 0 6px var(--black-50);
+  --knob-shadow-active: 0 0 0 6px var(--black-90);
+  --input-border: var(--black-15);
+  --input-border-hover: var(--black-33);
+  --input-bg-hover: var(--white-15);
+  --option-color-hover: var(--white-75);
+  --option-bg-hover: var(--black-50);
+  --option-color-active: var(--white-75);
+  --option-bg-active: var(--black-90);
+  --visual-shadow: 0 0 0 1px var(--black-15) inset;
 }
